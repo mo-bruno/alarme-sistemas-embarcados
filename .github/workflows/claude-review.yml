@@ -24,6 +24,7 @@ jobs:
         with:
           fetch-depth: 1
       - if: env.TEM_CHAVE == 'true'
+        id: claude
         uses: anthropics/claude-code-action@v1
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -31,3 +32,9 @@ jobs:
           plugins: "code-review@claude-plugins-official"
           prompt: "/code-review:code-review --comment ${{ github.repository }}/pull/${{ github.event.pull_request.number }}"
           claude_args: '--model sonnet --allowedTools "mcp__github_inline_comment__create_inline_comment"'
+      # A action esconde a saída do Claude no log público. Se ela falhar, mostra só a mensagem de erro.
+      - if: failure() && steps.claude.outputs.execution_file != ''
+        env:
+          ARQUIVO: ${{ steps.claude.outputs.execution_file }}
+        run: |
+          jq -r '.[] | if .type == "result" then "resultado: \(.result // "sem mensagem")" elif .error then "erro da API: \(.error)" else empty end' "$ARQUIVO"

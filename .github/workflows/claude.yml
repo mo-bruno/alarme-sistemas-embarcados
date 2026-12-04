@@ -23,7 +23,14 @@ jobs:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 1
-      - uses: anthropics/claude-code-action@v1
+      - id: claude
+        uses: anthropics/claude-code-action@v1
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           claude_args: "--model sonnet --max-turns 30"
+      # A action esconde a saída do Claude no log público. Se ela falhar, mostra só a mensagem de erro.
+      - if: failure() && steps.claude.outputs.execution_file != ''
+        env:
+          ARQUIVO: ${{ steps.claude.outputs.execution_file }}
+        run: |
+          jq -r '.[] | if .type == "result" then "resultado: \(.result // "sem mensagem")" elif .error then "erro da API: \(.error)" else empty end' "$ARQUIVO"
