@@ -1,5 +1,6 @@
 # O Claude responde quando alguém com acesso de escrita comenta @claude numa issue ou PR.
 # Exemplos: "@claude implementa esta issue", "@claude revisa este PR de novo".
+# Usa a assinatura do Claude (token do `claude setup-token`): os créditos mensais da API não cobrem a action.
 name: Claude
 
 on:
@@ -26,7 +27,7 @@ jobs:
       - id: claude
         uses: anthropics/claude-code-action@v1
         with:
-          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           claude_args: "--model sonnet --max-turns 30"
       # A action esconde a saída do Claude no log público. Se ela falhar, mostra só a mensagem de erro.
       - if: failure() && steps.claude.outputs.execution_file != ''
