@@ -1,0 +1,316 @@
+ALARME G6 - FIRMWARE DA ESP32 (Arduino IDE)
+Pacote de 1/12/2026. Par da pasta fpga/ (protocolo em ../fpga/PROTOCOLO_ESP32.txt).
+
+AVISO IMPORTANTE
+Aqui nao ha compilador da ESP32. O que foi feito:
+  - a LOGICA roda no PC (g++ com um Arduino de mentira): 140 casos conferidos,
+    todos passando, inclusive com os quadros que a simulacao do VHDL gerou
+    (pasta testes_pc/, resultado em testes_pc/RESULTADO.txt);
+  - cada chamada de biblioteca foi conferida no arquivo .h oficial (pacote esp32
+    da Espressif e biblioteca MQTT).
+O que NAO foi feito: compilar para a ESP32 e rodar numa placa de verdade.
+Na primeira compilacao pode aparecer erro. Se aparecer, mandem a primeira linha
+vermelha do Arduino IDE.
+
+--------------------------------------------------------------------------------
+1. O QUE TEM NO PACOTE
+--------------------------------------------------------------------------------
+alarme_esp32/             O programa (abrir alarme_esp32.ino no Arduino IDE).
+  alarme_esp32.ino        setup, loop, as duas tarefas e as teclas do monitor
+  configuracao.h          pinos, tempos e nomes dos feeds: tudo que se ajusta
+  quadro.h                recebe e separa os 13 bytes que o FPGA manda
+  eventos.h               compara dois quadros e gera os eventos e incidentes
+  comandos.h              le o pedido de arme/desarme que vem da nuvem
+  fpga.h                  serial, EVT_ACK, heartbeat e pedidos (tarefa critica)
+  rede.h                  Wi-Fi, relogio, MQTT com TLS e limite de envios
+  vigia.h                 watchdogs, motivo do reset e testes de travamento
+  simulador.h             FPGA de mentira, para trabalhar em casa sem a Basys
+  certificado.h           certificados raiz aceitos na conexao TLS
+  segredos_exemplo.h      modelo do segredos.h (Wi-Fi e conta do Adafruit IO)
+testes_pc/                Testes da logica no PC (so precisa de g++ e python3).
+ferramentas/              manda_comando.py: pede arme/desarme pela nuvem.
+../fpga/PROTOCOLO_ESP32.txt  Protocolo FPGA <-> ESP32 (uma copia so, na pasta do FPGA).
+
+--------------------------------------------------------------------------------
+2. O QUE A ESP32 FAZ
+--------------------------------------------------------------------------------
+A ESP32 e a ponte entre o FPGA e a nuvem. Ela NUNCA aciona sirene, estrobo ou
+cerca e nao decide alarme: so le o estado e pede arme ou desarme. Sem Wi-Fi, sem
+nuvem ou com a ESP32 travada, o alarme continua funcionando no FPGA.
+
+Sao duas tarefas, que so conversam por filas:
+  tarefa critica (1 ciclo por ms)   recebe os quadros, confirma com EVT_ACK, gera
+                                    o heartbeat e faz o pedido de arme/desarme
+  tarefa da rede (o loop)           Wi-Fi, relogio (NTP), MQTT e teclas
+Assim a rede pode demorar ou cair, que a conversa com o FPGA nao atrasa.
+
+Os eventos nascem na ESP32: ela compara cada quadro com o anterior e cada
+diferenca vira um evento numerado. Um INCIDENTE comeca no primeiro alarme de zona
+e vai ate o desarme; a confirmacao do segundo sensor e as outras zonas entram no
+mesmo incidente.
+
+--------------------------------------------------------------------------------
+3. COMO COMPILAR E GRAVAR
+--------------------------------------------------------------------------------
+1. Arduino IDE 2.x. Pacote de placas "esp32" da Espressif Systems
+   (Ferramentas > Placa > Gerenciador de Placas). Se nao aparecer na busca, por em
+   Arquivo > Preferencias > URLs adicionais:
+     https://espressif.github.io/arduino-esp32/package_esp32_index.json
+   O programa foi escrito para funcionar nas versoes 2.x, 3.x e mais novas do
+   pacote (o trecho do Task Watchdog muda de uma para a outra, e ja esta tratado).
+2. Biblioteca: Sketch > Incluir Biblioteca > Gerenciar Bibliotecas > procurar
+   "MQTT" e instalar a de Joel Gaehwiler (256dpi). Em versoes novas ela pode
+   aparecer com o nome "lwmqtt", do mesmo autor. O programa usa o MQTT.h dela.
+3. Abrir alarme_esp32/alarme_esp32.ino. A pasta tem que se chamar alarme_esp32.
+4. Ferramentas > Placa > ESP32 Dev Module. Clicar em Verificar.
+   Se disser que o programa e grande demais: Ferramentas > Partition Scheme >
+   "Huge APP (3MB No OTA/1MB SPIFFS)".
+5. Ligar a ESP32, escolher a porta, clicar em Carregar. Se ficar parado em
+   "Connecting....", segurar o botao BOOT da placa ate comecar.
+6. Ferramentas > Monitor Serial, 115200.
+
+Sem o arquivo segredos.h o programa compila e roda igual, so com a rede desligada.
+E assim que se faz o primeiro teste com a Basys.
+
+--------------------------------------------------------------------------------
+4. LIGACAO COM A BASYS (conector JC)
+--------------------------------------------------------------------------------
+  Basys          sinal        sentido          ESP32
+  JC1  (K17)     DADOS_TX     Basys -> ESP32   GPIO16 (RX2)
+  JC2  (M18)     EVT_REQ      Basys -> ESP32   GPIO34
+  JC3  (N17)     CMD_ACK      Basys -> ESP32   GPIO32
+  JC4  (P18)     CMD_RES      Basys -> ESP32   GPIO33
+  JC7  (L17)     EVT_ACK      ESP32 -> Basys   GPIO25
+  JC8  (M19)     ARM_REQ      ESP32 -> Basys   GPIO26
+  JC9  (P17)     DISARM_REQ   ESP32 -> Basys   GPIO27
+  JC10 (R18)     HB           ESP32 -> Basys   GPIO4
+  GND do JC      terra                         GND
+  JXADC1 (J3)    MODO_DEG     Basys -> ESP32   GPIO35   (opcional)
+
+No JC, olhando a placa de frente e contando a partir da ponta do 3,3 V:
+  fileira de cima:   3V3, GND, JC4, JC3, JC2, JC1
+  fileira de baixo:  3V3, GND, JC10, JC9, JC8, JC7
+
+- Nao ligar o 3,3 V de uma placa na outra: cada uma tem a sua alimentacao.
+- O GND em comum e obrigatorio.
+- As duas placas trabalham em 3,3 V. Na bancada os fios podem ir direto; na
+  montagem final, um resistor de 1 k em serie em cada sinal.
+- JXADC2 (REINICIA_ESP) so e ligado na montagem final, pelo PC817, no pino EN.
+  Durante o desenvolvimento esse fio fica solto.
+- O GPIO17 fica livre.
+- Vale para a ESP32 DevKit com modulo WROOM (a comum, de 30 ou 38 pinos). Em
+  placa com modulo WROVER os GPIO16 e 17 sao da memoria: avisar antes de ligar.
+- Nas placas de 30 pinos os furos vem marcados como RX2 (GPIO16), D34, D32, D33,
+  D25, D26, D27 e D4.
+
+--------------------------------------------------------------------------------
+5. MONITOR SERIAL
+--------------------------------------------------------------------------------
+Teclas (mandar a letra e Enter):
+  a   pede ARME ao FPGA          d   pede DESARME ao FPGA
+  e   mostra o estado inteiro, os contadores e o nivel dos pinos
+  x   mostra 39 bytes crus da serial do FPGA (3 quadros), para depurar
+  t   trava a tarefa critica: o Task Watchdog reinicia a ESP32 em 8 s
+  T   idem, sem o Task Watchdog: so o reset externo (FPGA) recupera
+  r   trava a tarefa da rede: a tarefa critica reinicia a ESP32 em 90 s
+  ?   lista as teclas
+
+O que aparece:
+  [evento 7] zona_alarme zona 1 | confirma | motivo: sensor_a | incidente 1
+     numero    tipo e zona        estado     motivo             incidente
+  [comando tecla-1] aceito | central: armada
+     resultado do pedido: aceito, recusado ou sem_resposta
+
+Tipos de evento: sincronizou, armou, desarmou, atraso, disparo, zona_alarme,
+zona_confirmou, zona_degradou, zona_falha, zona_recuperou, zona_isolada,
+zona_habilitada, deg_reconhecido, teste_ligado, teste_desligado, fpga_mudo,
+fpga_voltou.
+Motivo do arme/desarme: comando_remoto (pedido da ESP32) ou painel_local (botao).
+Com a central em teste (chaves SW6 a SW8), os eventos saem marcados com TESTE e o
+motivo e o modo de teste (teste_so_a, teste_b_antes, teste_b_depois...).
+
+--------------------------------------------------------------------------------
+6. MODO SIMULADO (em casa, sem a Basys)
+--------------------------------------------------------------------------------
+Em configuracao.h, trocar  #define MODO_SIMULADO 0  por 1 e gravar.
+A ESP32 passa a imitar o FPGA por dentro: gera os mesmos 13 bytes e responde aos
+pedidos. O resto do programa e a nuvem nao percebem a diferenca.
+Teclas a mais nesse modo:
+  A / D    arma / desarma "no painel"
+  1 a 4    intrusao na zona: sensor A, e o B confirma 1 s depois (atraso de 5 s)
+  5 a 8    zonas 1 a 4 so com o sensor A: degrada depois de 2 s
+  p        abre/fecha a porta da sala (zona 2): aberta, o arme e recusado;
+           com a central armada, abrir e intrusao so com o sensor A
+  f        liga/desliga uma falha na zona 2: a zona ARMA com o DEG aceso, e
+           qualquer evidencia dela vira alarme degradado na hora
+  R        reconhece o DEG, com a central desarmada
+LEMBRAR de voltar para 0 antes de ligar na Basys.
+
+--------------------------------------------------------------------------------
+7. NUVEM: ADAFRUIT IO
+--------------------------------------------------------------------------------
+Preparar:
+1. Conta gratuita em io.adafruit.com.
+2. Criar cinco feeds, com estes nomes: estado, eventos, comando, resposta, conexao
+3. No icone da chave: copiar o usuario (Username) e a chave (Active Key).
+4. Na pasta alarme_esp32: copiar segredos_exemplo.h com o nome segredos.h e
+   preencher Wi-Fi, usuario e chave. O segredos.h NAO vai para o GitHub.
+   A ESP32 so usa Wi-Fi de 2,4 GHz. Rede com tela de login (faculdade) nao serve:
+   usar o celular como roteador (no iPhone, ligar "Maximizar compatibilidade").
+5. Gravar. No monitor: "Wi-Fi: conectado", "MQTT: conectado". O LED da placa
+   acende enquanto a nuvem esta conectada.
+
+Como e a conexao: MQTT com TLS em io.adafruit.com:8883, usuario e chave, QoS 1,
+sessao limpa, sem retain. A ESP32 confere o certificado do servidor
+(certificado.h) e recusa a conexao se ele nao bater.
+
+O que vai em cada feed (um JSON por mensagem, no maximo cerca de 400 bytes):
+
+estado    a cada mudanca (no maximo um a cada 2 s) e depois de cada reconexao
+  {"seq":207,"central":"disparo","deg":1,"teste":0,"primeira":1,"resta":0,
+   "z":[{"e":"alarme","deg":0,"f":0,"hab":1,"a":1,"b":1,"t":0}, ...4 zonas],
+   "boot":1,"hora":1796180000}
+  central: desarmada, armada, atraso, disparo      resta: segundos do atraso
+  e: isolada, monitora, vigia, confirma, alarme, alarme_deg
+  deg, f (falha), hab (habilitada), a, b (sensor ja acusou): 0 ou 1
+  t: modo de teste da zona (0 = fora de teste)
+
+eventos   um por mensagem, na ordem em que aconteceram
+  {"event_id":"b1-34","incident_id":"b1-i1","seq":206,"hora":1796180000,
+   "espera_ms":120,"zona":1,"tipo":"zona_alarme","estado":"confirma","deg":0,
+   "motivo":"sensor_a","teste":0}
+  event_id     b<boot>-<numero>: nunca se repete. Se a mesma mensagem chegar duas
+               vezes (reenvio), o event_id e o mesmo: o backend ignora a segunda.
+  incident_id  b<boot>-i<numero>, ou "" fora de incidente
+  hora         segundos desde 1970 (UTC) na hora do evento; 0 se a ESP32 ainda nao
+               tinha acertado o relogio
+  espera_ms    quanto o evento esperou na fila antes de sair. Hora do evento =
+               hora em que a mensagem chegou - espera_ms.
+  zona         1 a 4; 0 = central
+
+comando   nuvem -> ESP32
+  {"cmd_id":"c-1041","acao":"armar","expira":1796180030}
+  acao: armar ou desarmar. expira: validade, segundos desde 1970 (no maximo 300 s
+  no futuro). Quem cria o cmd_id e a validade e o backend.
+
+resposta  ESP32 -> nuvem, com o mesmo cmd_id
+  {"cmd_id":"c-1041","resultado":"aceito","central":"armada","repetido":0,
+   "hora":1796180031}
+  aceito        o FPGA aceitou
+  recusado      o FPGA recusou (zona ligada com sensor acusando ou sem
+                diagnostico, ou todas isoladas)
+  sem_resposta  o FPGA nao respondeu em 500 ms
+  vencido       a validade ja passou: nao foi ao FPGA
+  sem_relogio   a ESP32 ainda nao acertou o relogio: nao foi ao FPGA
+  invalido      acao desconhecida ou validade longa demais: nao foi ao FPGA
+  ocupado       ja havia outro pedido em andamento
+  repetido 1    o mesmo cmd_id ja tinha sido atendido: e o resultado conhecido, e
+                o pedido NAO foi feito de novo ao FPGA
+
+conexao   a cada 20 s e logo depois de conectar
+  {"on":1,"boot":2,"reset":"watchdog_de_tarefa","ligada_s":35,"wifi_dbm":-61,
+   "fpga":1,"central":"armada","quadros":40,"quadros_ruins":0,"fila":0,
+   "perdidos":0,"conexoes":1,"recuperacao_s":14,"hora":1796180050}
+  Se o conexao parar de chegar por 50 s, a central esta fora do ar para a nuvem.
+  (O Adafruit IO nao publica "last will", por isso a regra e por tempo.)
+
+Limite de envios: o plano gratuito aceita 30 pontos por minuto e derruba quem
+passa. A ESP32 nunca manda mais de 24 em um minuto; o que sobra espera na fila
+(32 eventos). Se a fila encher, saem os mais antigos e a contagem vai no campo
+"perdidos" do conexao.
+
+Testar um comando sem backend:  python3 ferramentas/manda_comando.py armar
+
+--------------------------------------------------------------------------------
+8. WATCHDOGS
+--------------------------------------------------------------------------------
+Sao tres niveis:
+1. Task Watchdog da ESP32 (interno): a tarefa critica esta inscrita e alimenta o
+   watchdog no fim de cada ciclo completo. Travou: a ESP32 reinicia em 8 s.
+2. A tarefa critica vigia a tarefa da rede: 90 s sem dar uma volta completa, ela
+   guarda o motivo na flash e reinicia a ESP32.
+3. Heartbeat (externo): o pino HB inverte a cada 500 ms. Sem borda por 3 s, o FPGA
+   apaga o LD15 e recusa pedidos; depois de mais 10 s aperta o reset da ESP32
+   (REINICIA_ESP, 200 ms, ate 3 vezes).
+
+Depois de qualquer reset a ESP32:
+  - mostra o numero do boot e o motivo do ultimo reset (e manda no conexao);
+  - rele o estado inteiro do FPGA no primeiro quadro (evento "sincronizou");
+  - reconecta no Wi-Fi e no MQTT;
+  - nao executa comando antigo: a sessao MQTT e limpa e todo comando tem validade.
+O alarme nao desarma nem muda de estado por causa de um reset da ESP32.
+
+Motivos de reset: energia_ou_pino_en (ligou, ou reset pelo pino EN: a ESP32 nao
+distingue os dois), watchdog_de_tarefa, rede_travada, reinicio_pedido,
+erro_do_programa, queda_de_tensao.
+
+Medir a recuperacao: com a nuvem conectada, mandar t (ou T, ou r). A ESP32 guarda
+a hora na flash antes de travar; quando o MQTT volta ela mostra
+"RECUPERACAO MEDIDA: N s" e manda o numero no campo recuperacao_s do conexao.
+Sem nuvem, usar o horario do monitor serial (botao do relogio no Arduino IDE).
+
+--------------------------------------------------------------------------------
+9. TESTES NO PC
+--------------------------------------------------------------------------------
+  cd testes_pc
+  bash roda_testes.sh
+Compila o mesmo codigo da pasta alarme_esp32 com um Arduino de mentira e roda:
+  quadros   os 13 bytes: quadros gerados pela simulacao do VHDL, erros na serial
+  vhdl      os quadros do VHDL passando pelo firmware inteiro (eventos)
+  ligacao   EVT_ACK, heartbeat, pedidos e eventos, com um FPGA de mentira nos pinos
+  rede      Wi-Fi e MQTT de mentira: reconexao, limite de envios, fila, comandos
+  vigia     watchdogs, motivo do reset e recuperacao medida
+  simulado  o MODO_SIMULADO
+O resultado da ultima rodada esta em testes_pc/RESULTADO.txt.
+O que esses testes NAO pegam: erro de compilacao na ESP32, tempos reais, Wi-Fi e
+servidor de verdade.
+
+--------------------------------------------------------------------------------
+10. SE DER ERRADO
+--------------------------------------------------------------------------------
+"FPGA: sem quadros" a cada 5 s
+   Mandar x. "0 bytes crus": conferir o fio JC1 -> GPIO16, o GND em comum e se a
+   Basys esta gravada. Vieram bytes que nao comecam com A5: mandar o print.
+Quadros "ruins" subindo
+   Mau contato no JC1 ou no GND, ou fio comprido demais.
+LD15 da Basys apagado
+   Fio GPIO4 -> JC10 ou GND.
+Pedido da "sem_resposta"
+   LD15 esta aceso? Sem heartbeat o FPGA ignora pedidos. Depois, fios JC8/JC9
+   (pedido) e JC3 (CMD_ACK).
+Pedido de arme da "recusado"
+   Quem recusou foi a central: zona ligada com sensor acusando (porta aberta,
+   por exemplo), zona 2 sem a referencia do ultrassom (BTNL), ou todas as zonas
+   isoladas. Zona com falha (LED DEG aceso) NAO impede o arme.
+Tudo da "recusado", ate o desarme
+   Fio JC4 (CMD_RES) solto: a ESP32 le 0.
+"MQTT: nao conectou" com texto de certificado (X509)
+   O servidor trocou de autoridade certificadora. No computador: abrir
+   https://io.adafruit.com no navegador > cadeado > certificado > aba Detalhes >
+   escolher o certificado do TOPO da lista > Exportar em Base64. Abrir o arquivo
+   no Bloco de Notas e colar no certificado.h como mais um bloco R"PEM( ... )PEM".
+"MQTT: nao conectou" e a resposta e 4 ou 5
+   Usuario ou chave errados no segredos.h. Resposta 6: a conta esta bloqueada por
+   alguns minutos (o Adafruit IO faz isso com quem passa do limite de envios ou
+   de conexoes).
+
+"MQTT: caiu" toda hora
+   Algum feed nao existe, ou o limite de envios do Adafruit IO foi estourado por
+   outro programa usando a mesma conta. O feed "errors" do Adafruit aparece no
+   monitor com o prefixo [adafruit].
+Wi-Fi nao conecta
+   Rede de 5 GHz ou com tela de login. Usar o celular como roteador.
+
+--------------------------------------------------------------------------------
+11. LIMITES CONHECIDOS
+--------------------------------------------------------------------------------
+- Nao foi compilado nem rodado numa ESP32 (ver o aviso no comeco).
+- Nao deu para confirmar daqui qual autoridade assina o certificado do
+  io.adafruit.com hoje. O certificado.h leva seis raizes comuns (DigiCert G2 e G3,
+  Let's Encrypt, Amazon e duas do Google). Se nenhuma servir, ver a secao 10.
+- Se a ESP32 reiniciar no meio de um alarme, o incidente continua com outro
+  incident_id (o contador de incidentes fica na memoria RAM).
+- A lista de cmd_id ja atendidos tambem fica na RAM (8 ultimos). Depois de um
+  reset, o que impede a repeticao e a validade do comando.
+- O reset pelo pino EN aparece como "energia_ou_pino_en".
+- Com a rede fora, cabem 33 eventos na fila.

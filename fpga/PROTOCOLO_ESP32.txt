@@ -1,0 +1,81 @@
+ALARME G6 - LIGACAO ENTRE O FPGA E A ESP32
+Este arquivo e o contrato entre o VHDL (blocos quadro e comandos) e o firmware.
+
+REGRA GERAL
+A ESP32 so observa e pede. Quem decide e aciona e sempre o FPGA.
+Se a ESP32, a rede ou a nuvem cairem, o alarme local continua funcionando.
+
+FIOS (Pmod JC e JXADC da Basys 3)
+  Sinal         Pino Basys   Sentido        ESP32
+  DADOS_TX      JC1  K17     FPGA -> ESP    GPIO16 (RX2)
+  EVT_REQ       JC2  M18     FPGA -> ESP    GPIO34
+  CMD_ACK       JC3  N17     FPGA -> ESP    GPIO32
+  CMD_RES       JC4  P18     FPGA -> ESP    GPIO33
+  EVT_ACK       JC7  L17     ESP -> FPGA    GPIO25
+  ARM_REQ       JC8  M19     ESP -> FPGA    GPIO26
+  DISARM_REQ    JC9  P17     ESP -> FPGA    GPIO27
+  HB            JC10 R18     ESP -> FPGA    GPIO4
+  MODO_DEG      JXADC1 J3    FPGA -> ESP    GPIO35
+  REINICIA_ESP  JXADC2 L3    FPGA -> PC817  LED do optoacoplador (330 ohms em serie);
+                                            o transistor do PC817 liga o EN da ESP32 ao GND
+  GND comum entre a Basys e a ESP32. Resistor de 1 k em serie em cada sinal.
+  As quatro entradas do FPGA tem pull-down: com a ESP32 desligada, ficam em 0.
+
+1. QUADRO SERIAL (DADOS_TX)
+115200 bps, 8 bits, sem paridade, 1 stop. 13 bytes por quadro.
+Sai a cada mudanca de estado e, de qualquer jeito, uma vez por segundo.
+E estado completo, nao fila: se a ESP32 reiniciar, o proximo quadro traz tudo.
+
+  byte 0   0xA5 (cabecalho)
+  byte 1   sequencia: soma 1 a cada quadro (0 a 255 e volta)
+  byte 2   central
+             bits 1-0  estado: 0 desarmada, 1 armada, 2 atraso, 3 disparo
+             bit 2     modo degradado (alguma zona em DEG ou isolada)
+             bit 3     central em teste
+             bits 6-4  primeira zona a disparar (1 a 4; 0 = nenhuma)
+  byte 3   zona 1, primeiro byte
+             bits 2-0  estado: 0 isolada, 1 monitora, 2 vigia, 3 confirma,
+                               4 alarme normal, 5 alarme degradado
+             bit 3     DEG
+             bit 4     falha (conector solto, ultrassom sem eco ou falha injetada)
+             bit 5     zona habilitada pela chave
+             bit 6     sensor A ja acusou desde o arme
+             bit 7     sensor B ja acusou desde o arme
+  byte 4   zona 1, segundo byte
+             bit 0     esta zona esta em teste
+             bits 3-1  modo de teste (1 so A, 2 so B, 3 antes, 4 no limite,
+                       5 depois, 6 sensor travado, 7 falha de conexao)
+  bytes 5-6    zona 2, no mesmo formato
+  bytes 7-8    zona 3
+  bytes 9-10   zona 4
+  byte 11  segundos que faltam do atraso (0 a 120)
+  byte 12  XOR dos bytes 0 a 11
+
+Como receber: procurar 0xA5, ler mais 12 bytes, conferir o XOR. Se nao bater,
+descartar e procurar o proximo 0xA5.
+
+2. EVT_REQ e EVT_ACK
+EVT_REQ sobe quando o estado muda (o quadro de 1 s sem mudanca nao levanta).
+Depois de receber um quadro valido, a ESP32 da um pulso de 1 ms em EVT_ACK
+e o FPGA baixa o EVT_REQ.
+
+3. COMANDOS: ARM_REQ, DISARM_REQ, CMD_ACK, CMD_RES
+  a. A ESP32 poe ARM_REQ (ou DISARM_REQ) em 1 e segura.
+  b. O FPGA filtra 20 ms, passa o pedido para a central e responde:
+     CMD_ACK = 1, com CMD_RES = 1 (aceito) ou 0 (recusado).
+  c. A ESP32 le CMD_RES e volta a linha do pedido para 0.
+  d. O FPGA baixa o CMD_ACK. So entao outro pedido pode comecar.
+O pedido e ignorado (sem CMD_ACK) se o heartbeat estiver parado ou se as duas
+linhas estiverem em 1. A ESP32 deve desistir depois de 500 ms sem CMD_ACK.
+O arme e recusado quando alguma zona habilitada esta com sensor acusando
+(porta aberta, por exemplo), sem diagnostico, ou quando todas estao isoladas.
+
+4. HEARTBEAT E RESET
+HB: a tarefa principal da ESP32 inverte o pino a cada 500 ms.
+Sem borda por 3 s, o FPGA apaga o LD15 e para de aceitar comandos.
+Depois de 10 s assim, da um pulso de 200 ms em REINICIA_ESP, no maximo 3 vezes.
+ATENCAO: gravar o firmware pela USB tambem para o heartbeat. Durante o
+desenvolvimento, deixe o fio do REINICIA_ESP desligado.
+
+5. MODO_DEG
+Nivel 1 enquanto houver zona degradada ou isolada.

@@ -1,0 +1,168 @@
+RESULTADO DOS TESTES DO FIRMWARE NO PC (g++ 13, Arduino de mentira)
+Cada linha ok e um caso conferido automaticamente. Gerado por roda_testes.sh.
+
+== sai/t_sem_rede quadros quadros_do_vhdl.txt
+ok: abriu o arquivo com os quadros da simulacao do VHDL
+ok: a simulacao do VHDL deixou pelo menos 10 quadros
+ok: todos os quadros do VHDL passam na conferencia (cabecalho A5 e XOR)
+ok: quadro 1 do VHDL: central em atraso, primeira zona 1, modo degradado, falta 1 s
+ok: quadro 1 do VHDL: zona 1 em alarme normal, com A e B
+ok: quadro 1 do VHDL: zona 2 isolada com DEG, zonas 3 e 4 vigiando
+ok: quadro 7 do VHDL: disparo, zona 3 em alarme degradado so com o sensor A
+ok: quadro 13 do VHDL: teste na zona 1, modo 101
+ok: quadro com um bit trocado: recusado e contado
+ok: o quadro seguinte ao estragado e aceito normalmente
+ok: lixo antes do cabecalho: ignorado, o quadro e aceito
+ok: A5 falso antes do quadro: a recepcao se acerta sozinha e nao perde nenhum quadro
+ok: meio quadro no comeco: no maximo um quadro e perdido ate acertar
+FIM: quadros passou (13 casos)
+
+== sai/t_sem_rede vhdl quadros_do_vhdl.txt
+ok: abriu o arquivo com os quadros da simulacao do VHDL
+ok: primeiro quadro: a ESP32 sincroniza com a central desarmada
+ok: zona 1: alarme, confirmacao e atraso viram eventos
+ok: disparo e zona 3 degradada viram eventos
+ok: desarme e reconhecimento do DEG viram eventos
+ok: injecao de falha: os eventos saem marcados como TESTE
+ok: os eventos do mesmo ciclo de alarme ficam no mesmo incidente; o teste abre o incidente 2
+FIM: vhdl passou (7 casos)
+
+== sai/t_sem_rede ligacao
+ok: sem segredos.h a rede fica desligada e o primeiro quadro sincroniza a ESP32
+ok: quadro valido com EVT_REQ em 1: pulso de EVT_ACK de 2 a 3 ms e o FPGA baixa o EVT_REQ
+ok: heartbeat: 10 bordas em 5 s (uma a cada 500 ms) e o FPGA ve a ESP32 viva
+ok: quadros de rotina (1 por segundo) nao geram evento
+ok: tecla a: pedido de arme aceito pelo FPGA
+ok: o arme aparece como evento, com o motivo comando_remoto
+ok: fim do pedido: linhas soltas e CMD_ACK de volta a 0
+ok: tecla d: desarme aceito e registrado
+ok: arme recusado pela central: a ESP32 mostra recusado e nada muda
+ok: arme pelo botao da placa: evento com o motivo painel_local
+ok: primeiro sensor: evento da zona abre o incidente 1 e a central entra em atraso
+ok: segundo sensor: confirmacao no MESMO incidente
+ok: fim do atraso: evento de disparo
+ok: outra zona no mesmo disparo: mesmo incidente; sem confirmacao, alarme degradado
+ok: desarme fecha o incidente 1 (o DEG continua guardado)
+ok: DEG apagado com a central desarmada: evento de reconhecimento
+ok: novo alarme depois do desarme: incidente 2
+ok: chave da zona desligada: evento de zona isolada
+ok: falha de conexao numa zona: evento de falha
+ok: falha sumiu: evento de recuperacao (e nao de reconhecimento)
+ok: quadro estragado na serial: descartado, sem evento falso
+ok: 3 s sem quadro: evento fpga_mudo e aviso no monitor
+ok: pedido sem resposta do FPGA: desiste em 500 ms e solta a linha
+ok: quadros de volta: evento fpga_voltou
+ok: tecla e: mostra o estado inteiro e o nivel dos pinos
+ok: tecla x: mostra 3 quadros crus em hexadecimal, cada um comecando com A5
+ok: tecla x sem FPGA: avisa que nao chegou nenhum byte
+ok: em nenhum momento ARM_REQ e DISARM_REQ ficaram em 1 juntas
+ok: sem rede configurada, a fila de eventos nao enche
+FIM: ligacao passou (29 casos)
+
+== sai/t_com_rede rede
+ok: com segredos.h: rede ligada e TLS conferindo o certificado do servidor
+ok: MQTT em io.adafruit.com:8883, sessao limpa
+ok: Wi-Fi fora do ar por 200 s: 6 tentativas
+ok: intervalo entre as tentativas: 8, 16, 32, 60 e 60 s
+ok: sem Wi-Fi: nem tenta o MQTT, e o evento fica guardado
+ok: sem Wi-Fi a conversa com o FPGA continua normal
+ok: Wi-Fi de volta: conecta e, sem relogio, espera 20 s antes de tentar o MQTT
+ok: MQTT conectado e inscrito no feed comando
+ok: primeiros envios, nesta ordem: conexao, estado e o evento que estava guardado
+ok: todos os envios com QoS 1 e sem retain
+ok: evento antigo: sai com hora 0 e com o tempo que esperou na fila (espera_ms)
+ok: comando sem relogio certo: recusado, nao vai ao FPGA
+ok: conexao: viva, com boot, FPGA, central e hora
+ok: conexao sai a cada 20 s
+ok: comando de arme valido: FPGA aceita, resposta com o mesmo cmd_id
+ok: o estado e o evento do arme chegam na nuvem
+ok: mesmo cmd_id de novo: devolve o resultado conhecido e NAO pede outra vez ao FPGA
+ok: comando vencido: recusado, nao vai ao FPGA
+ok: validade longa demais: invalido
+ok: acao desconhecida: invalido
+ok: texto que nao e comando: ignorado; aviso do Adafruit IO aparece no monitor
+ok: JSON com espacos e campos em outra ordem: entendido; desarme aceito
+ok: dois comandos ao mesmo tempo: o primeiro vai, o segundo recebe ocupado
+ok: desarme pela nuvem: aceito
+ok: rajada: 24 eventos em 4 s
+ok: os 24 eventos chegam na nuvem, em ordem e sem repetir
+ok: em nenhum minuto saem mais de 24 mensagens (o limite do Adafruit IO gratuito e 30)
+ok: mesmo na rajada, o conexao continua saindo (nunca passa de 25 s sem ele)
+ok: envio de evento sem confirmacao do servidor: a conexao cai e o evento fica guardado
+ok: conexao que cai logo depois de conectar: as tentativas vao espacando (nao martela o servidor)
+ok: o evento que falhou e reenviado com o MESMO event_id e chega uma vez so
+ok: servidor sem confirmar nada por 30 s: quando volta, o estado e o evento pendentes sao entregues
+ok: Wi-Fi fora: a ESP32 continua recebendo o FPGA e gerando eventos
+ok: Wi-Fi de volta: os 6 eventos guardados saem, em ordem
+ok: e o estado atual (disparo) e publicado de novo
+ok: 40 eventos sem rede: so cabem 33 guardados (32 na fila e 1 na mao); os mais antigos saem e sao contados
+ok: o evento mais novo nao se perde
+ok: a contagem de eventos perdidos vai no conexao
+ok: o limite de envios valeu o tempo todo
+ok: em nenhum momento ARM_REQ e DISARM_REQ ficaram em 1 juntas
+FIM: rede passou (40 casos)
+
+== sai/t_com_rede vigia1
+ok: primeiro boot: contador em 1 e motivo do reset mostrado
+ok: Task Watchdog em 8 s, com a tarefa critica inscrita
+ok: funcionando: o watchdog e alimentado a cada ciclo de 1 ms
+ok: tarefa critica travada: o watchdog deixa de ser alimentado (a ESP32 real reinicia em 8 s)
+ok: 3 s sem borda no heartbeat: o FPGA da a ESP32 como travada (LD15 apaga)
+ok: 12,4 s travada: o FPGA ainda nao apertou o reset
+ok: 13 s sem heartbeat: o FPGA aperta o reset da ESP32 por 200 ms (REINICIA_ESP)
+ok: se a ESP32 nao volta, o FPGA tenta 3 vezes e para
+ok: heartbeat de volta: o FPGA volta a aceitar pedidos
+ok: tecla t: a hora do travamento fica guardada na flash
+ok: rede parada por 89 s: ainda espera
+ok: rede parada por mais de 90 s: guarda o motivo e reinicia a ESP32
+FIM: vigia1 passou (12 casos)
+
+== sai/t_com_rede vigia2
+ok: depois do reset: boot 2 e o motivo guardado (rede_travada)
+ok: o motivo e apagado da flash e a hora do travamento e lida
+ok: a ESP32 rele o estado inteiro do FPGA no primeiro quadro
+ok: MQTT reconectado e recuperacao medida
+ok: o conexao leva o boot, o motivo do reset e a recuperacao medida (14 s)
+ok: comando antigo depois do reset: vencido, nao e executado
+ok: reset pelo Task Watchdog: o motivo sai como watchdog_de_tarefa
+FIM: vigia2 passou (7 casos)
+
+== sai/t_nucleo2 vigia1
+ok: primeiro boot: contador em 1 e motivo do reset mostrado
+ok: Task Watchdog em 8 s, com a tarefa critica inscrita
+ok: funcionando: o watchdog e alimentado a cada ciclo de 1 ms
+ok: tarefa critica travada: o watchdog deixa de ser alimentado (a ESP32 real reinicia em 8 s)
+ok: 3 s sem borda no heartbeat: o FPGA da a ESP32 como travada (LD15 apaga)
+ok: 12,4 s travada: o FPGA ainda nao apertou o reset
+ok: 13 s sem heartbeat: o FPGA aperta o reset da ESP32 por 200 ms (REINICIA_ESP)
+ok: se a ESP32 nao volta, o FPGA tenta 3 vezes e para
+ok: heartbeat de volta: o FPGA volta a aceitar pedidos
+ok: tecla t: a hora do travamento fica guardada na flash
+ok: rede parada por 89 s: ainda espera
+ok: rede parada por mais de 90 s: guarda o motivo e reinicia a ESP32
+FIM: vigia1 passou (12 casos)
+
+== sai/t_simulado simulado
+ok: o FPGA de mentira manda quadros validos e a ESP32 sincroniza
+ok: tecla A: arma pelo painel
+ok: tecla 1: sensor A da zona 1 e inicio do atraso
+ok: 1 s depois: o sensor B confirma
+ok: 5 s depois: disparo
+ok: tecla D: desarma pelo painel
+ok: tecla a: pedido remoto de arme aceito
+ok: tecla 6: zona 2 sem confirmacao degrada depois de 2 s
+ok: tecla d: desarme remoto aceito
+ok: tecla R: DEG reconhecido
+ok: tecla f: falha na zona 2
+ok: arme com falha na zona: aceito, como no FPGA (a zona fica com DEG)
+ok: zona com falha e evidencia: degradada na hora, sem esperar o Tcorr
+ok: desarme remoto
+ok: tecla f de novo: falha some
+ok: R depois da falha: o DEG guardado e reconhecido
+ok: porta da sala aberta: arme recusado
+ok: porta fechada: arme aceito
+ok: porta aberta com a central armada: alarme so com o sensor A, degradado depois do Tcorr
+FIM: simulado passou (19 casos)
+
+== JSON publicado no cenario rede
+ok: 157 mensagens publicadas, todas JSON valido; a maior tem 335 bytes (limite do Adafruit IO: 1024): {'conexao': 55, 'estado': 17, 'eventos': 75, 'resposta': 10}

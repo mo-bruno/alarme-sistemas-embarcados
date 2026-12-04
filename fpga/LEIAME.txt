@@ -1,0 +1,263 @@
+ALARME G6 - FPGA COMPLETO (Basys 3, Vivado 2018.2)
+Pacote de 1/12/2026. VHDL-93, no estilo dos labs: processos simples, contadores
+"cont", estado em "ea", um arquivo por assunto, sem generic e sem package.
+
+AVISO IMPORTANTE
+Aqui nao ha Vivado. Tudo foi SIMULADO (10 testbenches, 167 casos, todos passando;
+ver sim/RESULTADO.txt), mas a sintese e o bitstream so rodam no Vivado de voces.
+Na primeira vez pode aparecer erro ou aviso que a simulacao nao pega.
+Se aparecer, mandem a mensagem do Vivado.
+
+--------------------------------------------------------------------------------
+1. O QUE TEM NO PACOTE
+--------------------------------------------------------------------------------
+etapa0_teste_pinos/   Teste de fiacao. Fazer PRIMEIRO. Tem o proprio LEIAME.
+aulas/                Blocos das aulas, usados como estao:
+                        DISP, Cont, Decod, Demux   display (biblioteca do display)
+                        disparo, Mede, gerador_cte ultrassom (projeto do ultrassom)
+                      Unica mudanca: no Demux, tres codigos viraram U, traco e
+                      apagado (linhas marcadas com ALTERADO).
+blocos/               Os 16 blocos novos do alarme.
+scripts/              pinos.xdc         arquivo de pinos (mestre da Basys com as
+                                        linhas usadas descomentadas, como na aula)
+                      cria_projeto.tcl  cria o projeto inteiro de uma vez
+                      monta_bd.tcl      monta so o Block Design
+                      ligacoes.txt      lista de todos os fios do Block Design
+topo/alarme_top.vhd   O mesmo Block Design escrito em VHDL (plano B e simulacao).
+sim/                  Testbenches e o resultado das simulacoes.
+PROTOCOLO_ESP32.txt   O que o FPGA manda e espera da ESP32 (para o firmware).
+
+--------------------------------------------------------------------------------
+2. COMO GERAR O BITSTREAM
+--------------------------------------------------------------------------------
+JEITO 1 - o script faz tudo
+  Abrir o Vivado 2018.2 > Tools > Run Tcl Script... > scripts/cria_projeto.tcl
+  Ele cria o projeto na pasta "vivado", adiciona os fontes e o pinos.xdc e monta
+  o Block Design. Depois e so clicar em Generate Bitstream.
+
+JEITO 2 - como no lab, com o script so para o Block Design
+  1. Create Project > RTL Project > xc7a35tcpg236-1, linguagem VHDL.
+  2. Add Sources > design sources > TODOS os .vhd de aulas/ e de blocos/.
+  3. Add Sources > constraints > scripts/pinos.xdc.
+  4. No Tcl Console (embaixo):  source C:/caminho/ate/scripts/monta_bd.tcl
+     (usar barra normal / no caminho). Ele cria o Block Design "alarme", liga
+     tudo, cria o wrapper e poe o wrapper como top.
+  5. Generate Bitstream.
+
+JEITO 3 - Block Design na mao (igual ao lab do ultrassom)
+  1. Passos 1 a 3 do jeito 2.
+  2. Create Block Design, nome "alarme".
+  3. Botao direito no diagrama > Add Module... e adicionar, um por vez:
+       tempo, chaves, botoes, disparo, Mede, gerador_cte, cond_z1, cond_z2,
+       cond_z3, cond_z4, mef_zona (4 vezes), mef_central, atuadores, teste,
+       painel, DISP, quadro, comandos.
+     Renomear (clicar no bloco e mudar o nome) para bater com o ligacoes.txt:
+       os quatro mef_zona para zona1, zona2, zona3 e zona4;
+       mef_central_0 para central_0.
+  4. Criar as portas externas (botao direito > Create Port) com os MESMOS nomes
+     do pinos.xdc: clk, sw[15:0], btnC, btnU, btnL, btnR, btnD, led[15:0],
+     seg[6:0], an[3:0], dp, pir, barreira, pres1, laser, reed, echo, pres2,
+     trigger, vibra, forca, pres3, som, toque, pres4, dados_tx, evt_req,
+     cmd_ack, cmd_res, evt_ack, arm_req, disarm_req, hb, modo_deg,
+     reinicia_esp, sirene, estrobo, nevoa, cerca.
+  5. Ligar os fios seguindo scripts/ligacoes.txt (um fio por linha).
+     Ficam sem ligar de proposito: Mede/led e gerador_cte/q3.
+  6. Validate Design (F6). Em Sources, botao direito no alarme.bd >
+     Create HDL Wrapper. Botao direito no wrapper > Set as Top.
+  7. Generate Bitstream.
+
+PLANO B - sem Block Design
+  Se o Block Design travar, adicionar topo/alarme_top.vhd aos fontes, botao
+  direito nele > Set as Top, e Generate Bitstream. E o mesmo circuito.
+
+Quando mudar um .vhd que esta no Block Design, o Vivado mostra a faixa
+"Refresh Changed Modules": clicar nela antes de gerar o bitstream de novo.
+
+--------------------------------------------------------------------------------
+3. OS BLOCOS, NA ORDEM EM QUE O SINAL ANDA
+--------------------------------------------------------------------------------
+tempo        Da um pulso a cada 1 ms (ms) e um a cada 1 s (um_seg). Todo bloco
+             conta tempo por esses pulsos, no mesmo clk de 100 MHz.
+filtro       Limpa sinal de NIVEL: so muda depois de 20 ms estavel.
+pulsos       Limpa sensor de PULSO: conta pulsos em 200 ms e guarda 3 s.
+chaves       Separa as 16 chaves: zonas, teste e atraso.
+botoes       Filtra os 5 botoes e gera um pulso por aperto.
+disparo      (aula) TRIG do ultrassom: 10 us a cada 0,1 s.
+Mede         (aula) Mede a largura do eco em ciclos de 10 ns.
+gerador_cte  (aula) Converte a medida em centimetros para o display.
+cond_z1      Zona 1: PIR + barreira.            Saidas: a, b, f, diag, tcorr.
+cond_z2      Zona 2: reed + ultrassom (compara com a referencia d0).
+cond_z3      Zona 3: vibracao + forca.
+cond_z4      Zona 4: som + toque (com a sirene ligada os sons novos sao
+             ignorados; o som que veio antes continua guardado).
+mef_zona     Maquina de estados da zona, usada 4 vezes: ISOLADA, MONITORA,
+             VIGIA, CONFIRMA, AL_NORMAL e AL_DEG (slides 12 a 14).
+mef_central  Maquina de estados da central: DESARMADA, ARMADA, ATRASO, DISPARO.
+atuadores    Sirene, estrobo (30 Hz), cerca (1 pulso por segundo) e nevoa.
+teste        Injecao de falhas pelas chaves e pelo BTNR (slide 15).
+painel       Monta o display e os LEDs.
+DISP         (aula) Display de 4 digitos.
+quadro       Manda o estado para a ESP32 pela serial (13 bytes).
+comandos     Recebe arme e desarme da ESP32, vigia o heartbeat e o reset.
+
+--------------------------------------------------------------------------------
+4. COMO USAR NA PLACA
+--------------------------------------------------------------------------------
+CHAVES
+  SW0 a SW3    habilita as zonas 1 a 4 (em 0 a zona fica ISOLADA)
+  SW4 e SW5    zona do teste: 00 zona 1, 01 zona 2, 10 zona 3, 11 zona 4
+  SW6 a SW8    modo de teste (SW6 e o bit menos significativo):
+                 000 sem teste              100 A, e B no limite do Tcorr
+                 001 so o sensor A          101 A, e B depois do Tcorr
+                 010 so o sensor B          110 sensor travado (falha)
+                 011 A, e B antes do Tcorr  111 falha de conexao
+  SW9 a SW15   atraso em segundos, em binario: SW9 = 1 s, SW10 = 2 s,
+               SW11 = 4 s, SW12 = 8 s, SW13 = 16 s, SW14 = 32 s, SW15 = 64 s.
+               Acima de 120 vale 120. Tudo em 0 = disparo imediato.
+BOTOES
+  BTNU arma      BTND desarma      BTNC reconhece o DEG guardado
+  BTNL guarda a distancia atual do ultrassom como referencia (d0)
+  BTNR aplica o teste escolhido nas chaves, enquanto estiver apertado
+DISPLAY
+  d 23   desarmada; o numero e a distancia do ultrassom em cm
+  A      armada
+  A 30   atraso: segundos que faltam
+  U  2   disparo; o numero e a zona que disparou primeiro
+  O ponto acende quando ha modo de teste nas chaves.
+LEDS
+  LD0-LD3  alarme das zonas 1-4        LD4-LD7  DEG das zonas 1-4
+  LD8 armada   LD9 atraso   LD10 disparo   LD11 teste
+  LD14 modo degradado       LD15 ESP32 viva (heartbeat chegando)
+
+O arme e RECUSADO (o display continua em "d") se alguma zona habilitada estiver
+com sensor acusando, se a zona 2 ainda nao tiver referencia do ultrassom, ou se
+todas as zonas estiverem isoladas.
+O DEG de um alarme degradado so apaga com BTNC, desarmada e com os sensores em
+repouso (vibracao e som seguram a evidencia por 3 s).
+
+ESTROBO EM 30 HZ (mudado em 3/12, era 2,5 Hz). O estrobo conta ciclos de clk
+(10 ns), e nao pulsos de 1 ms como o resto do alarme: 30 Hz pede 16,67 ms aceso e
+16,67 ms apagado, que nao cabe em ms inteiros. Periodo medido na simulacao:
+33,33 ms (29,99999 Hz). Portas iguais: o Block Design nao muda.
+
+ZONA 4 E A SIRENE (corrigido em 3/12). Com a sirene tocando, e por mais 0,5 s
+depois que ela para, o microfone e ignorado: senao a sirene dispararia a zona 4.
+O som que chegou ANTES da sirene continua guardado pelos 3 s de sempre.
+  - Atraso zero: a sirene comeca no primeiro sensor. Som e depois toque (ou os
+    dois juntos) = alarme normal. Toque e depois som = alarme degradado, porque
+    o microfone ja nao ouve.
+  - Atraso de 3 s ou mais nas chaves (SW9 + SW10, por exemplo): a confirmacao
+    acontece antes da sirene, e vale qualquer ordem. Com 2 s nao basta: o atraso
+    conta nos pulsos de 1 s, entao "2 s" podem durar pouco mais de 1 s.
+
+--------------------------------------------------------------------------------
+5. ANTES DE LIGAR OS SENSORES
+--------------------------------------------------------------------------------
+- LACO DE PRESENCA. Cada zona tem um pino que o conector liga ao GND (pres1 a
+  pres4 = JA3, JA9, JB3, JB9). Sem o cabo da zona, esse pino fica em 1 e a zona
+  entra em FALHA (LD de DEG aceso). Para testar sem os cabos prontos, ligar
+  esses quatro pinos ao GND com jumper.
+- ECHO do ultrassom e de 5 V: divisor de 1 k e 2 k antes da Basys.
+- Resistor de 1 k em serie em todo sinal de sensor; 330 ohms nos LEDs dos
+  optoacopladores.
+- POLARIDADE A CONFERIR no teste de pinos (etapa 0):
+    forca (LD7): o projeto supoe que o comparador vai a 0 ao pisar. Se for o
+      contrario, em blocos/cond_z3.vhd trocar  inverte => '1'  por  '0'.
+    toque (LD10): o projeto supoe 1 ao tocar. Se for o contrario, em
+      blocos/cond_z4.vhd trocar  inverte => '0'  por  '1'.
+- VIBRACAO: precisa de 3 pulsos em 200 ms. Se uma batida nao acusar, em
+  cond_z3.vhd baixar  minimo => "0011"  para "0010" ou "0001".
+- ULTRASSOM: ao ligar, a primeira leitura vira a referencia. Com a maquete
+  pronta e a porta fechada, apertar BTNL para guardar a referencia certa.
+- RESET DA ESP32: a saida reinicia_esp acende o LED de um PC817 (330 ohms em
+  serie); o transistor do PC817 liga o EN da ESP32 ao GND. Enquanto o firmware
+  estiver em desenvolvimento, deixar esse fio desligado: gravar pela USB para
+  o heartbeat, e o FPGA reiniciaria a ESP32 no meio da gravacao.
+- LASER: a saida "laser" fica sempre em 1. Se o laser for ligado direto no 5 V,
+  deixar esse pino sem ligar.
+
+--------------------------------------------------------------------------------
+6. ROTEIRO PARA A AULA DE 2/12 (75 minutos)
+--------------------------------------------------------------------------------
+Chegar com os DOIS bitstreams prontos: teste de pinos e alarme.
+ 0-15  Teste de pinos. Conferir cada LED e anotar LD7 e LD10 (polaridade).
+       SW0, SW1 e SW2: sirene, estrobo e cerca pela placa de potencia.
+15-30  Alarme, ainda sem sensores: jumpers nos lacos de presenca, SW0-SW3 em 1.
+       BTNU arma (display A). SW6 em 1 e BTNR: alarme da zona 1 (LD0),
+       e depois de 2 s o DEG (LD4). BTND, BTNC. Repetir com atraso nas chaves.
+30-60  Sensores de verdade, uma zona por vez (as outras com a chave em 0).
+       Zona 2: conferir a distancia no display e guardar d0 com BTNL.
+60-70  Medidas para o relatorio: osciloscopio no pino CERCA (1 pulso por
+       segundo, 150 ms) e no ESTROBO (30 Hz). Filmar um disparo completo.
+70-75  ESP32, se der tempo: ver se LD15 acende com o heartbeat.
+
+--------------------------------------------------------------------------------
+7. ONDE MUDAR CADA COISA (PARA A ARGUICAO)
+--------------------------------------------------------------------------------
+Tcorr de uma zona          blocos/cond_zN.vhd, linha "tcorr <= ...(2000, 16)"
+                           (em ms; nas zonas 3 e 4 tem de ser menor que 3000).
+                           Na simulacao: constante TCORR do sim/tb_mef_zona.vhd.
+Limiar do ultrassom        blocos/cond_z2.vhd, "constant limiar" (5800 por cm).
+                           Hoje 11600 = 2 cm (era 5 cm ate 3/12).
+Leituras para valer        blocos/cond_z2.vhd, os dois "3" de "fora".
+Frequencia do estrobo      blocos/atuadores.vhd, "meio_estrobo" (50.000.000 / Hz,
+                           em ciclos de 10 ns). Hoje 1666667 = 30 Hz (era 2,5 Hz
+                           ate 3/12). Nas simulacoes o estrobo NAO acelera.
+Pulso da cerca             blocos/atuadores.vhd, "largura_cerca" (ms).
+Polaridade de um sensor    "inverte" na linha do sensor, no cond_zN.vhd.
+Pulsos da vibracao/som     "minimo" na linha do sensor, no cond_z3 ou cond_z4.
+Tempo do filtro            blocos/filtro.vhd, o "19" (20 ms).
+Trocar o par de sensores   o cond_zN.vhd da zona (usar "filtro" para sensor de
+de uma zona                nivel e "pulsos" para sensor de pulso) e os nomes
+                           das portas no pinos.xdc.
+O que o display mostra     blocos/painel.vhd. O desenho das letras: aulas/Demux.vhd.
+Teto do atraso             blocos/mef_central.vhd, os dois "120".
+Heartbeat e reset          blocos/comandos.vhd: 3000 (ms sem heartbeat),
+                           9999 (espera antes do reset) e 10199 (fim do pulso).
+Velocidade da serial       blocos/quadro.vhd, "ciclos_bit" (100 MHz / bps).
+
+--------------------------------------------------------------------------------
+8. SIMULACAO
+--------------------------------------------------------------------------------
+sim/RESULTADO.txt tem a saida de todos os testbenches. Cada "ok" e um caso
+conferido sozinho pelo testbench (assert).
+  tb_sensores     filtro e pulsos: repique, janela, 3 s, inibicao
+  tb_mef_zona     a tabela do enunciado: so A, so B, A e B no prazo, juntos,
+                  01 -> 00 -> 10 sem reiniciar, falha, isolamento, reconhecimento
+  tb_teste_zona   confirmacao ANTES, NO LIMITE e DEPOIS do Tcorr
+  tb_ultrassom    Mede da aula + cond_z2 com um HC-SR04 simulado
+  tb_central      arme aceito e recusado, atraso (0 e teto de 120 s), disparo,
+                  estrobo de 30 Hz, cerca e duas zonas no mesmo ciclo (vale a de
+                  menor numero)
+  tb_painel       o que aparece no display em cada estado
+  tb_quadro       os 13 bytes da serial e o EVT_REQ / EVT_ACK
+  tb_comandos     pedidos da ESP32, heartbeat e reset
+  topo/tb_alarme_top   o alarme inteiro, do pino do sensor ate as saidas, e no
+                       fim o periodo do estrobo de 30 Hz medido
+  topo/tb_zona4        o alarme inteiro so com a zona 4: som e toque nas duas
+                       ordens, com e sem atraso, e a sirene parando
+
+Para rodar no Vivado: Add Sources > simulation sources > o tb desejado;
+em Simulation Sources, botao direito no tb > Set as Top; Run Simulation >
+Run Behavioral Simulation > Run All. As mensagens "ok: ..." saem no Tcl Console.
+Nos testbenches de bloco, 1 ms vale 10 ciclos de clk, para andar rapido.
+
+O tb_alarme_top precisa de dois arquivos da pasta sim/topo no lugar dos
+originais, so na simulacao: tempo_rapido.vhd (no lugar de tempo.vhd) e
+Cont_sim.vhd (no lugar de Cont.vhd). O mais simples e criar um projeto so
+para essa simulacao.
+
+--------------------------------------------------------------------------------
+9. DIFERENCAS PARA O PLANO ESCRITO
+--------------------------------------------------------------------------------
+- Clock: os blocos usam o clk de 100 MHz direto, com os pulsos do bloco "tempo".
+  Nao ha clk_wiz nem contador da Xilinx: o Block Design so tem modulos VHDL.
+- ESP_EN virou reinicia_esp, ativo em 1, por um PC817. Um modulo de Block Design
+  nao consegue por um pino em alta impedancia.
+- Ultrassom: usa disparo e Mede das aulas, sem mudar nada. Por isso a porta do
+  eco se chama "echo" e o pinos.xdc tem a mesma linha CLOCK_DEDICATED_ROUTE do
+  projeto da aula.
+- So ha o atraso de entrada (o do enunciado). Nao ha tempo de saida.
+- Ainda nao feitos: autoteste do laser e espera de 1 minuto do PIR.
+
+PROXIMAS ENTREGAS: firmware da ESP32, backend com banco, e app.

@@ -1,0 +1,52 @@
+ALARME G6 - ETAPA 0: TESTE DE PINOS
+Basys 3 (xc7a35tcpg236-1), Vivado 2018.2
+
+PARA QUE SERVE
+Conferir a fiacao com a placa de verdade, antes de qualquer logica.
+Sao so dois arquivos: teste_pinos.vhd e pinos.xdc.
+O pinos.xdc e o MESMO do alarme. O que passar aqui vale para o projeto todo.
+
+COMO GERAR O BITSTREAM (igual aos primeiros labs, sem Block Design)
+1. Create Project > RTL Project > placa xc7a35tcpg236-1.
+2. Add Sources > Add or create design sources > teste_pinos.vhd.
+3. Add Sources > Add or create constraints > pinos.xdc.
+4. Generate Bitstream. Depois, Open Hardware Manager > Program Device.
+
+O QUE CADA LED MOSTRA
+  LD0   PIR                      aceso com movimento
+  LD1   barreira optica          aceso com o feixe CORTADO
+  LD2   presenca da zona 1       aceso com o conector SOLTO
+  LD3   reed                     aceso com a porta ABERTA
+  LD4   eco do ultrassom         pisca enquanto o sensor responde
+  LD5   presenca da zona 2
+  LD6   vibracao                 pisca a cada batida
+  LD7   forca (comparador)       conferir: acende ou apaga ao pisar?
+  LD8   presenca da zona 3
+  LD9   som                      pisca a cada palma
+  LD10  toque                    conferir: acende ao tocar?
+  LD11  presenca da zona 4
+  LD12  EVT_ACK   (ESP32 GPIO25)
+  LD13  ARM_REQ   (ESP32 GPIO26)
+  LD14  DISARM_REQ(ESP32 GPIO27)
+  LD15  HB        (ESP32 GPIO4)
+
+O QUE CADA CHAVE LIGA
+  SW0   sirene        SW1   estrobo       SW2   cerca        SW3   nevoa (LED)
+  SW4   laser         SW5   DADOS_TX      SW6   EVT_REQ      SW7   CMD_ACK
+  SW8   CMD_RES       SW9   MODO_DEG      SW10  reinicia_esp: reset da ESP32 (cuidado)
+
+DISPLAY E BOTOES
+O display acende todos os segmentos dos quatro digitos.
+Apertar qualquer um dos cinco botoes apaga o display enquanto estiver apertado.
+
+ANOTAR NO TESTE (isso fecha as constantes do alarme)
+- LD7: o comparador do sensor de forca vai para 1 ou para 0 quando pisa?
+- LD10: o sensor de toque vai para 1 quando toca?
+- LD2, LD5, LD8, LD11: apagam com o conector da zona encaixado?
+- SW0, SW1, SW2: sirene, estrobo e cerca ligam pela placa de potencia?
+
+CUIDADOS
+- So entra 3,3 V no Pmod. O ECHO do ultrassom e de 5 V: passa pelo divisor
+  (1 k em serie e 2 k para o GND) antes de chegar na Basys.
+- Resistor de 1 k em serie em todo sinal que chega ao Pmod.
+- O TRIG sai sozinho o tempo todo (pulso de 10 us a cada 0,1 s).

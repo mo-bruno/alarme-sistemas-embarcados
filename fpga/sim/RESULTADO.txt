@@ -1,0 +1,199 @@
+RESULTADO DAS SIMULACOES (GHDL 4.1.0, VHDL-93)
+Cada linha 'ok' e um caso conferido automaticamente pelo testbench.
+
+== tb_sensores
+ok: ao ligar, nenhum sensor acusa (nem o de repouso em 1)
+ok: filtro: repique nao passa
+ok: filtro: 15 ms estavel ainda nao vale
+ok: filtro: 25 ms estavel vale
+ok: filtro: volta a 0 depois de 25 ms
+ok: filtro invertido: nivel baixo = acusando
+ok: filtro invertido: nivel alto = repouso
+ok: vibracao: 2 pulsos na janela nao valem
+ok: vibracao: pulsos espacados alem de 200 ms nao se somam
+ok: vibracao: 3 pulsos em 200 ms valem
+ok: vibracao: evidencia ainda guardada perto de 3 s
+ok: vibracao: evidencia some depois de 3 s
+ok: som: um pulso para baixo vale
+ok: som: a sirene liga, mas o som que veio antes continua guardado
+ok: som: a evidencia guardada vence nos 3 s de sempre
+ok: som: pulso novo ignorado com a sirene ligada
+ok: som: volta a valer sem a inibicao
+FIM: tb_sensores passou em todos os casos
+
+== tb_mef_zona
+ok: ISOLADA: AL = 0 e DEG = 1
+ok: MONITORA: AL = 0 e DEG = F = 0
+ok: VIGIA: AL = 0 e DEG = 0
+ok: so A: CONFIRMA, AL = 1 e DEG = 0 durante o Tcorr
+ok: so A: ainda em CONFIRMA antes do fim do Tcorr
+ok: so A: AL_DEG depois do Tcorr
+ok: desarme: AL = 0, DEG continua guardado
+ok: reconhecimento com teste valido: DEG = 0
+ok: so B: CONFIRMA
+ok: so B: AL_DEG depois do Tcorr
+ok: A e depois B no prazo: AL_NORMAL, DEG = 0
+ok: AL_NORMAL fica guardado, DEG = 0
+ok: A e B juntos: AL_NORMAL direto
+ok: volta a 00: continua em CONFIRMA com AL guardado
+ok: 10 depois de 01: ainda dentro do Tcorr contado desde o primeiro
+ok: sem 11 ate o Tcorr: AL_DEG (a contagem nao reiniciou)
+ok: F = 1 sem evidencia: AL = 0, DEG = 1
+ok: F = 1 com evidencia: AL_DEG sem espera
+ok: F = 1 com AL guardado: AL_DEG
+ok: reconhecer com falha presente: DEG continua
+ok: chave em 0 durante o alarme: ISOLADA
+ok: EN = 1 com a central armada: continua ISOLADA
+ok: EN = 1 e central desarmada: MONITORA
+ok: sem diagnostico: fica em MONITORA
+ok: diagnostico concluido: VIGIA
+ok: teste forca A: CONFIRMA
+ok: teste forca A e B: AL_NORMAL
+FIM: tb_mef_zona passou em todos os casos
+
+== tb_teste_zona
+ok: modo 001, so A: alarme e DEG depois do Tcorr
+ok: modo 010, so B: alarme e DEG depois do Tcorr
+ok: modo 011, B ANTES do fim do Tcorr: alarme normal, DEG = 0
+ok: modo 100, B NO LIMITE do Tcorr: alarme normal, DEG = 0
+ok: modo 101, B DEPOIS do Tcorr: alarme degradado
+ok: modo 110, sensor travado: DEG = 1 sem alarme
+FIM: tb_teste_zona passou em todos os casos
+
+== tb_ultrassom
+ok: a 10 cm: referencia d0 guardada, sem evidencia e sem falha
+ok: a 11 cm (1 cm de diferenca): abaixo do limiar de 2 cm, sem evidencia
+ok: a 13 cm (3 cm de diferenca): duas leituras ainda nao valem
+ok: a 13 cm: depois de 3 leituras seguidas, evidencia
+ok: a 7 cm (3 cm mais perto que d0): tambem e evidencia
+ok: de volta a 10 cm: evidencia some
+ok: sem eco: 6 leituras ainda nao sao falha
+ok: sem eco por mais de 10 leituras: falha (leitura travada)
+ok: eco de volta: falha some
+ok: a 20 cm com d0 de 10 cm: evidencia
+ok: BTNL guarda 20 cm como nova referencia: sem evidencia
+ok: reed em 1 (porta aberta): sensor A acusa
+ok: conector solto: falha da zona
+FIM: tb_ultrassom passou em todos os casos
+
+== tb_central
+ok: liga DESARMADA, com todas as saidas em 0
+ok: arme recusado com todas as zonas isoladas
+ok: arme recusado com evidencia numa zona habilitada
+ok: arme recusado com zona habilitada sem diagnostico
+ok: arme aceito: evidencia so em zona isolada nao conta
+ok: primeiro AL: ATRASO de 3 s, zona 2, saidas ainda em 0
+ok: ainda em ATRASO depois de 2 s
+ok: fim do atraso: DISPARO com sirene e nevoa
+ok: estrobo: 30 Hz (periodo de 33,33 ms, metade aceso)
+ok: cerca: um pulso de 150 ms por segundo
+ok: arme pedido durante o disparo: respondido, sem mudar nada
+ok: desarme: DESARMADA, todas as saidas em 0
+ok: arme pela ESP32 aceito
+ok: atraso zero: DISPARO imediato, zona 4
+ok: desarme pela ESP32
+ok: armada de novo, atraso zero
+ok: duas zonas no mesmo ciclo (2 e 4): DISPARO, primeira zona = 2
+ok: desarme depois das duas zonas
+ok: atraso de 127 nas chaves: limitado a 120 s
+ok: desarme durante o atraso: nao dispara
+FIM: tb_central passou em todos os casos
+
+== tb_painel
+ok: desarmada a 23 cm: d 23
+ok: desarmada a 105 cm: d105
+ok: armada: A e LD8
+ok: atraso de 120 s: A120 e LD9
+ok: atraso de 47 s: A 47
+ok: atraso de 7 s: A  7
+ok: disparo pela zona 3: U  3 e LD10
+ok: LEDs de alarme, DEG e modo degradado
+ok: teste: ponto e LD11; ESP32 viva: LD15
+FIM: tb_painel passou em todos os casos
+
+== tb_quadro
+ok: sem mudanca: linha em repouso e EVT_REQ em 0
+ok: mudanca: quadro com central ARMADA e zona 1 habilitada em VIGIA
+ok: mudanca: EVT_REQ em 1 ate a ESP32 confirmar
+ok: pulso em EVT_ACK: EVT_REQ volta a 0
+ok: quadro de 1 s: traz o atraso (45) e nao levanta EVT_REQ
+ok: zona 1 em CONFIRMA: bit de A guardado mesmo depois de o sensor voltar a 0
+ok: nova mudanca: EVT_REQ em 1
+ok: byte da central: DISPARO, modo degradado, teste e primeira zona = 3
+ok: zona 3: AL_DEG com DEG, falha, B guardado e teste em modo 101
+ok: zona 4 fora de tudo: bytes em zero
+FIM: tb_quadro passou em todos os casos
+
+== tb_comandos
+ok: sem heartbeat ao ligar: ESP32 dada como parada
+ok: pedido de arme sem heartbeat: ignorado
+ok: heartbeat chegando: ESP32 viva
+ok: pedido de arme: um pulso para a central, CMD_ACK = 1 e CMD_RES = 1
+ok: linha segurada em 1 nao repete o pedido
+ok: ESP32 soltou a linha: CMD_ACK volta a 0
+ok: arme recusado pela central: CMD_ACK = 1 e CMD_RES = 0
+ok: pedido de desarme atendido
+ok: as duas linhas em 1: ignorado
+ok: pulso de 5 ms na linha: filtrado
+ok: 2,5 s sem heartbeat: ainda tolerado
+ok: mais de 3 s sem heartbeat: ESP32 travada
+ok: 10 s travada: um pulso de reset
+ok: sem voltar: no maximo 3 resets
+ok: depois dos 3 resets, para de tentar
+ok: heartbeat de volta: ESP32 viva de novo
+FIM: tb_comandos passou em todos os casos
+
+== tb_alarme_top (alarme inteiro, com tempo_rapido)
+ok: ao ligar: desarmada, saidas em 0, laser ligado
+ok: zona 2 isolada pela chave: so ela em DEG, modo degradado em 1
+ok: BTNU: armada, sem alarme
+ok: PIR: alarme da zona 1 e inicio do atraso, sem som ainda
+ok: barreira confirmou no prazo: zona 1 em alarme normal, sem DEG
+ok: fim do atraso: DISPARO com sirene e nevoa
+ok: em 2 s: estrobo aceso e 2 pulsos da cerca
+ok: som durante a sirene: zona 4 nao dispara
+ok: tres batidas: alarme da zona 3, ainda sem DEG
+ok: zona 3 sem confirmacao ate o Tcorr: alarme degradado
+ok: quadro serial: central em DISPARO, primeira zona = 1, modo degradado
+ok: quadro serial: zona 1 normal com A e B guardados; zona 3 degradada so com A
+ok: EVT_REQ em 1: ninguem confirmou ainda
+ok: BTND: desarmada, saidas em 0, alarmes soltos
+ok: DEG da zona 3 continua guardado depois do desarme
+ok: BTNC com os sensores em repouso: DEG reconhecido
+ok: pedido da ESP32 sem heartbeat: ignorado
+ok: heartbeat: LD15 aceso, ESP32 viva
+ok: arme pedido pela ESP32: aceito e respondido
+ok: desarme pedido pela ESP32: feito e respondido
+ok: arme com sensor acusando: recusado (CMD_RES = 0)
+ok: modo de teste nas chaves: LD11 e ponto do display acesos
+ok: armada para o teste
+ok: BTNR, teste na zona 1: alarme na hora e disparo imediato (atraso 0)
+ok: teste com B depois do Tcorr: zona 1 degradada
+ok: fim do teste: tudo de volta ao repouso
+ok: atraso zero: DISPARO com o estrobo aceso
+ok: estrobo no alarme inteiro: 30 Hz (periodo de 33,33 ms, metade aceso)
+ok: desarme: sirene e estrobo apagados
+FIM: tb_alarme_top passou em todos os casos
+
+== tb_zona4 (alarme inteiro, so a zona 4, sensores de verdade)
+ok: so a zona 4 habilitada: ela sem DEG, as outras tres isoladas
+ok: armada, atraso zero
+ok: som: alarme da zona 4 e disparo imediato, com sirene
+ok: atraso zero, som e depois toque: alarme NORMAL, sem DEG
+ok: atraso zero, som e toque juntos: alarme NORMAL
+ok: toque: alarme e sirene na hora, ainda sem DEG
+ok: atraso zero, toque e depois som: degradado (o microfone nao ouve com a sirene)
+ok: atraso de 5 s, toque e depois som: alarme NORMAL
+ok: atraso de 5 s, som e depois toque: alarme NORMAL
+ok: so o som: alarme, ainda dentro do Tcorr
+ok: so o som ate o Tcorr: degradado
+ok: so o toque ate o Tcorr: degradado
+ok: toque 2,5 s depois do som: fora do Tcorr, degradado
+ok: desarme: sirene desligada, DEG ainda guardado
+ok: som 0,1 s depois de a sirene parar: ignorado, e o BTNC reconhece o DEG
+ok: som 0,7 s depois: ja vale, e o arme e recusado com o sensor acusando
+ok: 3 s depois o som guardado vence e o arme e aceito
+ok: desarme: zona 4 de volta ao repouso
+ok: atraso de 3 s, toque e som 1,95 s depois, em 5 pontos do segundo: sempre NORMAL
+ok: atraso de 2 s, a mesma manobra: a sirene chega antes do som, degradado
+FIM: tb_zona4 passou em todos os casos

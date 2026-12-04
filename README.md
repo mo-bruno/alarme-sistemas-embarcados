@@ -1,0 +1,49 @@
+# Alarme perimetral de 4 zonas (G6)
+
+Projeto Final de Sistemas Embarcados, Universidade Presbiteriana Mackenzie, Prof. Newton Licciardi. Apresentação em 10/12/2026.
+
+Uma casa em maquete com quatro zonas e dois sensores por zona. O FPGA (Basys 3) decide o alarme sozinho, em tempo determinado. A ESP32 e a nuvem só supervisionam, guardam o histórico e levam pedidos de arme e desarme: sem internet, o alarme continua funcionando.
+
+![Arquitetura: sensores, FPGA, saídas, ESP32, Adafruit IO, backend e painel](docs/figuras/relatorio/image1.png)
+
+## Estrutura
+
+| Pasta | Conteúdo |
+| --- | --- |
+| [`fpga/`](fpga) | VHDL dos blocos (novos e das aulas), Block Design em Tcl e PDF, `pinos.xdc`, testbenches e teste de pinos |
+| [`esp32/`](esp32) | Firmware da ESP32 (Arduino IDE) e testes no PC |
+| [`backend/`](backend) | Coletor MQTT, API, banco, alertas, estatísticas e agente (Python) |
+| [`maquete/`](maquete) | Arquivos de impressão (STL), fonte CAD, manual de montagem, guia de solda e visão geral dos fios |
+| [`docs/`](docs) | Relatório, uso na Basys e explicação dos blocos do FPGA |
+
+A aplicação do painel (`app/`) está em construção.
+
+## Como reproduzir
+
+1. **Teste de pinos:** [`fpga/etapa0_teste_pinos/LEIAME.txt`](fpga/etapa0_teste_pinos/LEIAME.txt).
+2. **Bitstream:** Vivado 2018.2 com `fpga/scripts/cria_projeto.tcl`; detalhes em [`fpga/LEIAME.txt`](fpga/LEIAME.txt).
+3. **Solda e montagem:** [guia de solda](maquete/guia-de-solda.md), [arquivos de impressão](maquete/impressao/LEIAME.txt) e [manual de montagem](maquete/manual-de-montagem.md).
+4. **Firmware:** copie `segredos_exemplo.h` para `segredos.h` e siga [`esp32/LEIAME.txt`](esp32/LEIAME.txt).
+5. **Backend:** copie `.env.exemplo` para `.env` e siga [`backend/LEIAME.md`](backend/LEIAME.md).
+6. **Uso:** [como usar o alarme na Basys](docs/como-usar.md).
+
+Nenhuma chave vai para o repositório: `segredos.h` e `.env` ficam só na máquina de cada um.
+
+## Testes
+
+| Parte | Como rodar | Resultado |
+| --- | --- | --- |
+| FPGA | `bash fpga/ferramentas/roda_tudo.sh` (GHDL) | 167 casos, [`fpga/sim/RESULTADO.txt`](fpga/sim/RESULTADO.txt) |
+| Firmware | `bash esp32/testes_pc/roda_testes.sh` (g++) | 140 casos, [`esp32/testes_pc/RESULTADO.txt`](esp32/testes_pc/RESULTADO.txt) |
+| Backend | `cd backend && python -m pytest testes` | 49 testes |
+
+## Documentação
+
+- [Relatório](docs/relatorio.md): MEFs, temporizações, testes e decisões de projeto.
+- [Por dentro do alarme](docs/por-dentro-do-alarme.md): o que cada bloco do FPGA faz.
+- [Visão geral dos fios](maquete/visao-geral-dos-fios.md): do sensor até a Basys, em figuras.
+- Vídeo no YouTube: a preencher.
+
+## Grupo
+
+Bruno Marques de Oliveira, Cauê Adaniya, Rafael Benites e Sabrina.

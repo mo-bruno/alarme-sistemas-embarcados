@@ -1,0 +1,43 @@
+# Saida da simulacao do alarme inteiro (alarme_top) no GHDL. As linhas QUADRO sao os 13 bytes,
+# em hexadecimal, que o bloco quadro.vhd mandou pela serial. Gerado com sim/topo/tb_alarme_top.vhd.
+ok: ao ligar: desarmada, saidas em 0, laser ligado
+ok: zona 2 isolada pela chave: so ela em DEG, modo degradado em 1
+ok: BTNU: armada, sem alarme
+ok: PIR: alarme da zona 1 e inicio do atraso, sem som ainda
+ok: barreira confirmou no prazo: zona 1 em alarme normal, sem DEG
+QUADRO A50004080008000800080000A1
+QUADRO A50116E400080022002200015F
+ok: fim do atraso: DISPARO com sirene e nevoa
+QUADRO A50217E400080022002200005C
+QUADRO A50317E400080022002200005D
+ok: em 2 s: 5 piscadas do estrobo (2,5 Hz) e 2 pulsos da cerca
+ok: som durante a sirene: zona 4 nao dispara
+ok: tres batidas: alarme da zona 3, ainda sem DEG
+QUADRO A50417E400080022002200005A
+QUADRO A50517E400080063002200001A
+ok: zona 3 sem confirmacao ate o Tcorr: alarme degradado
+QUADRO A50617E4000800630022000019
+QUADRO A50717E40008006D0022000016
+ok: quadro serial: central em DISPARO, primeira zona = 1, modo degradado
+ok: quadro serial: zona 1 normal com A e B guardados; zona 3 degradada so com A
+ok: EVT_REQ em 1: ninguem confirmou ainda
+ok: BTND: desarmada, saidas em 0, alarmes soltos
+ok: DEG da zona 3 continua guardado depois do desarme
+QUADRO A50817E40008006D0022000019
+QUADRO A5090421000800290021000089
+QUADRO A50A042100080029002100008A
+ok: BTNC com os sensores em repouso: DEG reconhecido
+ok: pedido da ESP32 sem heartbeat: ignorado
+ok: heartbeat: LD15 aceso, ESP32 viva
+ok: arme pedido pela ESP32: aceito e respondido
+ok: desarme pedido pela ESP32: feito e respondido
+QUADRO A50B042100080029002100008B
+ok: arme com sensor acusando: recusado (CMD_RES = 0)
+ok: modo de teste nas chaves: LD11 e ponto do display acesos
+ok: armada para o teste
+ok: BTNR, teste na zona 1: alarme na hora e disparo imediato (atraso 0)
+QUADRO A50C0421000800210021000084
+QUADRO A50D1F230B0800220022000097
+ok: teste com B depois do Tcorr: zona 1 degradada
+ok: fim do teste: tudo de volta ao repouso
+FIM: tb_dump passou

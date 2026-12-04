@@ -1,0 +1,116 @@
+LIGACOES DO BLOCK DESIGN DO ALARME G6
+Cada linha e um fio: de onde sai -> onde entra.
+
+clk            porta clk                -> tempo_0/clk, chaves_0/clk, botoes_0/clk, disparo_0/clk, Mede_0/clk, cond_z1_0/clk, cond_z2_0/clk, cond_z3_0/clk, cond_z4_0/clk, zona1/clk, zona2/clk, zona3/clk, zona4/clk, central_0/clk, atuadores_0/clk, teste_0/clk, DISP_0/clk, quadro_0/clk, comandos_0/clk
+ms             tempo_0/ms               -> botoes_0/ms, cond_z1_0/ms, cond_z2_0/ms, cond_z3_0/ms, cond_z4_0/ms, zona1/ms, zona2/ms, zona3/ms, zona4/ms, atuadores_0/ms, teste_0/ms, comandos_0/ms
+um_seg         tempo_0/um_seg           -> central_0/um_seg, quadro_0/um_seg
+sw [16]        porta sw                 -> chaves_0/sw
+tz [2]         chaves_0/tz              -> teste_0/tz, quadro_0/tz
+tm [3]         chaves_0/tm              -> teste_0/tm, quadro_0/tm
+atraso [7]     chaves_0/atraso          -> central_0/atraso
+en1            chaves_0/en1             -> zona1/en, central_0/en1, quadro_0/en1
+en2            chaves_0/en2             -> zona2/en, central_0/en2, quadro_0/en2
+en3            chaves_0/en3             -> zona3/en, central_0/en3, quadro_0/en3
+en4            chaves_0/en4             -> zona4/en, central_0/en4, quadro_0/en4
+btnU           porta btnU               -> botoes_0/btnU
+btnD           porta btnD               -> botoes_0/btnD
+btnC           porta btnC               -> botoes_0/btnC
+btnL           porta btnL               -> botoes_0/btnL
+btnR           porta btnR               -> botoes_0/btnR
+arma           botoes_0/arma            -> central_0/arma
+desarma        botoes_0/desarma         -> central_0/desarma
+reconhece      botoes_0/reconhece       -> zona1/reconhece, zona2/reconhece, zona3/reconhece, zona4/reconhece
+capta          botoes_0/capta           -> cond_z2_0/capta
+aplica         botoes_0/aplica          -> teste_0/aplica
+trigger        disparo_0/trigger        -> Mede_0/trigger, cond_z2_0/trigger, porta trigger
+clkout         disparo_0/clkout         -> gerador_cte_0/clk
+echo           porta echo               -> Mede_0/echo
+cont2 [32]     Mede_0/cont2             -> gerador_cte_0/cont2, cond_z2_0/cont2
+dist2 [4]      gerador_cte_0/q2         -> painel_0/dist2
+dist1 [4]      gerador_cte_0/q1         -> painel_0/dist1
+dist0 [4]      gerador_cte_0/q0         -> painel_0/dist0
+pir            porta pir                -> cond_z1_0/pir
+barreira       porta barreira           -> cond_z1_0/barreira
+pres1          porta pres1              -> cond_z1_0/pres
+a1             cond_z1_0/a              -> zona1/a, quadro_0/a1
+b1             cond_z1_0/b              -> zona1/b, quadro_0/b1
+f1             cond_z1_0/f              -> zona1/f, quadro_0/f1
+diag1          cond_z1_0/diag           -> zona1/diag, central_0/diag1
+tcorr1 [16]    cond_z1_0/tcorr          -> zona1/tcorr, teste_0/tcorr1
+laser          cond_z1_0/laser          -> porta laser
+reed           porta reed               -> cond_z2_0/reed
+pres2          porta pres2              -> cond_z2_0/pres
+a2             cond_z2_0/a              -> zona2/a, quadro_0/a2
+b2             cond_z2_0/b              -> zona2/b, quadro_0/b2
+f2             cond_z2_0/f              -> zona2/f, quadro_0/f2
+diag2          cond_z2_0/diag           -> zona2/diag, central_0/diag2
+tcorr2 [16]    cond_z2_0/tcorr          -> zona2/tcorr, teste_0/tcorr2
+vibra          porta vibra              -> cond_z3_0/vibra
+forca          porta forca              -> cond_z3_0/forca
+pres3          porta pres3              -> cond_z3_0/pres
+a3             cond_z3_0/a              -> zona3/a, quadro_0/a3
+b3             cond_z3_0/b              -> zona3/b, quadro_0/b3
+f3             cond_z3_0/f              -> zona3/f, quadro_0/f3
+diag3          cond_z3_0/diag           -> zona3/diag, central_0/diag3
+tcorr3 [16]    cond_z3_0/tcorr          -> zona3/tcorr, teste_0/tcorr3
+som            porta som                -> cond_z4_0/som
+toque          porta toque              -> cond_z4_0/toque
+pres4          porta pres4              -> cond_z4_0/pres
+sirene         atuadores_0/sirene       -> cond_z4_0/sirene, porta sirene
+a4             cond_z4_0/a              -> zona4/a, quadro_0/a4
+b4             cond_z4_0/b              -> zona4/b, quadro_0/b4
+f4             cond_z4_0/f              -> zona4/f, quadro_0/f4
+diag4          cond_z4_0/diag           -> zona4/diag, central_0/diag4
+tcorr4 [16]    cond_z4_0/tcorr          -> zona4/tcorr, teste_0/tcorr4
+armada         central_0/armada         -> zona1/armada, zona2/armada, zona3/armada, zona4/armada
+t1 [3]         teste_0/t1               -> zona1/t
+al1            zona1/al                 -> central_0/al1, painel_0/al1
+deg1           zona1/deg                -> painel_0/deg1, quadro_0/deg1
+ev1            zona1/ev                 -> central_0/ev1
+est1 [3]       zona1/estado             -> quadro_0/est1
+t2 [3]         teste_0/t2               -> zona2/t
+al2            zona2/al                 -> central_0/al2, painel_0/al2
+deg2           zona2/deg                -> painel_0/deg2, quadro_0/deg2
+ev2            zona2/ev                 -> central_0/ev2
+est2 [3]       zona2/estado             -> quadro_0/est2
+t3 [3]         teste_0/t3               -> zona3/t
+al3            zona3/al                 -> central_0/al3, painel_0/al3
+deg3           zona3/deg                -> painel_0/deg3, quadro_0/deg3
+ev3            zona3/ev                 -> central_0/ev3
+est3 [3]       zona3/estado             -> quadro_0/est3
+t4 [3]         teste_0/t4               -> zona4/t
+al4            zona4/al                 -> central_0/al4, painel_0/al4
+deg4           zona4/deg                -> painel_0/deg4, quadro_0/deg4
+ev4            zona4/ev                 -> central_0/ev4
+est4 [3]       zona4/estado             -> quadro_0/est4
+arma_esp       comandos_0/arma_esp      -> central_0/arma_esp
+desarma_esp    comandos_0/desarma_esp   -> central_0/desarma_esp
+disparo        central_0/disparo        -> atuadores_0/disparo
+est_c [2]      central_0/estado         -> painel_0/central, quadro_0/central
+resta [7]      central_0/resta          -> painel_0/resta, quadro_0/resta
+zona [3]       central_0/zona           -> painel_0/zona, quadro_0/zona
+feito          central_0/feito          -> comandos_0/feito
+aceito         central_0/aceito         -> comandos_0/aceito
+estrobo        atuadores_0/estrobo      -> porta estrobo
+cerca          atuadores_0/cerca        -> porta cerca
+nevoa          atuadores_0/nevoa        -> porta nevoa
+em_teste       teste_0/em_teste         -> painel_0/em_teste, quadro_0/em_teste
+esp_viva       comandos_0/esp_viva      -> painel_0/esp_viva
+dq3 [4]        painel_0/q3              -> DISP_0/q3
+dq2 [4]        painel_0/q2              -> DISP_0/q2
+dq1 [4]        painel_0/q1              -> DISP_0/q1
+dq0 [4]        painel_0/q0              -> DISP_0/q0
+led [16]       painel_0/led             -> porta led
+dp             painel_0/dp              -> porta dp
+modo_deg       painel_0/modo_deg        -> porta modo_deg
+seg [7]        DISP_0/seg               -> porta seg
+an [4]         DISP_0/an                -> porta an
+evt_ack        porta evt_ack            -> quadro_0/evt_ack
+dados_tx       quadro_0/dados_tx        -> porta dados_tx
+evt_req        quadro_0/evt_req         -> porta evt_req
+arm_req        porta arm_req            -> comandos_0/arm_req
+disarm_req     porta disarm_req         -> comandos_0/disarm_req
+hb             porta hb                 -> comandos_0/hb
+cmd_ack        comandos_0/cmd_ack       -> porta cmd_ack
+cmd_res        comandos_0/cmd_res       -> porta cmd_res
+reinicia_esp   comandos_0/reinicia_esp  -> porta reinicia_esp

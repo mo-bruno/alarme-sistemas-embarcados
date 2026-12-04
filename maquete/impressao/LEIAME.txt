@@ -1,0 +1,88 @@
+MAQUETE G6 - PACOTE DE IMPRESSAO (versao final, 3/12/2026)
+Bruno Oliveira, grupo G6, Sistemas Embarcados (Mackenzie)
+Este pacote substitui tudo o que foi mandado antes (lote 1, lote 2, lote 3).
+
+RESUMO
+  11 mesas: 9 em PRETO e 2 em BRANCO. Uma troca de rolo so (todas as pretas, depois as brancas).
+  48 pecas de 28 tipos. Filamento: cerca de 721 g de preto e 347 g de branco.
+  Tempo estimado: 13 h 32 de preto + 7 h 59 de branco = 21 h 31, fora uns 6 minutos de aquecimento por mesa.
+  O tempo e conta minha, feita pela geometria (0,2 mm de camada, perfil rapido da K1C). Pode variar uns 25%;
+  o numero certo e o que o fatiador mostrar.
+  NAO tem peca de teste. E para imprimir tudo direto.
+
+COMO IMPRIMIR
+  1. Pasta "mesas": cada arquivo e UMA mesa pronta, com as pecas ja deitadas do lado certo e arrumadas.
+     Abrir o arquivo, deixar no centro da mesa, fatiar e imprimir.
+     Nao girar, nao deitar de outro jeito, nao mudar a escala, nao separar em objetos, nao usar o arranjo automatico.
+  2. Mesmo perfil da peca de teste de 1/12, que encaixou certo: PLA, bico 0,4, camada 0,2, SEM suporte e SEM brim
+     (o brim atrapalha os encaixes). Nenhuma peca precisa de suporte. As unicas pontes sao curtas: as janelinhas
+     de 32 mm da saia das bases A1 e A2 e os rebaixos rasos (0,4 mm) das etiquetas na face do painel.
+     Se alguma peca pequena soltar da mesa (tubinho do LDR, cantoneiras, clipes), repetir so ela, da pasta
+     "pecas_soltas", com brim.
+  3. Todas as pecas pretas do MESMO rolo, para o preto sair igual.
+  4. Mesas brancas (as duas ultimas): se der, parede externa mais devagar. E a parte que mais aparece.
+  5. Mesas 07, 08 e 09 usam quase a mesa inteira: 207 x 207 mm, a uns 6 mm de cada borda. Conferir na previa do
+     fatiador se a linha de purga nao encosta na peca. Se encostar, mudar a linha de purga de lugar; a peca nao pode
+     diminuir.
+  6. Nas mesas 07 e 08 a metade do painel vai DENTRO do portico, a 4 mm dele. E de proposito: economiza duas mesas.
+     As duas pecas sao chapas baixas (2 e 4 mm de altura).
+
+AS MESAS, NA ORDEM
+  mesa  arquivo              cor     ocupa (mm)        altura  filamento  tempo    o que tem
+   1    mesa_01_PRETO.stl    PRETO   179.8 x 198.0    32.0      74 g     1 h 24  base A1 + muro F1 + muro F2
+   2    mesa_02_PRETO.stl    PRETO   180.4 x 198.0    32.0      68 g     1 h 19  base A2 + muro E1 e E2 + 4 cantoneiras
+   3    mesa_03_PRETO.stl    PRETO   179.8 x 188.0    32.0      63 g     1 h 11  base B1 + muro D1 e D2
+   4    mesa_04_PRETO.stl    PRETO   179.8 x 154.0    34.6      66 g     1 h 23  base B2 + sela do PIR + tubo do LDR + 16 clipes
+   5    mesa_05_PRETO.stl    PRETO   179.8 x 184.0    32.0     111 g     2 h 04  base C1 + luminária E
+   6    mesa_06_PRETO.stl    PRETO   179.8 x 184.0    32.0     108 g     2 h 01  base C2 + luminária D
+   7    mesa_07_PRETO.stl    PRETO   207.2 x 206.8     4.0      94 g     1 h 42  pórtico + painel E
+   8    mesa_08_PRETO.stl    PRETO   207.2 x 201.8     4.0      95 g     1 h 42  pórtico + painel D
+   9    mesa_09_PRETO.stl    PRETO   207.2 x 156.8     4.0      43 g     0 h 46  pórtico
+  10    mesa_10_BRANCO.stl   BRANCO  148.8 x 203.6    65.6     159 g     3 h 41  módulos Z1 e Z2
+  11    mesa_11_BRANCO.stl   BRANCO  199.9 x 203.6    65.6     188 g     4 h 18  módulos Z3 e Z4 + porta + placa de pisada + pedestal
+  total preto:  9 mesas, 721 g, 13 h 32
+  total branco: 2 mesas, 347 g, 7 h 59
+  A figura mesas.png mostra as 11 mesas vistas de cima.
+
+QUANTAS VEZES MEXE NA MAQUINA
+  11 vezes: tira as pecas, limpa a mesa e manda a proxima. Mais 1 troca de rolo (do preto para o branco).
+  As pretas duram de 50 minutos a 2 horas cada; as duas brancas, umas 4 horas cada.
+
+PECAS SOLTAS (pasta "pecas_soltas")
+  Sao as mesmas pecas, uma por arquivo, ja na posicao de impressao. Servem so para repetir uma peca que tenha falhado.
+  O final do nome diz quantas copias a maquete usa (__x16 = 16 copias).
+  PRETO
+    base_A1__x1.stl           1 x   179.8 x  119.8 x  32.0 mm   47.9 g cada   Base da frente, esquerda
+    base_A2__x1.stl           1 x   179.8 x  119.8 x  32.0 mm   48.4 g cada   Base da frente, direita
+    base_B1__x1.stl           1 x   179.8 x  109.7 x  32.0 mm   45.8 g cada   Base do meio, esquerda
+    base_B2__x1.stl           1 x   179.8 x  109.7 x  32.0 mm   45.8 g cada   Base do meio, direita
+    clipe__x16.stl           16 x     6.9 x   10.0 x  12.0 mm    0.6 g cada   Clipe de união das placas (14 usados, 2 de sobra)
+    muro_E1__x1.stl           1 x    33.0 x  114.8 x   2.0 mm    8.8 g cada   Muro, tira E1
+    muro_E2__x1.stl           1 x    33.0 x  107.8 x   2.0 mm    8.2 g cada   Muro, tira E2
+    muro_F1__x1.stl           1 x   172.7 x   33.0 x   2.0 mm   13.1 g cada   Muro, tira F1
+    muro_F2__x1.stl           1 x   172.7 x   33.0 x   2.0 mm   13.1 g cada   Muro, tira F2
+    muro_D1__x1.stl           1 x    33.0 x  114.8 x   2.0 mm    8.8 g cada   Muro, tira D1
+    muro_D2__x1.stl           1 x    33.0 x  107.8 x   2.0 mm    8.2 g cada   Muro, tira D2
+    quadro_E__x1.stl          1 x   176.3 x  133.0 x   2.0 mm   51.3 g cada   Painel do quadro, metade esquerda
+    quadro_D__x1.stl          1 x   166.3 x  133.0 x   2.0 mm   51.9 g cada   Painel do quadro, metade direita
+    portico__x3.stl           3 x   207.2 x  156.8 x   4.0 mm   42.8 g cada   Pórtico (pilar da luminária e apoio do painel)
+    base_C1__x1.stl           1 x   179.8 x  109.8 x  32.0 mm   72.5 g cada   Base da faixa técnica, esquerda
+    base_C2__x1.stl           1 x   179.8 x  109.8 x  32.0 mm   71.6 g cada   Base da faixa técnica, direita
+    cantoneira__x4.stl        4 x     7.4 x    7.4 x  13.0 mm    0.6 g cada   Cantoneira do berço da Basys
+    lum_E__x1.stl             1 x   178.8 x   68.0 x  10.0 mm   38.3 g cada   Luminária do estrobo, metade esquerda
+    lum_D__x1.stl             1 x   168.8 x   68.0 x  10.0 mm   36.2 g cada   Luminária do estrobo, metade direita
+    sela_pir__x1.stl          1 x    44.2 x   38.0 x  34.6 mm    9.9 g cada   Sela do PIR: tampa e viseira
+    tubo_ldr__x1.stl          1 x     8.0 x    8.0 x  15.0 mm    0.4 g cada   Tubo do receptor do laser
+  BRANCO
+    modulo_Z1__x1.stl         1 x   148.8 x   98.8 x  65.6 mm   81.4 g cada   Módulo da zona 1: Hall
+    modulo_Z2__x1.stl         1 x   148.8 x   98.8 x  65.6 mm   77.2 g cada   Módulo da zona 2: Sala
+    modulo_Z3__x1.stl         1 x   148.8 x   98.8 x  65.6 mm   83.4 g cada   Módulo da zona 3: Quarto
+    modulo_Z4__x1.stl         1 x   148.8 x   98.8 x  65.6 mm   86.8 g cada   Módulo da zona 4: Escritório
+    porta__x1.stl             1 x    44.9 x   62.0 x   2.0 mm    6.1 g cada   Porta de entrada
+    pedestal__x1.stl          1 x    30.0 x   30.0 x  30.0 mm    8.1 g cada   Pedestal do objeto
+    placa_pisada__x1.stl      1 x    40.0 x   40.0 x   2.0 mm    4.0 g cada   Placa de pisada
+
+DEPOIS DE IMPRIMIR
+  Nao precisa lixar nem colar nada. Se puder, guardar as pecas pequenas num saquinho: 16 clipes (mesa 04),
+  4 cantoneiras (mesa 02), sela do PIR e tubinho do LDR (mesa 04), porta, placa de pisada e pedestal (mesa 11).
+  Qualquer duvida: Bruno.
