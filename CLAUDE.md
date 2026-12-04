@@ -8,11 +8,11 @@ Requisitos, MEFs, tempos e decisões estão em `docs/relatorio.md`. O que falta 
 
 Rodar antes de abrir PR. A CI roda os três em todo PR.
 
-| Parte | Comando | Hoje |
-|---|---|---|
-| FPGA | `bash fpga/ferramentas/roda_tudo.sh` (GHDL 4) | 167 casos |
-| Firmware | `bash esp32/testes_pc/roda_testes.sh` (g++) | 140 casos |
-| Backend | `cd backend && python -m pytest testes` | 49 testes |
+| Parte | Comando |
+|---|---|
+| FPGA | `bash fpga/ferramentas/roda_tudo.sh` (GHDL 4) |
+| Firmware | `bash esp32/testes_pc/roda_testes.sh` (g++) |
+| Backend | `cd backend && python -m pytest testes` |
 
 ## Regras por pasta
 
