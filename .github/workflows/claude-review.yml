@@ -1,5 +1,6 @@
 # Revisão automática de PR pelo Claude, com o plugin oficial code-review.
 # Lê o CLAUDE.md e comenta nas linhas do PR. Pula rascunhos e PRs que ele já comentou.
+# Usa a assinatura do Claude (token do `claude setup-token`): os créditos mensais da API não cobrem a action.
 name: Revisão do Claude
 
 on:
@@ -16,18 +17,18 @@ jobs:
       issues: read
       id-token: write
     env:
-      # Sem a chave (antes da configuração, ou em PR de fork) a revisão é pulada, não falha.
-      TEM_CHAVE: ${{ secrets.ANTHROPIC_API_KEY != '' }}
+      # Sem o token (antes da configuração, ou em PR de fork) a revisão é pulada, não falha.
+      TEM_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
     steps:
-      - if: env.TEM_CHAVE == 'true'
+      - if: env.TEM_TOKEN == 'true'
         uses: actions/checkout@v6
         with:
           fetch-depth: 1
-      - if: env.TEM_CHAVE == 'true'
+      - if: env.TEM_TOKEN == 'true'
         id: claude
         uses: anthropics/claude-code-action@v1
         with:
-          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           plugin_marketplaces: "https://github.com/anthropics/claude-plugins-official.git"
           plugins: "code-review@claude-plugins-official"
           prompt: "/code-review:code-review --comment ${{ github.repository }}/pull/${{ github.event.pull_request.number }}"
