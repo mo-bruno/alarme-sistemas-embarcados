@@ -35,7 +35,7 @@ Nenhuma chave vai para o repositório: `segredos.h` e `.env` ficam só na máqui
 | --- | --- | --- |
 | FPGA | `bash fpga/ferramentas/roda_tudo.sh` (GHDL) | 167 casos, [`fpga/sim/RESULTADO.txt`](fpga/sim/RESULTADO.txt) |
 | Firmware | `bash esp32/testes_pc/roda_testes.sh` (g++) | 140 casos, [`esp32/testes_pc/RESULTADO.txt`](esp32/testes_pc/RESULTADO.txt) |
-| Backend | `cd backend && python -m pytest testes` | 49 testes |
+| Backend | `cd backend && python -m pytest testes` | 50 testes |
 
 ## Documentação
 
