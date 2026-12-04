@@ -10,7 +10,7 @@ Uma casa em maquete com quatro zonas e dois sensores por zona. O FPGA (Basys 3) 
 
 | Pasta | Conteúdo |
 | --- | --- |
-| [`fpga/`](fpga) | VHDL dos blocos (novos e das aulas), Block Design em Tcl e PDF, `pinos.xdc`, testbenches e teste de pinos |
+| [`fpga/`](fpga) | VHDL dos blocos (novos e das aulas), Block Design em Tcl, `.bd` e PDF, `pinos.xdc`, testbenches e teste de pinos |
 | [`esp32/`](esp32) | Firmware da ESP32 (Arduino IDE) e testes no PC |
 | [`backend/`](backend) | Coletor MQTT, API, banco, alertas, estatísticas e agente (Python) |
 | [`maquete/`](maquete) | Arquivos de impressão (STL), fonte CAD, manual de montagem, guia de solda e visão geral dos fios |
