@@ -5,7 +5,8 @@ e o backend (estatisticas.py) e quem executa um comando e o usuario, confirmando
 a ferramenta propor_comando so devolve uma proposta. Assim um erro do modelo nao arma nem
 desarma nada sozinho, e todo numero da resposta veio de uma consulta.
 
-Fala com qualquer API no formato chat/completions da OpenAI: Ollama no PC do grupo
+Fala com qualquer API no formato chat/completions da OpenAI: Claude pela API da Anthropic
+(https://api.anthropic.com/v1/chat/completions), Ollama no PC do grupo
 (http://localhost:11434/v1/chat/completions), Azure OpenAI ou outra.
 """
 import json
