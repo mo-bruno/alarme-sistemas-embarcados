@@ -76,6 +76,16 @@ A API gratuita do CallMeBot é para uso pessoal, que é o caso do projeto. O e-m
 
 Qualquer API no formato `chat/completions` da OpenAI serve, desde que o modelo aceite ferramentas (*tools*).
 
+Claude, pela API da Anthropic (gasta os créditos do Console e precisa de internet):
+
+```
+G6_LLM_URL=https://api.anthropic.com/v1/chat/completions
+G6_LLM_MODELO=claude-haiku-5-5
+G6_LLM_CHAVE=a chave criada no Console (platform.claude.com)
+```
+
+A Anthropic aceita esse formato por uma camada de compatibilidade com o SDK da OpenAI, que ela descreve como feita para testar e comparar modelos, e não como solução de produção. Para o projeto serve; se der problema, o Ollama usa o mesmo código.
+
 Ollama no PC do grupo (de graça, sem internet):
 
 ```bash
@@ -138,7 +148,7 @@ O modelo **não calcula e não executa nada**. Ele escolhe uma ferramenta (`esta
 python3 -m pytest -q testes
 ```
 
-São 49 testes, sem rede e sem a central. O arquivo `testes/publicados_firmware.txt` tem as **157 mensagens que o firmware publicou no teste de rede dele**: o coletor e a API são testados contra o formato real (inclusive o `b1-30` que a ESP32 reenviou 6 vezes na queda de rede, que vira 1 evento só).
+São 50 testes, sem rede e sem a central. O arquivo `testes/publicados_firmware.txt` tem as **157 mensagens que o firmware publicou no teste de rede dele**: o coletor e a API são testados contra o formato real (inclusive o `b1-30` que a ESP32 reenviou 6 vezes na queda de rede, que vira 1 evento só).
 
 Para desenvolver o app sem a central ligada, encha um banco com essas mensagens:
 
@@ -176,6 +186,6 @@ g6/agente.py        modelo de linguagem com ferramentas
 g6/auth.py          hash de senha e token
 g6/adafruit.py      MQTT ao vivo e histórico pelo HTTP
 g6/app.py           as rotas da API
-testes/             49 testes (pytest)
+testes/             50 testes (pytest)
 ferramentas/        carrega_exemplo.py
 ```

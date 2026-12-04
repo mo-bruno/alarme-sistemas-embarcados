@@ -82,6 +82,13 @@ def test_para_depois_de_quatro_rodadas(cfg):
     assert "Não consegui terminar" in r["resposta"] and len(r["ferramentas"]) == 4
 
 
+def test_pedido_serve_para_claude_ollama_e_openai(cfg):
+    """O Claude 5 recusa temperature abaixo de 1: o pedido leva so o que as tres APIs aceitam."""
+    post = modelo({"role": "assistant", "content": "ok"})
+    Agente(cfg, {}, post=post).pergunta("?")
+    assert set(post.recebido[0]) == {"model", "messages", "tools"}
+
+
 def test_desligado_sem_modelo(cfg):
     cfg.llm_url = ""
     with pytest.raises(RuntimeError):

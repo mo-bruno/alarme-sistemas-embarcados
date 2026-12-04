@@ -5,7 +5,8 @@ e o backend (estatisticas.py) e quem executa um comando e o usuario, confirmando
 a ferramenta propor_comando so devolve uma proposta. Assim um erro do modelo nao arma nem
 desarma nada sozinho, e todo numero da resposta veio de uma consulta.
 
-Fala com qualquer API no formato chat/completions da OpenAI: Ollama no PC do grupo
+Fala com qualquer API no formato chat/completions da OpenAI: Claude pela API da Anthropic
+(https://api.anthropic.com/v1/chat/completions), Ollama no PC do grupo
 (http://localhost:11434/v1/chat/completions), Azure OpenAI ou outra.
 """
 import json
@@ -85,8 +86,9 @@ class Agente:
         if self.cfg.llm_chave:
             cab["Authorization"] = f"Bearer {self.cfg.llm_chave}"     # OpenAI e Ollama
             cab["api-key"] = self.cfg.llm_chave                       # Azure OpenAI
+        # Sem "temperature": os modelos Claude 5 recusam valor abaixo de 1, e cada modelo tem o seu padrao.
         r = self.post(self.cfg.llm_url, headers=cab, timeout=120, json={
-            "model": self.cfg.llm_modelo, "messages": mensagens, "tools": FERRAMENTAS, "temperature": 0.2})
+            "model": self.cfg.llm_modelo, "messages": mensagens, "tools": FERRAMENTAS})
         if r.status_code >= 300:
             raise RuntimeError(f"o modelo respondeu HTTP {r.status_code}")
         return r.json()["choices"][0]["message"]
