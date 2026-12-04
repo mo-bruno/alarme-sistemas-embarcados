@@ -44,6 +44,12 @@ Nenhuma chave vai para o repositório: `segredos.h` e `.env` ficam só na máqui
 - [Visão geral dos fios](maquete/visao-geral-dos-fios.md): do sensor até a Basys, em figuras.
 - Vídeo no YouTube: a preencher.
 
+## Como contribuir
+
+- O que falta está nas [issues](https://github.com/mo-bruno/alarme-sistemas-embarcados/issues), com um [índice na #62](https://github.com/mo-bruno/alarme-sistemas-embarcados/issues/62). Uma issue por PR, sempre numa branch, nunca direto na `main`.
+- Todo PR roda os testes das três partes e recebe uma revisão do Claude. Para pedir algo ao Claude numa issue ou num PR, comente `@claude` e o pedido.
+- As regras de código e de revisão estão no [CLAUDE.md](CLAUDE.md).
+
 ## Grupo
 
 Bruno Marques de Oliveira, Cauê Adaniya, Rafael Benites e Sabrina.

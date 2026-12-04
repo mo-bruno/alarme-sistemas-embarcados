@@ -27,3 +27,4 @@ r=$(ghdl -r $G --workdir=$W2 tb_zona4 --stop-time=400ms 2>&1 | grep -v -E "^$|me
 echo "" >> $OUT; echo "== tb_zona4 (alarme inteiro, so a zona 4, sensores de verdade)" >> $OUT; echo "$r" >> $OUT
 if echo "$r" | grep -q "^FIM: tb_zona4 passou"; then echo "tb_zona4: passou ($(echo "$r" | grep -c '^ok:') casos)"; else echo "tb_zona4: FALHOU"; falhas=$((falhas+1)); fi
 echo "falhas: $falhas | total de casos ok: $(grep -c '^ok:' $OUT)"
+exit $falhas

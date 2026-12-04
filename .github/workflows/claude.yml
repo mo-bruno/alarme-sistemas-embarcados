@@ -1,0 +1,36 @@
+# O Claude responde quando alguém com acesso de escrita comenta @claude numa issue ou PR.
+# Exemplos: "@claude implementa esta issue", "@claude revisa este PR de novo".
+name: Claude
+
+on:
+  issue_comment:
+    types: [created]
+  pull_request_review_comment:
+    types: [created]
+
+jobs:
+  claude:
+    if: contains(github.event.comment.body, '@claude')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      id-token: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+      - id: claude
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_args: "--model sonnet --max-turns 30"
+      # A action esconde a saída do Claude no log público. Se ela falhar, mostra só a mensagem de erro.
+      - if: failure() && steps.claude.outputs.execution_file != ''
+        env:
+          ARQUIVO: ${{ steps.claude.outputs.execution_file }}
+        run: |
+          jq -r '.[] | if .type == "result" then "resultado: \(.result // "sem mensagem")" elif .error then "erro da API: \(.error)" else empty end' "$ARQUIVO"
