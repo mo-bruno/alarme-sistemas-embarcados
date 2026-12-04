@@ -1,0 +1,33 @@
+name: Testes
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  fpga:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ghdl
+      - run: bash fpga/ferramentas/roda_tudo.sh
+
+  firmware:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - run: bash esp32/testes_pc/roda_testes.sh
+
+  backend:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v6
+      - run: python3 -m venv .venv && .venv/bin/pip install -q -r requirements.txt
+      - run: .venv/bin/python -m pytest -q testes
