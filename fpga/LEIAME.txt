@@ -23,6 +23,9 @@ scripts/              pinos.xdc         arquivo de pinos (mestre da Basys com as
                       cria_projeto.tcl  cria o projeto inteiro de uma vez
                       monta_bd.tcl      monta so o Block Design
                       ligacoes.txt      lista de todos os fios do Block Design
+bd/alarme.bd          O Block Design "alarme" como o Vivado 2018.2 gerou e validou.
+                      Os prints da validacao e do timing (WNS 2,436 ns) estao em
+                      ../docs/figuras/vivado/.
 topo/alarme_top.vhd   O mesmo Block Design escrito em VHDL (plano B e simulacao).
 sim/                  Testbenches e o resultado das simulacoes.
 PROTOCOLO_ESP32.txt   O que o FPGA manda e espera da ESP32 (para o firmware).

@@ -161,7 +161,7 @@ Todo tempo do FPGA é contado no mesmo clock de 100 MHz (10 ns), por dois pulsos
 
 | Tempo ou limite                                                                      | Valor                                                                                                                                 | Onde muda                     | Verificado por                                   |
 |--------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------|-------------------------------|--------------------------------------------------|
-| Clock                                                                                | 100 MHz; create_clock de 10 ns                                                                                                        | pinos.xdc                     | WNS do Vivado (a anotar)                         |
+| Clock                                                                                | 100 MHz; create_clock de 10 ns                                                                                                        | pinos.xdc                     | WNS de 2,436 ns no Vivado                        |
 | Filtro de nível (PIR, barreira, reed, força, toque, laços, botões, pedidos da ESP32) | 20 ms estável                                                                                                                         | filtro.vhd                    | tb_sensores                                      |
 | Sensor de pulso (vibração, som)                                                      | Janela de 200 ms; mínimo 3 pulsos (vibração) e 1 (som); evidência guardada 3 s                                                        | pulsos.vhd, cond_z3, cond_z4  | tb_sensores                                      |
 | Ultrassom                                                                            | TRIG de 10 µs a cada 0,1 s; 3 leituras fora de d0 ± 2 cm; travado com 10 leituras iguais (1 s)                                        | disparo.vhd (aula), cond_z2   | tb_ultrassom                                     |
@@ -216,7 +216,9 @@ Nada no Block Design depende de relógio derivado: todos os blocos usam o clock 
 
 **Painel local.** SW0–SW3 habilitam as zonas; SW4–SW8 escolhem a zona e o modo de teste; SW9–SW15 dão o atraso. BTNU arma, BTND desarma, BTNC reconhece o DEG, BTNL grava o d0 do ultrassom e BTNR aplica o teste. O display mostra d, A ou U; LD0–LD3 são os alarmes das zonas, LD4–LD7 os DEG, LD8–LD11 armada, atraso, disparo e teste, LD14 o modo degradado e LD15 a ESP32 viva.
 
-**Pendências do FPGA.** Anotar o WNS (Project Summary \> Timing) para a rubrica de timing validado. Confirmar com o professor se o Block Design só com módulos VHDL atende ao slide 5, que cita Clocking Wizard, Binary Counter, Utility Vector Logic, Concat, Slice e ILA; se ele pedir IPs da Xilinx, uma ILA nos sinais de sensor e sirene também serviria para mostrar a latência na tela.
+**Validação e timing.** Em 4/12 o Validate Design do Block Design “alarme” passou sem erros nem critical warnings, e a implementação fechou com WNS de 2,436 ns, WHS de 0,074 ns, TNS e THS de 0 ns e nenhum endpoint falhando (“All user specified timing constraints are met”). Os prints estão em [validacao.png](figuras/vivado/validacao.png) e [timing.png](figuras/vivado/timing.png), e o `.bd` gerado pelo Vivado está em `fpga/bd/alarme.bd`.
+
+**Pendências do FPGA.** Confirmar com o professor se o Block Design só com módulos VHDL atende ao slide 5, que cita Clocking Wizard, Binary Counter, Utility Vector Logic, Concat, Slice e ILA; se ele pedir IPs da Xilinx, uma ILA nos sinais de sensor e sirene também serviria para mostrar a latência na tela.
 
 ## Comunicação FPGA ↔ ESP32 e firmware
 
@@ -355,7 +357,7 @@ Os testes automáticos somam 356 casos, todos passando: 167 no FPGA, 140 no firm
 | Latência                          | Osciloscópio no sensor e na saída da sirene, atraso 0 | Cerca de 20 ms; ultrassom 0,3 a 0,4 s                                                            |        |
 | Estrobo                           | Osciloscópio no JXADC8                                | 30 Hz, 16,7 ms aceso                                                                             |        |
 | Cerca                             | Osciloscópio no JXADC10 e carga de baixa tensão       | 1 pulso de 150 ms por segundo                                                                    |        |
-| Timing                            | Vivado, Project Summary                               | WNS ≥ 0                                                                                          |        |
+| Timing                            | Vivado, Project Summary                               | WNS ≥ 0                                                                                          | WNS 2,436 ns (4/12) |
 | Sem internet                      | Desligar o Wi-Fi com a central armada e disparar      | Alarme local igual; painel mostra central fora do ar em até 50 s; eventos chegam depois, da fila |        |
 | Watchdog                          | Teclas t, T e r no monitor serial; heartbeat parado   | ESP32 reinicia sem mudar a central; recuperação medida em recuperacao_s; sem comando antigo      |        |
 | Comando vencido                   | Comando com validade já passada                       | Resposta vencido, nada no FPGA                                                                   |        |

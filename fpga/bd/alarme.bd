@@ -1,0 +1,1167 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<bd:repository xmlns:bd="http://www.xilinx.com/bd" bd:BoundaryCRC="0xA86A360D027EB11F" bd:device="xc7a35tcpg236-1" bd:isValidated="true" bd:synthFlowMode="Hierarchical" bd:tool_version="2018.2" bd:top="alarme" bd:version="1.00.a">
+
+  <spirit:component xmlns:spirit="http://www.spiritconsortium.org/XMLSchema/SPIRIT/1685-2009">
+    <spirit:vendor>xilinx.com</spirit:vendor>
+    <spirit:library>BlockDiagram</spirit:library>
+    <spirit:name>alarme</spirit:name>
+    <spirit:version>1.00.a</spirit:version>
+    <spirit:parameters>
+      <spirit:parameter>
+        <spirit:name>isTop</spirit:name>
+        <spirit:value spirit:format="bool" spirit:resolve="immediate">true</spirit:value>
+      </spirit:parameter>
+    </spirit:parameters>
+    <spirit:model>
+      <spirit:views>
+        <spirit:view>
+          <spirit:name>BlockDiagram</spirit:name>
+          <spirit:envIdentifier>:vivado.xilinx.com:</spirit:envIdentifier>
+          <spirit:hierarchyRef spirit:library="BlockDiagram" spirit:name="alarme_imp" spirit:vendor="xilinx.com" spirit:version="1.00.a"/>
+        </spirit:view>
+      </spirit:views>
+      <spirit:ports>
+        <spirit:port>
+          <spirit:name>clk</spirit:name>
+          <spirit:wire>
+            <spirit:direction>in</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>sw</spirit:name>
+          <spirit:wire>
+            <spirit:direction>in</spirit:direction>
+            <spirit:vector>
+              <spirit:left>15</spirit:left>
+              <spirit:right>0</spirit:right>
+            </spirit:vector>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>btnC</spirit:name>
+          <spirit:wire>
+            <spirit:direction>in</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>btnU</spirit:name>
+          <spirit:wire>
+            <spirit:direction>in</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>btnL</spirit:name>
+          <spirit:wire>
+            <spirit:direction>in</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>btnR</spirit:name>
+          <spirit:wire>
+            <spirit:direction>in</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>btnD</spirit:name>
+          <spirit:wire>
+            <spirit:direction>in</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>led</spirit:name>
+          <spirit:wire>
+            <spirit:direction>out</spirit:direction>
+            <spirit:vector>
+              <spirit:left>15</spirit:left>
+              <spirit:right>0</spirit:right>
+            </spirit:vector>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>seg</spirit:name>
+          <spirit:wire>
+            <spirit:direction>out</spirit:direction>
+            <spirit:vector>
+              <spirit:left>6</spirit:left>
+              <spirit:right>0</spirit:right>
+            </spirit:vector>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>an</spirit:name>
+          <spirit:wire>
+            <spirit:direction>out</spirit:direction>
+            <spirit:vector>
+              <spirit:left>3</spirit:left>
+              <spirit:right>0</spirit:right>
+            </spirit:vector>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>dp</spirit:name>
+          <spirit:wire>
+            <spirit:direction>out</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>pir</spirit:name>
+          <spirit:wire>
+            <spirit:direction>in</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>barreira</spirit:name>
+          <spirit:wire>
+            <spirit:direction>in</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>pres1</spirit:name>
+          <spirit:wire>
+            <spirit:direction>in</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>laser</spirit:name>
+          <spirit:wire>
+            <spirit:direction>out</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>reed</spirit:name>
+          <spirit:wire>
+            <spirit:direction>in</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>echo</spirit:name>
+          <spirit:wire>
+            <spirit:direction>in</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>pres2</spirit:name>
+          <spirit:wire>
+            <spirit:direction>in</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>trigger</spirit:name>
+          <spirit:wire>
+            <spirit:direction>out</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>vibra</spirit:name>
+          <spirit:wire>
+            <spirit:direction>in</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>forca</spirit:name>
+          <spirit:wire>
+            <spirit:direction>in</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>pres3</spirit:name>
+          <spirit:wire>
+            <spirit:direction>in</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>som</spirit:name>
+          <spirit:wire>
+            <spirit:direction>in</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>toque</spirit:name>
+          <spirit:wire>
+            <spirit:direction>in</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>pres4</spirit:name>
+          <spirit:wire>
+            <spirit:direction>in</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>dados_tx</spirit:name>
+          <spirit:wire>
+            <spirit:direction>out</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>evt_req</spirit:name>
+          <spirit:wire>
+            <spirit:direction>out</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>cmd_ack</spirit:name>
+          <spirit:wire>
+            <spirit:direction>out</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>cmd_res</spirit:name>
+          <spirit:wire>
+            <spirit:direction>out</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>evt_ack</spirit:name>
+          <spirit:wire>
+            <spirit:direction>in</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>arm_req</spirit:name>
+          <spirit:wire>
+            <spirit:direction>in</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>disarm_req</spirit:name>
+          <spirit:wire>
+            <spirit:direction>in</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>hb</spirit:name>
+          <spirit:wire>
+            <spirit:direction>in</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>modo_deg</spirit:name>
+          <spirit:wire>
+            <spirit:direction>out</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>reinicia_esp</spirit:name>
+          <spirit:wire>
+            <spirit:direction>out</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>sirene</spirit:name>
+          <spirit:wire>
+            <spirit:direction>out</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>estrobo</spirit:name>
+          <spirit:wire>
+            <spirit:direction>out</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>nevoa</spirit:name>
+          <spirit:wire>
+            <spirit:direction>out</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>cerca</spirit:name>
+          <spirit:wire>
+            <spirit:direction>out</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+      </spirit:ports>
+    </spirit:model>
+  </spirit:component>
+
+  <spirit:design xmlns:spirit="http://www.spiritconsortium.org/XMLSchema/SPIRIT/1685-2009">
+    <spirit:vendor>xilinx.com</spirit:vendor>
+    <spirit:library>BlockDiagram</spirit:library>
+    <spirit:name>alarme_imp</spirit:name>
+    <spirit:version>1.00.a</spirit:version>
+    <spirit:componentInstances>
+      <spirit:componentInstance>
+        <spirit:instanceName>tempo_0</spirit:instanceName>
+        <spirit:componentRef spirit:library="module_ref" spirit:name="tempo" spirit:vendor="xilinx.com" spirit:version="1.0"/>
+        <spirit:configurableElementValues>
+          <spirit:configurableElementValue spirit:referenceId="bd:xciName">alarme_tempo_0_0</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:referenceName">tempo</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:subInstancePath"></spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:referenceType">hdl</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:BoundaryCRC">0x0</spirit:configurableElementValue>
+        </spirit:configurableElementValues>
+      </spirit:componentInstance>
+      <spirit:componentInstance>
+        <spirit:instanceName>chaves_0</spirit:instanceName>
+        <spirit:componentRef spirit:library="module_ref" spirit:name="chaves" spirit:vendor="xilinx.com" spirit:version="1.0"/>
+        <spirit:configurableElementValues>
+          <spirit:configurableElementValue spirit:referenceId="bd:xciName">alarme_chaves_0_0</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:referenceName">chaves</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:subInstancePath"></spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:referenceType">hdl</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:BoundaryCRC">0x0</spirit:configurableElementValue>
+        </spirit:configurableElementValues>
+      </spirit:componentInstance>
+      <spirit:componentInstance>
+        <spirit:instanceName>botoes_0</spirit:instanceName>
+        <spirit:componentRef spirit:library="module_ref" spirit:name="botoes" spirit:vendor="xilinx.com" spirit:version="1.0"/>
+        <spirit:configurableElementValues>
+          <spirit:configurableElementValue spirit:referenceId="bd:xciName">alarme_botoes_0_0</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:referenceName">botoes</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:subInstancePath"></spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:referenceType">hdl</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:BoundaryCRC">0x0</spirit:configurableElementValue>
+        </spirit:configurableElementValues>
+      </spirit:componentInstance>
+      <spirit:componentInstance>
+        <spirit:instanceName>disparo_0</spirit:instanceName>
+        <spirit:componentRef spirit:library="module_ref" spirit:name="disparo" spirit:vendor="xilinx.com" spirit:version="1.0"/>
+        <spirit:configurableElementValues>
+          <spirit:configurableElementValue spirit:referenceId="bd:xciName">alarme_disparo_0_0</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:referenceName">disparo</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:subInstancePath"></spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:referenceType">hdl</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:BoundaryCRC">0x0</spirit:configurableElementValue>
+        </spirit:configurableElementValues>
+      </spirit:componentInstance>
+      <spirit:componentInstance>
+        <spirit:instanceName>Mede_0</spirit:instanceName>
+        <spirit:componentRef spirit:library="module_ref" spirit:name="Mede" spirit:vendor="xilinx.com" spirit:version="1.0"/>
+        <spirit:configurableElementValues>
+          <spirit:configurableElementValue spirit:referenceId="bd:xciName">alarme_Mede_0_0</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:referenceName">Mede</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:subInstancePath"></spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:referenceType">hdl</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:BoundaryCRC">0x0</spirit:configurableElementValue>
+        </spirit:configurableElementValues>
+      </spirit:componentInstance>
+      <spirit:componentInstance>
+        <spirit:instanceName>gerador_cte_0</spirit:instanceName>
+        <spirit:componentRef spirit:library="module_ref" spirit:name="gerador_cte" spirit:vendor="xilinx.com" spirit:version="1.0"/>
+        <spirit:configurableElementValues>
+          <spirit:configurableElementValue spirit:referenceId="bd:xciName">alarme_gerador_cte_0_0</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:referenceName">gerador_cte</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:subInstancePath"></spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:referenceType">hdl</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:BoundaryCRC">0x0</spirit:configurableElementValue>
+        </spirit:configurableElementValues>
+      </spirit:componentInstance>
+      <spirit:componentInstance>
+        <spirit:instanceName>cond_z1_0</spirit:instanceName>
+        <spirit:componentRef spirit:library="module_ref" spirit:name="cond_z1" spirit:vendor="xilinx.com" spirit:version="1.0"/>
+        <spirit:configurableElementValues>
+          <spirit:configurableElementValue spirit:referenceId="bd:xciName">alarme_cond_z1_0_0</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:referenceName">cond_z1</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:subInstancePath"></spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:referenceType">hdl</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:BoundaryCRC">0x0</spirit:configurableElementValue>
+        </spirit:configurableElementValues>
+      </spirit:componentInstance>
+      <spirit:componentInstance>
+        <spirit:instanceName>cond_z2_0</spirit:instanceName>
+        <spirit:componentRef spirit:library="module_ref" spirit:name="cond_z2" spirit:vendor="xilinx.com" spirit:version="1.0"/>
+        <spirit:configurableElementValues>
+          <spirit:configurableElementValue spirit:referenceId="bd:xciName">alarme_cond_z2_0_0</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:referenceName">cond_z2</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:subInstancePath"></spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:referenceType">hdl</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:BoundaryCRC">0x0</spirit:configurableElementValue>
+        </spirit:configurableElementValues>
+      </spirit:componentInstance>
+      <spirit:componentInstance>
+        <spirit:instanceName>cond_z3_0</spirit:instanceName>
+        <spirit:componentRef spirit:library="module_ref" spirit:name="cond_z3" spirit:vendor="xilinx.com" spirit:version="1.0"/>
+        <spirit:configurableElementValues>
+          <spirit:configurableElementValue spirit:referenceId="bd:xciName">alarme_cond_z3_0_0</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:referenceName">cond_z3</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:subInstancePath"></spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:referenceType">hdl</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:BoundaryCRC">0x0</spirit:configurableElementValue>
+        </spirit:configurableElementValues>
+      </spirit:componentInstance>
+      <spirit:componentInstance>
+        <spirit:instanceName>cond_z4_0</spirit:instanceName>
+        <spirit:componentRef spirit:library="module_ref" spirit:name="cond_z4" spirit:vendor="xilinx.com" spirit:version="1.0"/>
+        <spirit:configurableElementValues>
+          <spirit:configurableElementValue spirit:referenceId="bd:xciName">alarme_cond_z4_0_0</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:referenceName">cond_z4</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:subInstancePath"></spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:referenceType">hdl</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:BoundaryCRC">0x0</spirit:configurableElementValue>
+        </spirit:configurableElementValues>
+      </spirit:componentInstance>
+      <spirit:componentInstance>
+        <spirit:instanceName>zona1</spirit:instanceName>
+        <spirit:componentRef spirit:library="module_ref" spirit:name="mef_zona" spirit:vendor="xilinx.com" spirit:version="1.0"/>
+        <spirit:configurableElementValues>
+          <spirit:configurableElementValue spirit:referenceId="bd:xciName">alarme_zona1_0</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:referenceName">mef_zona</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:subInstancePath"></spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:referenceType">hdl</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:BoundaryCRC">0x0</spirit:configurableElementValue>
+        </spirit:configurableElementValues>
+      </spirit:componentInstance>
+      <spirit:componentInstance>
+        <spirit:instanceName>zona2</spirit:instanceName>
+        <spirit:componentRef spirit:library="module_ref" spirit:name="mef_zona" spirit:vendor="xilinx.com" spirit:version="1.0"/>
+        <spirit:configurableElementValues>
+          <spirit:configurableElementValue spirit:referenceId="bd:xciName">alarme_zona2_0</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:referenceName">mef_zona</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:subInstancePath"></spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:referenceType">hdl</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:BoundaryCRC">0x0</spirit:configurableElementValue>
+        </spirit:configurableElementValues>
+      </spirit:componentInstance>
+      <spirit:componentInstance>
+        <spirit:instanceName>zona3</spirit:instanceName>
+        <spirit:componentRef spirit:library="module_ref" spirit:name="mef_zona" spirit:vendor="xilinx.com" spirit:version="1.0"/>
+        <spirit:configurableElementValues>
+          <spirit:configurableElementValue spirit:referenceId="bd:xciName">alarme_zona3_0</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:referenceName">mef_zona</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:subInstancePath"></spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:referenceType">hdl</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:BoundaryCRC">0x0</spirit:configurableElementValue>
+        </spirit:configurableElementValues>
+      </spirit:componentInstance>
+      <spirit:componentInstance>
+        <spirit:instanceName>zona4</spirit:instanceName>
+        <spirit:componentRef spirit:library="module_ref" spirit:name="mef_zona" spirit:vendor="xilinx.com" spirit:version="1.0"/>
+        <spirit:configurableElementValues>
+          <spirit:configurableElementValue spirit:referenceId="bd:xciName">alarme_zona4_0</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:referenceName">mef_zona</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:subInstancePath"></spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:referenceType">hdl</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:BoundaryCRC">0x0</spirit:configurableElementValue>
+        </spirit:configurableElementValues>
+      </spirit:componentInstance>
+      <spirit:componentInstance>
+        <spirit:instanceName>central_0</spirit:instanceName>
+        <spirit:componentRef spirit:library="module_ref" spirit:name="mef_central" spirit:vendor="xilinx.com" spirit:version="1.0"/>
+        <spirit:configurableElementValues>
+          <spirit:configurableElementValue spirit:referenceId="bd:xciName">alarme_central_0_0</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:referenceName">mef_central</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:subInstancePath"></spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:referenceType">hdl</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:BoundaryCRC">0x0</spirit:configurableElementValue>
+        </spirit:configurableElementValues>
+      </spirit:componentInstance>
+      <spirit:componentInstance>
+        <spirit:instanceName>atuadores_0</spirit:instanceName>
+        <spirit:componentRef spirit:library="module_ref" spirit:name="atuadores" spirit:vendor="xilinx.com" spirit:version="1.0"/>
+        <spirit:configurableElementValues>
+          <spirit:configurableElementValue spirit:referenceId="bd:xciName">alarme_atuadores_0_0</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:referenceName">atuadores</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:subInstancePath"></spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:referenceType">hdl</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:BoundaryCRC">0x0</spirit:configurableElementValue>
+        </spirit:configurableElementValues>
+      </spirit:componentInstance>
+      <spirit:componentInstance>
+        <spirit:instanceName>teste_0</spirit:instanceName>
+        <spirit:componentRef spirit:library="module_ref" spirit:name="teste" spirit:vendor="xilinx.com" spirit:version="1.0"/>
+        <spirit:configurableElementValues>
+          <spirit:configurableElementValue spirit:referenceId="bd:xciName">alarme_teste_0_0</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:referenceName">teste</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:subInstancePath"></spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:referenceType">hdl</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:BoundaryCRC">0x0</spirit:configurableElementValue>
+        </spirit:configurableElementValues>
+      </spirit:componentInstance>
+      <spirit:componentInstance>
+        <spirit:instanceName>painel_0</spirit:instanceName>
+        <spirit:componentRef spirit:library="module_ref" spirit:name="painel" spirit:vendor="xilinx.com" spirit:version="1.0"/>
+        <spirit:configurableElementValues>
+          <spirit:configurableElementValue spirit:referenceId="bd:xciName">alarme_painel_0_0</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:referenceName">painel</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:subInstancePath"></spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:referenceType">hdl</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:BoundaryCRC">0x0</spirit:configurableElementValue>
+        </spirit:configurableElementValues>
+      </spirit:componentInstance>
+      <spirit:componentInstance>
+        <spirit:instanceName>DISP_0</spirit:instanceName>
+        <spirit:componentRef spirit:library="module_ref" spirit:name="DISP" spirit:vendor="xilinx.com" spirit:version="1.0"/>
+        <spirit:configurableElementValues>
+          <spirit:configurableElementValue spirit:referenceId="bd:xciName">alarme_DISP_0_0</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:referenceName">DISP</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:subInstancePath"></spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:referenceType">hdl</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:BoundaryCRC">0x0</spirit:configurableElementValue>
+        </spirit:configurableElementValues>
+      </spirit:componentInstance>
+      <spirit:componentInstance>
+        <spirit:instanceName>quadro_0</spirit:instanceName>
+        <spirit:componentRef spirit:library="module_ref" spirit:name="quadro" spirit:vendor="xilinx.com" spirit:version="1.0"/>
+        <spirit:configurableElementValues>
+          <spirit:configurableElementValue spirit:referenceId="bd:xciName">alarme_quadro_0_0</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:referenceName">quadro</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:subInstancePath"></spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:referenceType">hdl</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:BoundaryCRC">0x0</spirit:configurableElementValue>
+        </spirit:configurableElementValues>
+      </spirit:componentInstance>
+      <spirit:componentInstance>
+        <spirit:instanceName>comandos_0</spirit:instanceName>
+        <spirit:componentRef spirit:library="module_ref" spirit:name="comandos" spirit:vendor="xilinx.com" spirit:version="1.0"/>
+        <spirit:configurableElementValues>
+          <spirit:configurableElementValue spirit:referenceId="bd:xciName">alarme_comandos_0_0</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:referenceName">comandos</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:subInstancePath"></spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:referenceType">hdl</spirit:configurableElementValue>
+          <spirit:configurableElementValue spirit:referenceId="bd:BoundaryCRC">0x0</spirit:configurableElementValue>
+        </spirit:configurableElementValues>
+      </spirit:componentInstance>
+    </spirit:componentInstances>
+    <spirit:adHocConnections>
+      <spirit:adHocConnection>
+        <spirit:name>clk_1</spirit:name>
+        <spirit:externalPortReference spirit:portRef="clk"/>
+        <spirit:internalPortReference spirit:componentRef="tempo_0" spirit:portRef="clk"/>
+        <spirit:internalPortReference spirit:componentRef="chaves_0" spirit:portRef="clk"/>
+        <spirit:internalPortReference spirit:componentRef="botoes_0" spirit:portRef="clk"/>
+        <spirit:internalPortReference spirit:componentRef="disparo_0" spirit:portRef="clk"/>
+        <spirit:internalPortReference spirit:componentRef="Mede_0" spirit:portRef="clk"/>
+        <spirit:internalPortReference spirit:componentRef="cond_z1_0" spirit:portRef="clk"/>
+        <spirit:internalPortReference spirit:componentRef="cond_z2_0" spirit:portRef="clk"/>
+        <spirit:internalPortReference spirit:componentRef="cond_z3_0" spirit:portRef="clk"/>
+        <spirit:internalPortReference spirit:componentRef="cond_z4_0" spirit:portRef="clk"/>
+        <spirit:internalPortReference spirit:componentRef="zona1" spirit:portRef="clk"/>
+        <spirit:internalPortReference spirit:componentRef="zona2" spirit:portRef="clk"/>
+        <spirit:internalPortReference spirit:componentRef="zona3" spirit:portRef="clk"/>
+        <spirit:internalPortReference spirit:componentRef="zona4" spirit:portRef="clk"/>
+        <spirit:internalPortReference spirit:componentRef="central_0" spirit:portRef="clk"/>
+        <spirit:internalPortReference spirit:componentRef="atuadores_0" spirit:portRef="clk"/>
+        <spirit:internalPortReference spirit:componentRef="teste_0" spirit:portRef="clk"/>
+        <spirit:internalPortReference spirit:componentRef="DISP_0" spirit:portRef="clk"/>
+        <spirit:internalPortReference spirit:componentRef="quadro_0" spirit:portRef="clk"/>
+        <spirit:internalPortReference spirit:componentRef="comandos_0" spirit:portRef="clk"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>ms</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="tempo_0" spirit:portRef="ms"/>
+        <spirit:internalPortReference spirit:componentRef="botoes_0" spirit:portRef="ms"/>
+        <spirit:internalPortReference spirit:componentRef="cond_z1_0" spirit:portRef="ms"/>
+        <spirit:internalPortReference spirit:componentRef="cond_z2_0" spirit:portRef="ms"/>
+        <spirit:internalPortReference spirit:componentRef="cond_z3_0" spirit:portRef="ms"/>
+        <spirit:internalPortReference spirit:componentRef="cond_z4_0" spirit:portRef="ms"/>
+        <spirit:internalPortReference spirit:componentRef="zona1" spirit:portRef="ms"/>
+        <spirit:internalPortReference spirit:componentRef="zona2" spirit:portRef="ms"/>
+        <spirit:internalPortReference spirit:componentRef="zona3" spirit:portRef="ms"/>
+        <spirit:internalPortReference spirit:componentRef="zona4" spirit:portRef="ms"/>
+        <spirit:internalPortReference spirit:componentRef="atuadores_0" spirit:portRef="ms"/>
+        <spirit:internalPortReference spirit:componentRef="teste_0" spirit:portRef="ms"/>
+        <spirit:internalPortReference spirit:componentRef="comandos_0" spirit:portRef="ms"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>um_seg</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="tempo_0" spirit:portRef="um_seg"/>
+        <spirit:internalPortReference spirit:componentRef="central_0" spirit:portRef="um_seg"/>
+        <spirit:internalPortReference spirit:componentRef="quadro_0" spirit:portRef="um_seg"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>sw_1</spirit:name>
+        <spirit:externalPortReference spirit:portRef="sw"/>
+        <spirit:internalPortReference spirit:componentRef="chaves_0" spirit:portRef="sw"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>tz</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="chaves_0" spirit:portRef="tz"/>
+        <spirit:internalPortReference spirit:componentRef="teste_0" spirit:portRef="tz"/>
+        <spirit:internalPortReference spirit:componentRef="quadro_0" spirit:portRef="tz"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>tm</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="chaves_0" spirit:portRef="tm"/>
+        <spirit:internalPortReference spirit:componentRef="teste_0" spirit:portRef="tm"/>
+        <spirit:internalPortReference spirit:componentRef="quadro_0" spirit:portRef="tm"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>atraso</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="chaves_0" spirit:portRef="atraso"/>
+        <spirit:internalPortReference spirit:componentRef="central_0" spirit:portRef="atraso"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>en1</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="chaves_0" spirit:portRef="en1"/>
+        <spirit:internalPortReference spirit:componentRef="zona1" spirit:portRef="en"/>
+        <spirit:internalPortReference spirit:componentRef="central_0" spirit:portRef="en1"/>
+        <spirit:internalPortReference spirit:componentRef="quadro_0" spirit:portRef="en1"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>en2</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="chaves_0" spirit:portRef="en2"/>
+        <spirit:internalPortReference spirit:componentRef="zona2" spirit:portRef="en"/>
+        <spirit:internalPortReference spirit:componentRef="central_0" spirit:portRef="en2"/>
+        <spirit:internalPortReference spirit:componentRef="quadro_0" spirit:portRef="en2"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>en3</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="chaves_0" spirit:portRef="en3"/>
+        <spirit:internalPortReference spirit:componentRef="zona3" spirit:portRef="en"/>
+        <spirit:internalPortReference spirit:componentRef="central_0" spirit:portRef="en3"/>
+        <spirit:internalPortReference spirit:componentRef="quadro_0" spirit:portRef="en3"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>en4</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="chaves_0" spirit:portRef="en4"/>
+        <spirit:internalPortReference spirit:componentRef="zona4" spirit:portRef="en"/>
+        <spirit:internalPortReference spirit:componentRef="central_0" spirit:portRef="en4"/>
+        <spirit:internalPortReference spirit:componentRef="quadro_0" spirit:portRef="en4"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>btnU_1</spirit:name>
+        <spirit:externalPortReference spirit:portRef="btnU"/>
+        <spirit:internalPortReference spirit:componentRef="botoes_0" spirit:portRef="btnU"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>btnD_1</spirit:name>
+        <spirit:externalPortReference spirit:portRef="btnD"/>
+        <spirit:internalPortReference spirit:componentRef="botoes_0" spirit:portRef="btnD"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>btnC_1</spirit:name>
+        <spirit:externalPortReference spirit:portRef="btnC"/>
+        <spirit:internalPortReference spirit:componentRef="botoes_0" spirit:portRef="btnC"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>btnL_1</spirit:name>
+        <spirit:externalPortReference spirit:portRef="btnL"/>
+        <spirit:internalPortReference spirit:componentRef="botoes_0" spirit:portRef="btnL"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>btnR_1</spirit:name>
+        <spirit:externalPortReference spirit:portRef="btnR"/>
+        <spirit:internalPortReference spirit:componentRef="botoes_0" spirit:portRef="btnR"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>arma</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="botoes_0" spirit:portRef="arma"/>
+        <spirit:internalPortReference spirit:componentRef="central_0" spirit:portRef="arma"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>desarma</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="botoes_0" spirit:portRef="desarma"/>
+        <spirit:internalPortReference spirit:componentRef="central_0" spirit:portRef="desarma"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>reconhece</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="botoes_0" spirit:portRef="reconhece"/>
+        <spirit:internalPortReference spirit:componentRef="zona1" spirit:portRef="reconhece"/>
+        <spirit:internalPortReference spirit:componentRef="zona2" spirit:portRef="reconhece"/>
+        <spirit:internalPortReference spirit:componentRef="zona3" spirit:portRef="reconhece"/>
+        <spirit:internalPortReference spirit:componentRef="zona4" spirit:portRef="reconhece"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>capta</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="botoes_0" spirit:portRef="capta"/>
+        <spirit:internalPortReference spirit:componentRef="cond_z2_0" spirit:portRef="capta"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>aplica</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="botoes_0" spirit:portRef="aplica"/>
+        <spirit:internalPortReference spirit:componentRef="teste_0" spirit:portRef="aplica"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>trigger_1</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="disparo_0" spirit:portRef="trigger"/>
+        <spirit:externalPortReference spirit:portRef="trigger"/>
+        <spirit:internalPortReference spirit:componentRef="Mede_0" spirit:portRef="trigger"/>
+        <spirit:internalPortReference spirit:componentRef="cond_z2_0" spirit:portRef="trigger"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>clkout</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="disparo_0" spirit:portRef="clkout"/>
+        <spirit:internalPortReference spirit:componentRef="gerador_cte_0" spirit:portRef="clk"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>echo_1</spirit:name>
+        <spirit:externalPortReference spirit:portRef="echo"/>
+        <spirit:internalPortReference spirit:componentRef="Mede_0" spirit:portRef="echo"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>cont2</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="Mede_0" spirit:portRef="cont2"/>
+        <spirit:internalPortReference spirit:componentRef="gerador_cte_0" spirit:portRef="cont2"/>
+        <spirit:internalPortReference spirit:componentRef="cond_z2_0" spirit:portRef="cont2"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>dist2</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="gerador_cte_0" spirit:portRef="q2"/>
+        <spirit:internalPortReference spirit:componentRef="painel_0" spirit:portRef="dist2"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>dist1</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="gerador_cte_0" spirit:portRef="q1"/>
+        <spirit:internalPortReference spirit:componentRef="painel_0" spirit:portRef="dist1"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>dist0</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="gerador_cte_0" spirit:portRef="q0"/>
+        <spirit:internalPortReference spirit:componentRef="painel_0" spirit:portRef="dist0"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>pir_1</spirit:name>
+        <spirit:externalPortReference spirit:portRef="pir"/>
+        <spirit:internalPortReference spirit:componentRef="cond_z1_0" spirit:portRef="pir"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>barreira_1</spirit:name>
+        <spirit:externalPortReference spirit:portRef="barreira"/>
+        <spirit:internalPortReference spirit:componentRef="cond_z1_0" spirit:portRef="barreira"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>pres1_1</spirit:name>
+        <spirit:externalPortReference spirit:portRef="pres1"/>
+        <spirit:internalPortReference spirit:componentRef="cond_z1_0" spirit:portRef="pres"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>a1</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="cond_z1_0" spirit:portRef="a"/>
+        <spirit:internalPortReference spirit:componentRef="zona1" spirit:portRef="a"/>
+        <spirit:internalPortReference spirit:componentRef="quadro_0" spirit:portRef="a1"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>b1</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="cond_z1_0" spirit:portRef="b"/>
+        <spirit:internalPortReference spirit:componentRef="zona1" spirit:portRef="b"/>
+        <spirit:internalPortReference spirit:componentRef="quadro_0" spirit:portRef="b1"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>f1</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="cond_z1_0" spirit:portRef="f"/>
+        <spirit:internalPortReference spirit:componentRef="zona1" spirit:portRef="f"/>
+        <spirit:internalPortReference spirit:componentRef="quadro_0" spirit:portRef="f1"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>diag1</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="cond_z1_0" spirit:portRef="diag"/>
+        <spirit:internalPortReference spirit:componentRef="zona1" spirit:portRef="diag"/>
+        <spirit:internalPortReference spirit:componentRef="central_0" spirit:portRef="diag1"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>tcorr1</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="cond_z1_0" spirit:portRef="tcorr"/>
+        <spirit:internalPortReference spirit:componentRef="zona1" spirit:portRef="tcorr"/>
+        <spirit:internalPortReference spirit:componentRef="teste_0" spirit:portRef="tcorr1"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>laser_1</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="cond_z1_0" spirit:portRef="laser"/>
+        <spirit:externalPortReference spirit:portRef="laser"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>reed_1</spirit:name>
+        <spirit:externalPortReference spirit:portRef="reed"/>
+        <spirit:internalPortReference spirit:componentRef="cond_z2_0" spirit:portRef="reed"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>pres2_1</spirit:name>
+        <spirit:externalPortReference spirit:portRef="pres2"/>
+        <spirit:internalPortReference spirit:componentRef="cond_z2_0" spirit:portRef="pres"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>a2</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="cond_z2_0" spirit:portRef="a"/>
+        <spirit:internalPortReference spirit:componentRef="zona2" spirit:portRef="a"/>
+        <spirit:internalPortReference spirit:componentRef="quadro_0" spirit:portRef="a2"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>b2</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="cond_z2_0" spirit:portRef="b"/>
+        <spirit:internalPortReference spirit:componentRef="zona2" spirit:portRef="b"/>
+        <spirit:internalPortReference spirit:componentRef="quadro_0" spirit:portRef="b2"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>f2</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="cond_z2_0" spirit:portRef="f"/>
+        <spirit:internalPortReference spirit:componentRef="zona2" spirit:portRef="f"/>
+        <spirit:internalPortReference spirit:componentRef="quadro_0" spirit:portRef="f2"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>diag2</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="cond_z2_0" spirit:portRef="diag"/>
+        <spirit:internalPortReference spirit:componentRef="zona2" spirit:portRef="diag"/>
+        <spirit:internalPortReference spirit:componentRef="central_0" spirit:portRef="diag2"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>tcorr2</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="cond_z2_0" spirit:portRef="tcorr"/>
+        <spirit:internalPortReference spirit:componentRef="zona2" spirit:portRef="tcorr"/>
+        <spirit:internalPortReference spirit:componentRef="teste_0" spirit:portRef="tcorr2"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>vibra_1</spirit:name>
+        <spirit:externalPortReference spirit:portRef="vibra"/>
+        <spirit:internalPortReference spirit:componentRef="cond_z3_0" spirit:portRef="vibra"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>forca_1</spirit:name>
+        <spirit:externalPortReference spirit:portRef="forca"/>
+        <spirit:internalPortReference spirit:componentRef="cond_z3_0" spirit:portRef="forca"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>pres3_1</spirit:name>
+        <spirit:externalPortReference spirit:portRef="pres3"/>
+        <spirit:internalPortReference spirit:componentRef="cond_z3_0" spirit:portRef="pres"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>a3</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="cond_z3_0" spirit:portRef="a"/>
+        <spirit:internalPortReference spirit:componentRef="zona3" spirit:portRef="a"/>
+        <spirit:internalPortReference spirit:componentRef="quadro_0" spirit:portRef="a3"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>b3</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="cond_z3_0" spirit:portRef="b"/>
+        <spirit:internalPortReference spirit:componentRef="zona3" spirit:portRef="b"/>
+        <spirit:internalPortReference spirit:componentRef="quadro_0" spirit:portRef="b3"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>f3</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="cond_z3_0" spirit:portRef="f"/>
+        <spirit:internalPortReference spirit:componentRef="zona3" spirit:portRef="f"/>
+        <spirit:internalPortReference spirit:componentRef="quadro_0" spirit:portRef="f3"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>diag3</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="cond_z3_0" spirit:portRef="diag"/>
+        <spirit:internalPortReference spirit:componentRef="zona3" spirit:portRef="diag"/>
+        <spirit:internalPortReference spirit:componentRef="central_0" spirit:portRef="diag3"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>tcorr3</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="cond_z3_0" spirit:portRef="tcorr"/>
+        <spirit:internalPortReference spirit:componentRef="zona3" spirit:portRef="tcorr"/>
+        <spirit:internalPortReference spirit:componentRef="teste_0" spirit:portRef="tcorr3"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>som_1</spirit:name>
+        <spirit:externalPortReference spirit:portRef="som"/>
+        <spirit:internalPortReference spirit:componentRef="cond_z4_0" spirit:portRef="som"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>toque_1</spirit:name>
+        <spirit:externalPortReference spirit:portRef="toque"/>
+        <spirit:internalPortReference spirit:componentRef="cond_z4_0" spirit:portRef="toque"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>pres4_1</spirit:name>
+        <spirit:externalPortReference spirit:portRef="pres4"/>
+        <spirit:internalPortReference spirit:componentRef="cond_z4_0" spirit:portRef="pres"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>sirene_1</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="atuadores_0" spirit:portRef="sirene"/>
+        <spirit:externalPortReference spirit:portRef="sirene"/>
+        <spirit:internalPortReference spirit:componentRef="cond_z4_0" spirit:portRef="sirene"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>a4</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="cond_z4_0" spirit:portRef="a"/>
+        <spirit:internalPortReference spirit:componentRef="zona4" spirit:portRef="a"/>
+        <spirit:internalPortReference spirit:componentRef="quadro_0" spirit:portRef="a4"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>b4</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="cond_z4_0" spirit:portRef="b"/>
+        <spirit:internalPortReference spirit:componentRef="zona4" spirit:portRef="b"/>
+        <spirit:internalPortReference spirit:componentRef="quadro_0" spirit:portRef="b4"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>f4</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="cond_z4_0" spirit:portRef="f"/>
+        <spirit:internalPortReference spirit:componentRef="zona4" spirit:portRef="f"/>
+        <spirit:internalPortReference spirit:componentRef="quadro_0" spirit:portRef="f4"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>diag4</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="cond_z4_0" spirit:portRef="diag"/>
+        <spirit:internalPortReference spirit:componentRef="zona4" spirit:portRef="diag"/>
+        <spirit:internalPortReference spirit:componentRef="central_0" spirit:portRef="diag4"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>tcorr4</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="cond_z4_0" spirit:portRef="tcorr"/>
+        <spirit:internalPortReference spirit:componentRef="zona4" spirit:portRef="tcorr"/>
+        <spirit:internalPortReference spirit:componentRef="teste_0" spirit:portRef="tcorr4"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>armada</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="central_0" spirit:portRef="armada"/>
+        <spirit:internalPortReference spirit:componentRef="zona1" spirit:portRef="armada"/>
+        <spirit:internalPortReference spirit:componentRef="zona2" spirit:portRef="armada"/>
+        <spirit:internalPortReference spirit:componentRef="zona3" spirit:portRef="armada"/>
+        <spirit:internalPortReference spirit:componentRef="zona4" spirit:portRef="armada"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>t1</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="teste_0" spirit:portRef="t1"/>
+        <spirit:internalPortReference spirit:componentRef="zona1" spirit:portRef="t"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>al1</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="zona1" spirit:portRef="al"/>
+        <spirit:internalPortReference spirit:componentRef="central_0" spirit:portRef="al1"/>
+        <spirit:internalPortReference spirit:componentRef="painel_0" spirit:portRef="al1"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>deg1</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="zona1" spirit:portRef="deg"/>
+        <spirit:internalPortReference spirit:componentRef="painel_0" spirit:portRef="deg1"/>
+        <spirit:internalPortReference spirit:componentRef="quadro_0" spirit:portRef="deg1"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>ev1</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="zona1" spirit:portRef="ev"/>
+        <spirit:internalPortReference spirit:componentRef="central_0" spirit:portRef="ev1"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>est1</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="zona1" spirit:portRef="estado"/>
+        <spirit:internalPortReference spirit:componentRef="quadro_0" spirit:portRef="est1"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>t2</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="teste_0" spirit:portRef="t2"/>
+        <spirit:internalPortReference spirit:componentRef="zona2" spirit:portRef="t"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>al2</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="zona2" spirit:portRef="al"/>
+        <spirit:internalPortReference spirit:componentRef="central_0" spirit:portRef="al2"/>
+        <spirit:internalPortReference spirit:componentRef="painel_0" spirit:portRef="al2"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>deg2</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="zona2" spirit:portRef="deg"/>
+        <spirit:internalPortReference spirit:componentRef="painel_0" spirit:portRef="deg2"/>
+        <spirit:internalPortReference spirit:componentRef="quadro_0" spirit:portRef="deg2"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>ev2</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="zona2" spirit:portRef="ev"/>
+        <spirit:internalPortReference spirit:componentRef="central_0" spirit:portRef="ev2"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>est2</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="zona2" spirit:portRef="estado"/>
+        <spirit:internalPortReference spirit:componentRef="quadro_0" spirit:portRef="est2"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>t3</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="teste_0" spirit:portRef="t3"/>
+        <spirit:internalPortReference spirit:componentRef="zona3" spirit:portRef="t"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>al3</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="zona3" spirit:portRef="al"/>
+        <spirit:internalPortReference spirit:componentRef="central_0" spirit:portRef="al3"/>
+        <spirit:internalPortReference spirit:componentRef="painel_0" spirit:portRef="al3"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>deg3</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="zona3" spirit:portRef="deg"/>
+        <spirit:internalPortReference spirit:componentRef="painel_0" spirit:portRef="deg3"/>
+        <spirit:internalPortReference spirit:componentRef="quadro_0" spirit:portRef="deg3"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>ev3</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="zona3" spirit:portRef="ev"/>
+        <spirit:internalPortReference spirit:componentRef="central_0" spirit:portRef="ev3"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>est3</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="zona3" spirit:portRef="estado"/>
+        <spirit:internalPortReference spirit:componentRef="quadro_0" spirit:portRef="est3"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>t4</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="teste_0" spirit:portRef="t4"/>
+        <spirit:internalPortReference spirit:componentRef="zona4" spirit:portRef="t"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>al4</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="zona4" spirit:portRef="al"/>
+        <spirit:internalPortReference spirit:componentRef="central_0" spirit:portRef="al4"/>
+        <spirit:internalPortReference spirit:componentRef="painel_0" spirit:portRef="al4"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>deg4</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="zona4" spirit:portRef="deg"/>
+        <spirit:internalPortReference spirit:componentRef="painel_0" spirit:portRef="deg4"/>
+        <spirit:internalPortReference spirit:componentRef="quadro_0" spirit:portRef="deg4"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>ev4</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="zona4" spirit:portRef="ev"/>
+        <spirit:internalPortReference spirit:componentRef="central_0" spirit:portRef="ev4"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>est4</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="zona4" spirit:portRef="estado"/>
+        <spirit:internalPortReference spirit:componentRef="quadro_0" spirit:portRef="est4"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>arma_esp</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="comandos_0" spirit:portRef="arma_esp"/>
+        <spirit:internalPortReference spirit:componentRef="central_0" spirit:portRef="arma_esp"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>desarma_esp</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="comandos_0" spirit:portRef="desarma_esp"/>
+        <spirit:internalPortReference spirit:componentRef="central_0" spirit:portRef="desarma_esp"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>disparo</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="central_0" spirit:portRef="disparo"/>
+        <spirit:internalPortReference spirit:componentRef="atuadores_0" spirit:portRef="disparo"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>est_c</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="central_0" spirit:portRef="estado"/>
+        <spirit:internalPortReference spirit:componentRef="painel_0" spirit:portRef="central"/>
+        <spirit:internalPortReference spirit:componentRef="quadro_0" spirit:portRef="central"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>resta</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="central_0" spirit:portRef="resta"/>
+        <spirit:internalPortReference spirit:componentRef="painel_0" spirit:portRef="resta"/>
+        <spirit:internalPortReference spirit:componentRef="quadro_0" spirit:portRef="resta"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>zona</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="central_0" spirit:portRef="zona"/>
+        <spirit:internalPortReference spirit:componentRef="painel_0" spirit:portRef="zona"/>
+        <spirit:internalPortReference spirit:componentRef="quadro_0" spirit:portRef="zona"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>feito</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="central_0" spirit:portRef="feito"/>
+        <spirit:internalPortReference spirit:componentRef="comandos_0" spirit:portRef="feito"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>aceito</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="central_0" spirit:portRef="aceito"/>
+        <spirit:internalPortReference spirit:componentRef="comandos_0" spirit:portRef="aceito"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>estrobo_1</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="atuadores_0" spirit:portRef="estrobo"/>
+        <spirit:externalPortReference spirit:portRef="estrobo"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>cerca_1</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="atuadores_0" spirit:portRef="cerca"/>
+        <spirit:externalPortReference spirit:portRef="cerca"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>nevoa_1</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="atuadores_0" spirit:portRef="nevoa"/>
+        <spirit:externalPortReference spirit:portRef="nevoa"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>em_teste</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="teste_0" spirit:portRef="em_teste"/>
+        <spirit:internalPortReference spirit:componentRef="painel_0" spirit:portRef="em_teste"/>
+        <spirit:internalPortReference spirit:componentRef="quadro_0" spirit:portRef="em_teste"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>esp_viva</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="comandos_0" spirit:portRef="esp_viva"/>
+        <spirit:internalPortReference spirit:componentRef="painel_0" spirit:portRef="esp_viva"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>dq3</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="painel_0" spirit:portRef="q3"/>
+        <spirit:internalPortReference spirit:componentRef="DISP_0" spirit:portRef="q3"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>dq2</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="painel_0" spirit:portRef="q2"/>
+        <spirit:internalPortReference spirit:componentRef="DISP_0" spirit:portRef="q2"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>dq1</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="painel_0" spirit:portRef="q1"/>
+        <spirit:internalPortReference spirit:componentRef="DISP_0" spirit:portRef="q1"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>dq0</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="painel_0" spirit:portRef="q0"/>
+        <spirit:internalPortReference spirit:componentRef="DISP_0" spirit:portRef="q0"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>led_1</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="painel_0" spirit:portRef="led"/>
+        <spirit:externalPortReference spirit:portRef="led"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>dp_1</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="painel_0" spirit:portRef="dp"/>
+        <spirit:externalPortReference spirit:portRef="dp"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>modo_deg_1</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="painel_0" spirit:portRef="modo_deg"/>
+        <spirit:externalPortReference spirit:portRef="modo_deg"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>seg_1</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="DISP_0" spirit:portRef="seg"/>
+        <spirit:externalPortReference spirit:portRef="seg"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>an_1</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="DISP_0" spirit:portRef="an"/>
+        <spirit:externalPortReference spirit:portRef="an"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>evt_ack_1</spirit:name>
+        <spirit:externalPortReference spirit:portRef="evt_ack"/>
+        <spirit:internalPortReference spirit:componentRef="quadro_0" spirit:portRef="evt_ack"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>dados_tx_1</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="quadro_0" spirit:portRef="dados_tx"/>
+        <spirit:externalPortReference spirit:portRef="dados_tx"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>evt_req_1</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="quadro_0" spirit:portRef="evt_req"/>
+        <spirit:externalPortReference spirit:portRef="evt_req"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>arm_req_1</spirit:name>
+        <spirit:externalPortReference spirit:portRef="arm_req"/>
+        <spirit:internalPortReference spirit:componentRef="comandos_0" spirit:portRef="arm_req"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>disarm_req_1</spirit:name>
+        <spirit:externalPortReference spirit:portRef="disarm_req"/>
+        <spirit:internalPortReference spirit:componentRef="comandos_0" spirit:portRef="disarm_req"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>hb_1</spirit:name>
+        <spirit:externalPortReference spirit:portRef="hb"/>
+        <spirit:internalPortReference spirit:componentRef="comandos_0" spirit:portRef="hb"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>cmd_ack_1</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="comandos_0" spirit:portRef="cmd_ack"/>
+        <spirit:externalPortReference spirit:portRef="cmd_ack"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>cmd_res_1</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="comandos_0" spirit:portRef="cmd_res"/>
+        <spirit:externalPortReference spirit:portRef="cmd_res"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>reinicia_esp_1</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="comandos_0" spirit:portRef="reinicia_esp"/>
+        <spirit:externalPortReference spirit:portRef="reinicia_esp"/>
+      </spirit:adHocConnection>
+    </spirit:adHocConnections>
+  </spirit:design>
+
+</bd:repository>
