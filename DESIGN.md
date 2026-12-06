@@ -165,9 +165,9 @@ components:
   select-violet:
     backgroundColor: "{colors.accent-violet-deep}"
     textColor: "{colors.on-primary}"
-    typography: "{typography.body-md}"
+    typography: "{typography.label-md}"
     rounded: "{rounded.md}"
-    padding: 8px 16px
+    padding: 8px 12px
   chip-lime-keyword:
     backgroundColor: "{colors.accent-lime}"
     textColor: "{colors.ink-deep}"
@@ -487,11 +487,24 @@ Stale (no news for more than 50 s): every text in the screen turns `{colors.stal
 
 **`focus-ring`**: the 2px `{colors.ring-focus}` outline, offset 2px from the element.
 
+### Histórico screen
+
+The Histórico tab (the PC's default right column, under the tabs) is a filter bar over one `card-panel` of events:
+1. **Filters**, in one block above the list: the period toggles (1, 7 or 30 days; 7 by default), the Zona and Evento `select-violet`s side by side, each with its label above, and the "Mostrar eventos de teste" checkbox, on by default like the API. Every control is 44px tall. A change empties the list and reads again at once, so the rows never belong to the previous filter.
+2. **Summary line** in muted `caption`: "Os 100 eventos mais recentes nos últimos 7 dias." or "3 eventos no último dia."
+3. **The list**, one `card-panel` holding a real `<table>`: Hora, Zona, Evento, Estado, Motivo and Marcas, rows split by `divider`s, no zebra. Hora in `code-sm` muted (day/month and time, São Paulo, year left out); Evento in `body-strong`, the one column that reads first; Zona, Estado and Motivo in `caption`, Motivo muted. Zones read "1 · hall", and "Central" for the events that belong to the central itself (armou, desarmou, teste ligado...). A `disparo` row shows the first zone and "primeira zona"; a zone alarm shows the sensor that fired by the zone's own name ("sensor PIR", "sensor ultrassom"), and a test alarm says which injection ("teste: só A"). Marcas holds `chip-attention`s: DEG and TESTE, pink with ink text. Red never appears: the history is past events, and the red banners are for the emergency in progress.
+4. **The same table becomes a list when it is narrow** (a container query on the panel: under 40rem, which is the phone and also a PC window below about 1115px, where the right column is too narrow for six columns). Two lines per event: line one is the time, the marks pushed to the right edge and the event title, which takes the full line under the time when it does not fit beside it (its basis is 10rem, so it never wraps in a sliver); line two is zona, estado and motivo. The header row stays for screen readers only. It is one markup. Changing `display` on table elements can drop their table meaning in some browsers, so the table, its row groups, rows, headers and cells carry explicit ARIA roles (`table`, `rowgroup`, `row`, `columnheader`, `cell`): a screen reader announces the same table in both layouts. A DEG chip on a "Disparo" row is the event's own flag: the central was in degraded mode when it fired.
+5. **States**: "Lendo os eventos…" until the first answer; "Nenhum evento nesse período. Mude o período ou tire um filtro." when empty; a `notice-attention` with the API's message when the read fails ("Os eventos abaixo são da última leitura." when rows are on screen). While the tab is open it reads again every 10 s and redraws only when the list changed.
+
 ### Inputs
 
 **`text-input`**: white field, ink text, `{rounded.sm}`, at least 44px tall, with a transparent 1px border so forced-colors mode still draws a frame. Focus adds an inset shadow of `{colors.ink-press}` at 15% (`0 2px 10px inset`) and the `focus-ring`.
 
-**`select-violet`**: deep-violet select for filters.
+**`select-violet`**: deep-violet select for filters, `label-md` text, at least 44px tall, `{rounded.md}`. The browser's own arrow is replaced by a 16px inline SVG chevron at the right edge (a data-URI background would break the panel's `default-src 'self'` policy); the label sits above it in muted `label-md`, `{spacing.xs}` apart. The first option names the unfiltered state ("Todas as zonas", "Todos os eventos").
+
+**Filter toggles** (the 1, 7 and 30-day period): the `nav-tab` states on a `button` with `aria-pressed`, `{rounded.xl}`, at least 44px tall. Unpressed: night fill, muted text; pressed: `nav-tab-active` (mid violet, white text). They are one group labelled "Período", three equal columns on the phone and content-sized on the PC.
+
+**Checkbox**: the native box, 20px, `accent-color` mid violet, inside a label row at least 44px tall, so the whole row is the touch target.
 
 **`link-on-dark`**: white and underlined; the underline is the whole affordance.
 
@@ -536,7 +549,7 @@ Text selection in mid violet with white text, a dark caret in fields, thin viole
 
 ### Collapsing Strategy
 - The status column and the selected screen stack into one column under 800px, and the tab bar moves to the bottom.
-- Tables (history, statistics) become lists on the phone instead of scrolling sideways.
+- Tables (history, statistics) become lists when their panel is narrow, on the phone and in a small PC window, instead of scrolling sideways.
 
 ## Iteration Guide
 
