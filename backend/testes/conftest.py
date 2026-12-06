@@ -48,6 +48,12 @@ def banco():
 
 def chama(app, metodo, caminho, corpo=None, token=None):
     """Faz uma requisicao HTTP direto na aplicacao ASGI, sem rede. Devolve (status, json)."""
+    status, _, dados = chama_bruto(app, metodo, caminho, corpo, token)
+    return status, (json.loads(dados) if dados else None)
+
+
+def chama_bruto(app, metodo, caminho, corpo=None, token=None):
+    """Como chama(), mas devolve (status, cabecalhos, corpo em bytes): serve para paginas e arquivos."""
     async def roda():
         path, _, qs = caminho.partition("?")
         cab = [(b"host", b"teste")]
@@ -74,9 +80,10 @@ def chama(app, metodo, caminho, corpo=None, token=None):
         async def envia(msg):
             if msg["type"] == "http.response.start":
                 resp["status"] = msg["status"]
+                resp["cabecalhos"] = {k.decode().lower(): v.decode() for k, v in msg.get("headers", [])}
             elif msg["type"] == "http.response.body":
                 resp["corpo"] += msg.get("body", b"")
 
         await app(escopo, recebe, envia)
-        return resp["status"], (json.loads(resp["corpo"]) if resp["corpo"] else None)
+        return resp["status"], resp["cabecalhos"], resp["corpo"]
     return asyncio.run(roda())

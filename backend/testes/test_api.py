@@ -1,12 +1,13 @@
 """A API inteira, chamada direto (sem rede): login, estado, comandos, estatisticas e agente."""
 import json
 
-from conftest import SENHA, Relogio, chama, mensagens_do_firmware
+from conftest import RAIZ, SENHA, Relogio, chama, chama_bruto, mensagens_do_firmware
 
 from g6.alertas import Alertas
 from g6.app import cria_app
 
 HORA = 1764640000
+PAGINA = RAIZ.parent / "app" / "index.html"
 
 
 class Pub:
@@ -40,6 +41,26 @@ def test_saude_e_login(cfg, banco):
     assert chama(app, "GET", "/api/estado")[0] == 401
     assert chama(app, "GET", "/api/estado", token="lixo")[0] == 401
     assert chama(app, "GET", "/api/estado", token=entra(app))[0] == 200
+
+
+def test_painel_em_raiz_sem_mudar_a_api(cfg, banco):
+    """O backend serve a pasta app/ em / (#28), e as rotas /api continuam iguais e protegidas."""
+    app, _, _ = monta(cfg, banco)
+    st, cab, corpo = chama_bruto(app, "GET", "/")
+    assert st == 200 and cab["content-type"].startswith("text/html")
+    assert corpo == PAGINA.read_bytes()
+    st, r = chama(app, "GET", "/api/saude")
+    assert st == 200 and r["ok"] is True and set(r) == {"ok", "versao", "mqtt", "problemas"}
+    assert chama(app, "GET", "/api/estado")[0] == 401
+    # a pasta app/ nao entrega arquivo de fora dela, como o .env do backend
+    st, _, corpo = chama_bruto(app, "GET", "/../backend/.env.exemplo")
+    assert st == 404 and b"G6_SEGREDO" not in corpo
+
+
+def test_sem_a_pasta_app_a_api_continua(cfg, banco, tmp_path):
+    app = cria_app(cfg, banco=banco, publica=Pub(), iniciar=False, pasta_app=tmp_path / "nao_existe")
+    assert chama(app, "GET", "/api/saude")[0] == 200
+    assert chama_bruto(app, "GET", "/")[0] == 404
 
 
 def test_estado_com_as_mensagens_do_firmware(cfg, banco):
