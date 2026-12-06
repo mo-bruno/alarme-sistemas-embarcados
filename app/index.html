@@ -278,9 +278,56 @@
       <script type="module" src="estatisticas.js"></script>
     </section>
 
-    <section id="tela-agente" class="tela" aria-labelledby="titulo-agente">
+    <section id="tela-agente" class="tela agente" aria-labelledby="titulo-agente">
       <h2 id="titulo-agente" class="tela-titulo">Agente</h2>
-      <p class="vazio">Em construção (#34 e #35): perguntas por texto e por voz, com a proposta de comando.</p>
+
+      <div id="ag-vazio" class="ag-vazio">
+        <p class="vazio">Pergunte pelo estado da central, pelos eventos e pelos números, ou peça para armar ou desarmar. O agente consulta o backend e só propõe: quem confirma é você. Por exemplo:</p>
+        <div class="ag-exemplos">
+          <button type="button" class="botao-filtro ag-exemplo">Qual zona mais entrou em modo degradado?</button>
+          <button type="button" class="botao-filtro ag-exemplo">Como está a central?</button>
+        </div>
+      </div>
+
+      <div id="ag-conversa" class="ag-conversa" role="log" aria-label="Conversa com o agente"></div>
+
+      <form id="ag-form" class="ag-form" method="post" novalidate>
+        <p id="ag-aviso" class="aviso" role="alert"></p>
+        <div class="campo">
+          <label for="ag-pergunta">Pergunta</label>
+          <textarea id="ag-pergunta" name="pergunta" rows="3" maxlength="1000" enterkeyhint="send" spellcheck="true"></textarea>
+        </div>
+        <button type="submit" id="ag-enviar" class="botao-secundario">Perguntar</button>
+        <p id="ag-ajuda" class="ag-ajuda" role="status"></p>
+      </form>
+      <template id="modelo-troca">
+        <article class="ag-troca">
+          <p class="ag-pergunta"></p>
+          <div class="ag-resposta">
+            <p class="ag-texto"></p>
+            <p class="ag-fonte"></p>
+            <div class="ag-proposta" hidden>
+              <p class="ag-proposta-frase"></p>
+              <form class="ag-proposta-form" method="post" novalidate>
+                <label class="campo ag-senha" hidden>
+                  <span>Sua senha, para confirmar o desarme</span>
+                  <input type="password" name="senha" autocomplete="current-password" required>
+                </label>
+                <p class="aviso ag-proposta-aviso" role="alert"></p>
+                <div class="cmd-botoes">
+                  <button type="submit" class="botao-principal ag-confirmar">Confirmar</button>
+                  <button type="button" class="botao-secundario ag-descartar">Descartar</button>
+                </div>
+              </form>
+              <div class="ag-proposta-status" hidden>
+                <p class="cmd-linha" role="status"><span class="ag-situacao cmd-situacao"></span> <span class="ag-explica"></span></p>
+                <p class="cmd-meta"><code class="ag-id"></code></p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </template>
+      <script type="module" src="agente.js"></script>
     </section>
   </main>
 </body>

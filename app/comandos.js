@@ -2,7 +2,7 @@
 // Ate a resposta o comando fica "pendente", e o painel consulta GET /api/comandos/{cmd_id} a cada 1 s.
 import { frase, pede, registraTela } from "./api.js";
 
-const SITUACAO = {
+export const SITUACAO = {
   pendente: "Pendente",
   aceito: "Aceito",
   recusado: "Recusado",
@@ -14,7 +14,7 @@ const SITUACAO = {
   sem_confirmacao: "Sem confirmação",
   erro_envio: "Não saiu",
 };
-const EXPLICA = {
+export const EXPLICA = {
   pendente: () => "Esperando a central responder.",
   aceito: (cmd) => (cmd.acao === "armar" ? "A central armou." : "A central desarmou."),
   recusado: (cmd) => (cmd.acao === "armar"
@@ -31,7 +31,7 @@ const EXPLICA = {
   sem_confirmacao: () => "A central não respondeu dentro do prazo. Confira o estado antes de tentar de novo.",
   erro_envio: () => "O backend não conseguiu publicar o pedido no Adafruit IO.",
 };
-const PROBLEMA = ["recusado", "vencido", "ocupado", "invalido", "sem_relogio", "sem_resposta", "sem_confirmacao",
+export const PROBLEMA = ["recusado", "vencido", "ocupado", "invalido", "sem_relogio", "sem_resposta", "sem_confirmacao",
   "erro_envio"];
 const JANELA_MS = 35000; // validade do comando (30 s) + folga do backend (5 s)
 const LISTA = 10; // os ultimos comandos (#66), relidos a cada 5 s e quando um comando muda
@@ -227,10 +227,12 @@ function para() {
   relogio = null;
 }
 
-// Manda o pedido. Exportada para o agente (#34) usar o mesmo caminho.
-export async function envia(acao, { senha, origem = "painel" } = {}) {
+// Manda o pedido. Exportada para o agente (#34) usar o mesmo caminho; ele escreve os seus avisos,
+// entao passa semAviso e o aviso da coluna Estado nao repete o erro.
+// Devolve o comando criado, ou null quando ja ha um pedido em andamento e nada foi enviado.
+export async function envia(acao, { senha, origem = "painel", semAviso = false } = {}) {
   if (pendente()) {
-    return atual;
+    return null;
   }
   enviando = true;
   poeAviso("");
@@ -247,7 +249,7 @@ export async function envia(acao, { senha, origem = "painel" } = {}) {
       mostra(erro.dados); // o backend criou o comando, mas nao conseguiu publicar
       return atual;
     }
-    if (erro.status !== 401) {
+    if (erro.status !== 401 && !semAviso) {
       poeAviso(erro.message);
     }
     throw erro;
