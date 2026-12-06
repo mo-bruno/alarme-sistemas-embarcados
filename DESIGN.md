@@ -1,55 +1,34 @@
 ---
 version: alpha
-name: Sentry-design-analysis
-description: An inspired interpretation of Sentry's design language — a developer-tools brand built on a deep purple-violet midnight canvas, electric lime accents, and a slightly subversive illustrated personality. The system pairs a custom display sans (chunky, playful, near-condensed) with the open Rubik family for UI copy and Monaco for code, then leans on dark-on-light pricing surfaces, sticker-style mascots, and a single-color CTA hierarchy where black-violet buttons read as the primary action against either polarity.
+name: G6-painel
+description: The G6 alarm panel's design language, an operate adaptation of a Sentry-inspired marketing system (the original analysis is in git history, commit 0e98915). One dark midnight-violet canvas on every screen, night panels with violet hairlines, white inverted action buttons with uppercase caps, self-hosted Rubik for every role, a single electric-lime keyword chip per viewport, hot pink for attention, and a red reserved for the two emergencies, alarm triggered and central offline. Data older than 50 s turns grey so it never passes for fresh.
 
 colors:
   primary: "#150f23"
-  ink-deep: "#1f1633"
-  on-primary: "#ffffff"
-  accent-lime: "#c2ef4e"
-  accent-pink: "#fa7faa"
-  accent-violet: "#6a5fc1"
-  accent-violet-deep: "#422082"
-  accent-violet-mid: "#79628c"
   surface-canvas-dark: "#1f1633"
-  surface-canvas-light: "#ffffff"
   surface-night: "#150f23"
+  surface-field: "#ffffff"
   surface-press-light: "#f0f0f0"
-  surface-press-stronger: "#efefef"
-  hairline-violet: "#362d59"
-  hairline-cool: "#cfcfdb"
-  hairline-cloud: "#e5e7eb"
-  ink: "#1f1633"
+  ink-deep: "#1f1633"
   ink-press: "#1a1a1a"
+  on-primary: "#ffffff"
   on-dark-muted: "#bdb8c0"
   on-dark-faint: "#3f3849"
+  accent-lime: "#c2ef4e"
+  accent-pink: "#fa7faa"
+  accent-violet-mid: "#79628c"
+  accent-violet-deep: "#422082"
+  hairline-violet: "#362d59"
   ring-focus: "#9dc1f5"
+  danger: "#e0242f"
+  stale: "#8c8699"
 
 typography:
-  display-hero:
-    fontFamily: "Sentry Display, Rubik, system-ui, sans-serif"
-    fontSize: 88px
-    fontWeight: 700
-    lineHeight: 1.2
-    letterSpacing: 0
-  display-large:
-    fontFamily: "Sentry Display, Rubik, system-ui, sans-serif"
-    fontSize: 60px
-    fontWeight: 500
-    lineHeight: 1.1
-    letterSpacing: 0
-  heading-xl:
-    fontFamily: "Rubik, -apple-system, system-ui, Segoe UI, Helvetica, Arial, sans-serif"
-    fontSize: 30px
-    fontWeight: 500
-    lineHeight: 1.2
-    letterSpacing: 0
-  heading-lg:
+  display-medium:
     fontFamily: "Rubik, -apple-system, system-ui, sans-serif"
-    fontSize: 27px
-    fontWeight: 500
-    lineHeight: 1.25
+    fontSize: 40px
+    fontWeight: 700
+    lineHeight: 1.1
     letterSpacing: 0
   heading-md:
     fontFamily: "Rubik, -apple-system, system-ui, sans-serif"
@@ -63,12 +42,6 @@ typography:
     fontWeight: 600
     lineHeight: 1.25
     letterSpacing: 0
-  body-lg:
-    fontFamily: "Rubik, -apple-system, system-ui, sans-serif"
-    fontSize: 16px
-    fontWeight: 400
-    lineHeight: 2.0
-    letterSpacing: 0
   body-strong:
     fontFamily: "Rubik, -apple-system, system-ui, sans-serif"
     fontSize: 16px
@@ -81,11 +54,11 @@ typography:
     fontWeight: 500
     lineHeight: 1.5
     letterSpacing: 0
-  eyebrow:
+  label-md:
     fontFamily: "Rubik, -apple-system, system-ui, sans-serif"
-    fontSize: 15px
+    fontSize: 14px
     fontWeight: 500
-    lineHeight: 1.4
+    lineHeight: 1.29
     letterSpacing: 0
   button-cap:
     fontFamily: "Rubik, -apple-system, system-ui, sans-serif"
@@ -111,26 +84,18 @@ typography:
     fontWeight: 600
     lineHeight: 1.8
     letterSpacing: 0.25px
-  code:
+  code-sm:
     fontFamily: "Monaco, Menlo, Ubuntu Mono, monospace"
-    fontSize: 16px
+    fontSize: 14px
     fontWeight: 400
-    lineHeight: 1.5
-    letterSpacing: 0
-  code-strong:
-    fontFamily: "Monaco, Menlo, Ubuntu Mono, monospace"
-    fontSize: 16px
-    fontWeight: 700
-    lineHeight: 1.5
+    lineHeight: 1.43
     letterSpacing: 0
 
 rounded:
   xs: 4px
   sm: 6px
   md: 8px
-  lg: 10px
   xl: 12px
-  xxl: 18px
   full: 9999px
 
 spacing:
@@ -141,21 +106,8 @@ spacing:
   lg: 16px
   xl: 24px
   xxl: 32px
-  section: 96px
 
 components:
-  button-primary:
-    backgroundColor: "{colors.primary}"
-    textColor: "{colors.on-primary}"
-    typography: "{typography.button-cap}"
-    rounded: "{rounded.md}"
-    padding: 12px 16px
-  button-primary-pressed:
-    backgroundColor: "{colors.surface-press-stronger}"
-    textColor: "{colors.ink-press}"
-    typography: "{typography.button-cap}"
-    rounded: "{rounded.md}"
-    padding: 12px 16px
   button-inverted:
     backgroundColor: "{colors.on-primary}"
     textColor: "{colors.ink-deep}"
@@ -173,379 +125,338 @@ components:
     textColor: "{colors.on-primary}"
     typography: "{typography.button-cap}"
     rounded: "{rounded.xl}"
-    padding: 8px
-  button-violet-token:
-    backgroundColor: "{colors.accent-violet-mid}"
-    textColor: "{colors.on-primary}"
-    typography: "{typography.button-cap-light}"
-    rounded: "{rounded.xl}"
-    padding: 8px 16px
+    padding: 8px 12px
   button-disabled:
-    backgroundColor: "{colors.hairline-cloud}"
+    backgroundColor: "{colors.on-dark-faint}"
     textColor: "{colors.on-dark-muted}"
     typography: "{typography.button-cap}"
     rounded: "{rounded.md}"
     padding: 12px 16px
-  pill-neutral-dark:
+  nav-tab:
     backgroundColor: "{colors.surface-night}"
+    textColor: "{colors.on-dark-muted}"
+    typography: "{typography.label-md}"
+    rounded: "{rounded.xl}"
+    padding: 8px
+  nav-tab-active:
+    backgroundColor: "{colors.accent-violet-mid}"
     textColor: "{colors.on-primary}"
-    typography: "{typography.caption}"
-    rounded: "{rounded.xs}"
-    padding: 4px 8px
-  chip-lime-keyword:
-    backgroundColor: "{colors.accent-lime}"
-    textColor: "{colors.ink-deep}"
-    typography: "{typography.display-hero}"
-    rounded: "{rounded.xs}"
-    padding: 0 12px
+    typography: "{typography.label-md}"
+    rounded: "{rounded.xl}"
+    padding: 8px
   text-input:
-    backgroundColor: "{colors.surface-canvas-light}"
+    backgroundColor: "{colors.surface-field}"
     textColor: "{colors.ink-deep}"
     typography: "{typography.body-md}"
     rounded: "{rounded.sm}"
-    padding: 8px 12px
+    padding: 10px 12px
   text-input-focused:
-    backgroundColor: "{colors.surface-canvas-light}"
+    backgroundColor: "{colors.surface-field}"
     textColor: "{colors.ink-deep}"
     typography: "{typography.body-md}"
     rounded: "{rounded.sm}"
-    padding: 8px 12px
+    padding: 10px 12px
   select-violet:
     backgroundColor: "{colors.accent-violet-deep}"
     textColor: "{colors.on-primary}"
     typography: "{typography.body-md}"
     rounded: "{rounded.md}"
     padding: 8px 16px
-  card-pricing:
-    backgroundColor: "{colors.surface-canvas-light}"
+  chip-lime-keyword:
+    backgroundColor: "{colors.accent-lime}"
+    textColor: "{colors.ink-deep}"
+    typography: "{typography.display-medium}"
+    rounded: "{rounded.xs}"
+    padding: 0 12px
+  chip-stale:
+    backgroundColor: "{colors.surface-night}"
+    textColor: "{colors.stale}"
+    typography: "{typography.display-medium}"
+    rounded: "{rounded.xs}"
+    padding: 0 12px
+  chip-attention:
+    backgroundColor: "{colors.accent-pink}"
+    textColor: "{colors.ink-deep}"
+    typography: "{typography.micro-cap}"
+    rounded: "{rounded.xs}"
+    padding: 2px 6px
+  pill-neutral-dark:
+    backgroundColor: "{colors.surface-night}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.caption}"
+    rounded: "{rounded.xs}"
+    padding: 4px 8px
+  banner-danger:
+    backgroundColor: "{colors.danger}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.body-strong}"
+    rounded: "{rounded.md}"
+    padding: 12px 16px
+  notice-attention:
+    backgroundColor: "{colors.accent-pink}"
     textColor: "{colors.ink-deep}"
     typography: "{typography.body-md}"
-    rounded: "{rounded.xl}"
-    padding: 32px
-  card-pricing-featured:
-    backgroundColor: "{colors.surface-night}"
+    rounded: "{rounded.md}"
+    padding: 12px 16px
+  card-panel:
+    backgroundColor: "{colors.primary}"
     textColor: "{colors.on-primary}"
     typography: "{typography.body-md}"
     rounded: "{rounded.xl}"
-    padding: 32px
-  card-feature-dark:
-    backgroundColor: "{colors.ink-deep}"
-    textColor: "{colors.on-primary}"
-    typography: "{typography.body-lg}"
-    rounded: "{rounded.xxl}"
-    padding: 32px
-  card-spotlight-violet:
-    backgroundColor: "{colors.accent-violet-deep}"
-    textColor: "{colors.on-primary}"
-    typography: "{typography.body-lg}"
-    rounded: "{rounded.xxl}"
-    padding: 32px
-  code-block:
-    backgroundColor: "{colors.surface-night}"
-    textColor: "{colors.on-primary}"
-    typography: "{typography.code}"
-    rounded: "{rounded.md}"
-    padding: 16px
+    padding: 24px
+  card-panel-stale:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.stale}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.xl}"
+    padding: 24px
   link-on-dark:
     backgroundColor: "{colors.surface-canvas-dark}"
     textColor: "{colors.on-primary}"
     typography: "{typography.body-md}"
     rounded: "{rounded.xs}"
     padding: 0px
-  link-on-light:
-    backgroundColor: "{colors.surface-canvas-light}"
-    textColor: "{colors.ink-deep}"
-    typography: "{typography.body-md}"
-    rounded: "{rounded.xs}"
-    padding: 0px
-  nav-bar-light:
-    backgroundColor: "{colors.surface-canvas-light}"
-    textColor: "{colors.ink-deep}"
-    typography: "{typography.body-md}"
-    rounded: "{rounded.xs}"
-    padding: 16px 24px
-  footer-light:
-    backgroundColor: "{colors.surface-canvas-light}"
-    textColor: "{colors.ink-deep}"
-    typography: "{typography.caption}"
-    rounded: "{rounded.xs}"
-    padding: 32px 24px
+  divider:
+    backgroundColor: "{colors.hairline-violet}"
+    height: 1px
+  focus-ring:
+    backgroundColor: "{colors.ring-focus}"
+    size: 2px
 ---
 
 ## Overview
 
-Sentry's design language reads like a debugging console wearing a leather jacket. The home and product surfaces sit on a near-black violet midnight (`{colors.surface-canvas-dark}` / `{colors.surface-night}`), strewn with starfield textures and floating sticker-style mascots — astronauts, monsters, traffic cones — that puncture the seriousness of an observability product. Headlines run in a chunky proprietary display sans where the most important keywords are wrapped in lime-green highlight chips (`{colors.accent-lime}`), as if the copy itself has been marked up by a developer redlining their own console output.
+The G6 panel is an operate surface. Four students check the alarm central on a phone held in one hand at the lab bench, under fluorescent light or at home at night, and on a PC during the 10/12 demo while the professor watches. That scene sets the rules: one dark canvas on every screen, so the alarm red and the lime state chip carry across a room and nothing glares at night; short, dense copy that reads like a console log; and every state written as words, never shown only as color.
 
-The palette is deliberately narrow: deep midnight as the dominant canvas, electric lime as the primary attention-grabber, hot pink (`{colors.accent-pink}`) as a secondary punctuation, and a violet-mid (`{colors.accent-violet-mid}`) for tag chips and hairline strokes. White appears in two roles — as text on dark, and as the canvas for pricing, contact, and content-heavy pages where developers need to scan dense tables. The "single primary CTA" is visually inverted depending on context: filled black-violet (`{colors.primary}`) with white type on light surfaces, or filled white with dark type on dark surfaces. The button always reads as the strongest UI affordance regardless of polarity.
-
-Typography splits cleanly between three families: a custom display sans for hero and section openers (chunky, near-condensed, slightly playful), Rubik for every UI text role (body, captions, eyebrow caps, button labels), and Monaco for code. Buttons and eyebrows almost always run in uppercase with a 0.2px tracking lift to give them the snap of console output.
+The language comes from a Sentry-inspired marketing system (kept in git history, commit `0e98915`) and keeps its recognizable atoms: the midnight-violet canvas, night panels with violet hairlines, white inverted buttons with uppercase caps and a 0.2px tracking lift, Rubik for every role, and the electric-lime keyword chip. The adaptation turns marketing devices into operating signals: the lime chip marks the one word to read first, hot pink marks attention, and a new red marks the two emergencies.
 
 **Key Characteristics:**
-- Two-polarity canvas system: deep violet midnight (`{colors.surface-canvas-dark}`) for marketing hero and product feature pages, white (`{colors.surface-canvas-light}`) for pricing, contact, and dense reference content — the system never tries to blur the two.
-- Lime keyword highlight (`{colors.accent-lime}`) treated as a typographic device, not a color swatch — it wraps single words inside the display headline to act as a syntax highlight on the reading flow.
-- Sticker illustration system: floating mascot characters with hand-drawn outlines, appearing at section junctions, never inside cards — they create rhythm and personality between dense info blocks.
-- Uppercase eyebrow + button caps in `{typography.button-cap}` and `{typography.eyebrow}`, with a consistent 0.2px tracking lift, give the brand its "developer console" cadence.
-- Single-primary CTA hierarchy: every page has one filled button reading either `{colors.primary}` on light or `{colors.on-primary}` on dark; outlined and ghost variants are downgraded.
-- Card surfaces follow the canvas: dark sections nest dark cards (`{colors.ink-deep}` with subtle hairline) and light sections nest white cards with `{colors.hairline-cloud}` borders — chrome stays consistent, only the polarity flips.
-- A pricing-page color rhythm of cream-white tiers with one dark inverted "featured" tier (`{colors.surface-night}`), avoiding the typical accent-bordered featured pattern.
+- One polarity: the dark canvas (`{colors.surface-canvas-dark}`) on every screen, chosen by the group. There is no light page.
+- The central's state leads every panel viewport as a sentence ("Central **armada**"), with the state word in the lime chip.
+- Color is a signal, never decoration: lime is the word to read first, pink is attention, red is emergency, grey is stale.
+- Midnight panels (`{colors.primary}`) with a 1px `{colors.hairline-violet}` border hold related content; depth is fill and hairline, never shadow.
+- One primary action per screen, always `button-inverted` (white fill, ink caps).
+- Self-hosted fonts and no external requests: the panel works on localhost or through a tunnel, with no CDN.
+
+### Left out of the app
+
+From the source system, the app drops:
+- **Sticker mascots**: no illustration layer at all. The panel shows the house's real zones and states instead.
+- **Starfield hero texture**: the canvas is flat `{colors.surface-canvas-dark}`.
+- **Lime squiggly footer divider**: there is no marketing footer; separators are the 1px `divider`.
+- **The light canvas** (pricing, contact and docs pages) with its nav, footer, pricing cards and light-only pieces: the near-black `button-primary` (on the dark canvas the primary action is the white `button-inverted`), `ink`, `accent-violet`, `surface-press-stronger`, `hairline-cloud` and `hairline-cool`. The white of the light canvas survives only as `{colors.surface-field}`, the fill of text inputs.
+- **Marketing type**: `display-hero` (88px), `display-large` (60px), `body-lg` (2.0 leading), `heading-xl`, `heading-lg`, and `code` and `code-strong` at 16px.
+- **The eyebrow above headings**: banned in the app. The heading carries its own weight.
+- **The glow halo around the CTA**, tilted window-chrome mocks, and the 10px and 18px radii.
 
 ## Colors
 
-> **Source pages:** home (`/welcome/`), product/error-monitoring, contact/enterprise, pricing.
-
 ### Brand & Accent
-- **Midnight Violet** (`{colors.primary}` — `#150f23`): The system's primary action color and the deepest surface tone. Used for filled primary buttons on light surfaces, code-block backgrounds, and the strongest dark cards.
-- **Ink Violet** (`{colors.ink-deep}` — `#1f1633`): Slightly lifted from primary, this is the marketing hero canvas and the default body-text color on light surfaces — a single token doing double duty as background and ink.
-- **Electric Lime** (`{colors.accent-lime}` — `#c2ef4e`): The signature highlight color. Wrapped around individual headline keywords as a syntax-highlight chip (`{rounded.xs}` corner, no padding-y, 12px padding-x). Also used as the squiggly footer divider stroke. Never a button background.
-- **Hot Pink** (`{colors.accent-pink}` — `#fa7faa`): Secondary punctuation color used for sticker outlines, chart points, and supporting accents — never on buttons, never on type at body size.
-- **Violet Link** (`{colors.accent-violet}` — `#6a5fc1`): Inline link color when emphasis is needed beyond underline.
-- **Deep Violet** (`{colors.accent-violet-deep}` — `#422082`): The select-dropdown fill on contact forms; also used on spotlight cards inside dark sections.
-- **Mid Violet** (`{colors.accent-violet-mid}` — `#79628c`): Tag-chip fill and faint accent on dark surfaces.
+- **Midnight Violet** (`{colors.primary}`, `#150f23`): the brand's deepest tone. In the app it fills the panels, the source's "strongest dark cards". It is never a button fill here: on the dark canvas the primary action is white.
+- **Electric Lime** (`{colors.accent-lime}`, `#c2ef4e`): the keyword chip, one per viewport: the product name on the login, the central's state word on the panel. Ink on lime measures 12.90:1. Never a button, never body text.
+- **Hot Pink** (`{colors.accent-pink}`, `#fa7faa`): attention that is not an emergency (see State colors).
+- **Mid Violet** (`{colors.accent-violet-mid}`, `#79628c`): the active tab and the selected filter. White on it measures 5.33:1.
+- **Deep Violet** (`{colors.accent-violet-deep}`, `#422082`): select fills for the history and statistics filters.
 
 ### Surface
-- **Dark Canvas** (`{colors.surface-canvas-dark}` — `#1f1633`): Hero, product, and feature-page background. Carries the deepest atmospheric weight.
-- **Night** (`{colors.surface-night}` — `#150f23`): Cards on dark canvas, code blocks, and the "featured" pricing tier.
-- **Light Canvas** (`{colors.surface-canvas-light}` — `#ffffff`): Pricing, contact, and dense-reference page background.
-- **Surface Press Light** (`{colors.surface-press-light}` — `#f0f0f0`) and **Press Stronger** (`{colors.surface-press-stronger}` — `#efefef`): The pressed/active fill of inverted buttons on dark surfaces.
-- **Hairline Violet** (`{colors.hairline-violet}` — `#362d59`): 1px borders on dark cards.
-- **Hairline Cool** (`{colors.hairline-cool}` — `#cfcfdb`): 1px borders on text inputs and form fields.
-- **Hairline Cloud** (`{colors.hairline-cloud}` — `#e5e7eb`): Pricing-table dividers and pricing-card borders on light canvas.
+- **Dark Canvas** (`{colors.surface-canvas-dark}`, `#1f1633`): the background of every screen.
+- **Night** (`{colors.surface-night}`, `#150f23`): the tab bar, pills and the stale chip. Same value as `primary`, as in the source.
+- **Field** (`{colors.surface-field}`, `#ffffff`): text-input fill.
+- **Press Light** (`{colors.surface-press-light}`, `#f0f0f0`): the hovered or pressed inverted button.
+- **Hairline Violet** (`{colors.hairline-violet}`, `#362d59`): 1px panel borders and dividers.
 
 ### Text
-- **On Primary** (`{colors.on-primary}` — `#ffffff`): All text on dark canvas, all CTA labels on filled dark buttons.
-- **Ink** (`{colors.ink}` — `#1f1633`): Body text on light canvas; identical hex to the dark canvas, repurposed as type.
-- **Ink Press** (`{colors.ink-press}` — `#1a1a1a`): Reserved for the pressed/active state of inverted buttons.
-- **On Dark Muted** (`{colors.on-dark-muted}` — `rgba(255,255,255,0.72)`): Secondary text, captions, and table cell values on dark canvas.
-- **On Dark Faint** (`{colors.on-dark-faint}` — `rgba(255,255,255,0.18)`): Translucent surface-on-dark — used for ghost button fills and dimmed nav items.
+- **On Primary** (`{colors.on-primary}`, `#ffffff`): text on dark, and the fill of the inverted button.
+- **Ink Deep** (`{colors.ink-deep}`, `#1f1633`): text on white, lime and pink fills.
+- **On Dark Muted** (`{colors.on-dark-muted}`, `#bdb8c0`): secondary text, labels and inactive tabs.
+- **On Dark Faint** (`{colors.on-dark-faint}`, `#3f3849`): ghost and disabled button fills. Never text.
+- **Ink Press** (`{colors.ink-press}`, `#1a1a1a`): text of the pressed inverted button.
 
-### Semantic
-- **Focus Ring** (`{colors.ring-focus}` — `rgba(59,130,246,0.5)`): Translucent blue focus ring — the only blue in the system, reserved for keyboard focus on form fields.
+### State colors
+- **Danger red** (`{colors.danger}`, `#e0242f`), new in the app: only two situations, the alarm triggered (`disparo`) and the central offline (`fora do ar`: no message from the ESP32 for more than 50 s). Always a full-width `banner-danger`, red fill with white text (4.71:1). The fill stands out from the canvas at 3.66:1, which is enough for a shape and not enough for text, so red never colors text on the canvas. It never marks a login error, a validation message or decoration: two emergencies, one color.
+- **Pink for attention**: entry delay running (`atraso`), a zone degraded (DEG) or in fault, test mode (TESTE), a login error, a refused or expired command. Always a fill with ink text (7.11:1): `chip-attention` for short labels, `notice-attention` for sentences. Pink measures 7.11:1 on the canvas but stays off body-size text: in this system it is a fill, and a pink sentence would compete with the chips.
+- **Stale grey** (`{colors.stale}`, `#8c8699`), new in the app: data older than 50 s, the backend's online limit. The panel's text switches to stale grey (4.90:1 on the canvas, 5.32:1 on night), the lime chip loses its fill (`chip-stale`), and the age is written next to it ("atualizado há 73 s"). Grey is never the only cue.
+- **Polarity rule**: red fills carry white text; pink and lime fills carry ink text. The flip keeps red and pink apart for color-blind readers, since the two measure only 1.95:1 against each other.
+
+### Focus
+- **Focus Ring** (`{colors.ring-focus}`, `#9dc1f5`): a 2px keyboard-focus outline with a 2px offset on every interactive element. The only blue in the system.
+
+### Measured contrast
+
+| Foreground on background | Ratio | Use |
+| --- | --- | --- |
+| `on-primary` on `surface-canvas-dark` | 17.20:1 | body text |
+| `on-dark-muted` on `surface-canvas-dark` | 8.83:1 | secondary text |
+| `on-dark-muted` on `surface-night` | 9.59:1 | inactive tabs, panel captions |
+| `accent-pink` on `surface-canvas-dark` | 7.11:1 | (fill only, see above) |
+| `ink-deep` on `accent-pink` | 7.11:1 | chips and notices |
+| `ink-deep` on `accent-lime` | 12.90:1 | keyword chip |
+| `on-primary` on `danger` | 4.71:1 | danger banner text |
+| `danger` on `surface-canvas-dark` | 3.66:1 | banner shape against the canvas |
+| `stale` on `surface-canvas-dark` | 4.90:1 | stale text |
+| `stale` on `surface-night` | 5.32:1 | stale text in panels |
+| `on-primary` on `accent-violet-mid` | 5.33:1 | active tab |
+| `on-dark-muted` on `on-dark-faint` | 5.76:1 | disabled button |
+| `ring-focus` on `surface-canvas-dark` | 9.32:1 | focus ring |
 
 ## Typography
 
 ### Font Family
 
-The display tier is a proprietary geometric sans with chunky, near-condensed proportions and a slightly subversive personality (closing apertures, optical-stress letterforms). When unavailable, fall back to **Rubik** at heavier weights for visual continuity.
-
-The UI tier is **Rubik** — an open-source Hebrew/Latin sans on Google Fonts — with system fallbacks (`-apple-system, system-ui, Segoe UI, Helvetica, Arial`). Rubik handles every body, caption, button, and eyebrow role.
-
-The code tier is **Monaco** with Menlo and Ubuntu Mono fallbacks — used in code blocks, install snippets, and inline tokens.
+Rubik is the only UI face, self-hosted from `app/fontes/` under the SIL Open Font License, so the panel makes no request to another site. The source's proprietary display face is replaced by Rubik 700, its documented fallback. Data (`cmd_id`, `event_id`, times) uses the system monospace stack `Monaco, Menlo, Ubuntu Mono, monospace`; nothing else does.
 
 ### Hierarchy
 
-| Token                           | Size | Weight | Line Height | Letter Spacing | Use                                                                                |
-| ------------------------------- | ---- | ------ | ----------- | -------------- | ---------------------------------------------------------------------------------- |
-| `{typography.display-hero}`     | 88px | 700    | 1.2         | 0              | Marketing hero headline (single line of attention)                                 |
-| `{typography.display-large}`    | 60px | 500    | 1.1         | 0              | Section openers on dark surfaces                                                   |
-| `{typography.heading-xl}`       | 30px | 500    | 1.2         | 0              | Page titles on light surfaces (e.g., "Pricing plans for dev teams of all sizes")   |
-| `{typography.heading-lg}`       | 27px | 500    | 1.25        | 0              | Sub-section headings, large card titles                                            |
-| `{typography.heading-md}`       | 24px | 500    | 1.25        | 0              | Card titles, in-page section headings                                              |
-| `{typography.heading-sm}`       | 20px | 600    | 1.25        | 0              | Compact card title, list-group title                                               |
-| `{typography.body-lg}`          | 16px | 400    | 2.0         | 0              | Marketing-paragraph body — the airy, two-line-leading variant used in hero subtext |
-| `{typography.body-strong}`      | 16px | 600    | 1.5         | 0              | Emphasized body run, lead sentence                                                 |
-| `{typography.body-md}`          | 16px | 500    | 1.5         | 0              | Default UI body, table cells, form labels                                          |
-| `{typography.eyebrow}`          | 15px | 500    | 1.4         | 0              | Section eyebrow above large headings, all-caps                                     |
-| `{typography.button-cap}`       | 14px | 700    | 1.14        | 0.2px          | Filled button labels (uppercase)                                                   |
-| `{typography.button-cap-light}` | 14px | 500    | 1.29        | 0.2px          | Ghost / outline button labels (uppercase)                                          |
-| `{typography.caption}`          | 14px | 400    | 1.43        | 0              | Footer text, fine print, helper copy                                               |
-| `{typography.micro-cap}`        | 10px | 600    | 1.8         | 0.25px         | Status labels, badge text, micro-eyebrow                                           |
-| `{typography.code}`             | 16px | 400    | 1.5         | 0              | Code block content                                                                 |
-| `{typography.code-strong}`      | 16px | 700    | 1.5         | 0              | Highlighted code keyword                                                           |
+| Token | Size | Weight | Line Height | Letter Spacing | Use |
+| --- | --- | --- | --- | --- | --- |
+| `{typography.display-medium}` | 40px | 700 | 1.1 | 0 | Login title; the central's state sentence |
+| `{typography.heading-md}` | 24px | 500 | 1.25 | 0 | Screen titles |
+| `{typography.heading-sm}` | 20px | 600 | 1.25 | 0 | Panel titles, the wordmark in the header |
+| `{typography.body-strong}` | 16px | 600 | 1.5 | 0 | Banner text, emphasized values |
+| `{typography.body-md}` | 16px | 500 | 1.5 | 0 | Default UI text, field labels, table cells |
+| `{typography.label-md}` | 14px | 500 | 1.29 | 0 | Tabs and filters, sentence case |
+| `{typography.button-cap}` | 14px | 700 | 1.14 | 0.2px | Button labels, uppercase |
+| `{typography.button-cap-light}` | 14px | 500 | 1.29 | 0.2px | Light button labels, uppercase |
+| `{typography.caption}` | 14px | 400 | 1.43 | 0 | Helper text, data age, fine print |
+| `{typography.micro-cap}` | 10px | 600 | 1.8 | 0.25px | Chip labels, uppercase |
+| `{typography.code-sm}` | 14px | 400 | 1.43 | 0 | IDs and times |
 
 ### Principles
-- **Two leading worlds.** Marketing copy uses 2.0 line-height on `{typography.body-lg}` — extremely airy, generous breathing room. Functional UI copy uses 1.5 line-height on `{typography.body-md}` — denser, closer to console output. The choice is deliberate: marketing reads like prose, the product reads like a log.
-- **Caps with tracking.** All button labels and eyebrows are uppercase with 0.2px tracking. This is the brand's typographic signature — a console-prompt cadence applied to UI affordances.
-- **Headlines as syntax.** The hero display is structured so a single keyword can be wrapped in a `{colors.accent-lime}` highlight chip without disrupting the reading order. Treat the lime chip as a glyph-level decoration, not a separate component.
-
-### Note on Font Substitutes
-Rubik is open-source on Google Fonts and is the safe default for everything except the hero display. For the proprietary display sans, suitable open substitutes are **Space Grotesk** (heavier weights), **Archivo** (semi-condensed weights), or **Hubot Sans** with optical-size axis at heavier ends — all carry the same chunky, near-condensed silhouette. Adjust line-height down by 0.05 when substituting, since the proprietary face has tighter leading at large sizes.
+- **Functional leading only**: 1.5 on body text, tighter on headings. The marketing 2.0 leading is gone.
+- **Caps with tracking on buttons**: `button-cap` and `button-cap-light` are uppercase with a 0.2px lift. Everything else is sentence case, tabs included.
+- **No eyebrow above headings.**
+- **Tabular figures**: counters and times use tabular numerals so they do not jitter as they update.
 
 ## Layout
 
 ### Spacing System
-- **Base unit**: 8px
-- **Tokens**: `{spacing.xxs}` 2px · `{spacing.xs}` 4px · `{spacing.sm}` 8px · `{spacing.md}` 12px · `{spacing.lg}` 16px · `{spacing.xl}` 24px · `{spacing.xxl}` 32px · `{spacing.section}` 96px
-- **Section padding**: `{spacing.section}` 96px between major page bands on desktop, collapsing to `{spacing.xxl}` 32px–48px on mobile.
-- **Card internal padding**: `{spacing.xxl}` 32px on pricing cards and large feature cards; `{spacing.lg}` 16px on compact tag/badge groups.
-- **Form field padding**: `{spacing.sm}` 8px vertical, `{spacing.md}` 12px horizontal — matches the text-input token directly.
+- **Base unit**: 8px.
+- **Tokens**: `{spacing.xxs}` 2px · `{spacing.xs}` 4px · `{spacing.sm}` 8px · `{spacing.md}` 12px · `{spacing.lg}` 16px · `{spacing.xl}` 24px · `{spacing.xxl}` 32px.
+- **Panel padding**: `{spacing.lg}` on the phone, `{spacing.xl}` on the PC.
+- **Fields**: `{spacing.sm}` between a label and its field, `{spacing.lg}` between fields.
 
 ### Grid & Container
-- Marketing pages use a wide centered container with generous outer gutters; max width sits around 1152px (one of the extracted breakpoints), with content inside flexing across 12 conceptual columns.
-- Pricing splits into a 4-tier card row at desktop, collapsing to 2-up at mid widths and 1-up on mobile.
-- The contact form uses a 2-column field layout (first/last name side-by-side) inside a single light-canvas panel.
-- Breakpoints stair-step at 1440 → 1152 → 992 → 768 → 640 → 576 — see Responsive Behavior.
+- One breakpoint, 800px (issue #28).
+- **Phone (under 800px)**: one column with 16px side padding. The tab bar (Estado, Histórico, Números, Agente) is fixed at the bottom, within reach of the thumb, padded by the safe-area inset.
+- **PC (800px and up)**: two columns in a 1152px container with 24px gaps: status and commands on the left (up to 400px), the selected tab on the right, with the tabs on top of it. The Estado tab hides because the status never leaves the screen.
+- **Login**: one 400px column centered on the canvas, fields directly on the canvas, no panel around them.
 
 ### Whitespace Philosophy
-The dark canvas absorbs whitespace differently from light. On dark surfaces the brand stretches `{spacing.section}` generously between bands so floating mascots and starfield textures have room to breathe. On light surfaces (pricing, contact) the whitespace tightens — content density takes priority because users are scanning, comparing, and acting. Rule of thumb: hero and feature surfaces are spacious, transactional surfaces are dense.
+Dense, like a log. Related items sit 8px apart, groups 24px apart, and a heading always has more space above it than below it.
 
 ## Elevation & Depth
 
-| Level | Treatment                                                                      | Use                                                                                                                                   |
-| ----- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
-| 0     | Flat on canvas, no shadow                                                      | Default surface, dark or light                                                                                                        |
-| 1     | `box-shadow: rgba(0,0,0,0.08) 0 2px 8px 0`                                     | Inverted buttons on dark canvas (light fill lifting off dark surface)                                                                 |
-| 2     | `box-shadow: rgba(0,0,0,0.1) 0 10px 15px -3px, rgba(0,0,0,0.1) 0 4px 6px -4px` | Floating cards on light canvas, modals                                                                                                |
-| 3     | `box-shadow: rgb(21,15,35) 0 0 8px 6px`                                        | Glow halo around primary CTA on dark hero — the dark color itself becomes the shadow, creating a vignette of canvas around the button |
-| 4     | `box-shadow: rgba(0,0,0,0.18) 0 0.5rem 1.5rem`                                 | Pressed inverted button on dark canvas                                                                                                |
+| Level | Treatment | Use |
+| --- | --- | --- |
+| 0 | Flat `{colors.surface-canvas-dark}` | Every screen |
+| 1 | `#150f23` fill (`{colors.primary}` on panels, `{colors.surface-night}` on the tab bar) and a 1px `{colors.hairline-violet}` border | Panels, the tab bar |
 
-### Decorative Depth
-Sentry's depth doesn't come from drop shadows — it comes from the **starfield texture** on the hero canvas (subtle white-on-violet pinpricks at low opacity), the **floating sticker mascots** (drawn with hand-rendered outlines and saturated fills, layered above the canvas with no shadow), and the **lime squiggly divider** above the footer. These illustrative elements do the work that shadow stacks do in flatter design systems — they tell the eye where one section ends and another begins.
+No shadows on the dark canvas: elevation is declared once, by fill and hairline. The source's decorative depth (starfield, mascots, glow halo) is left out.
 
 ## Shapes
 
 ### Border Radius Scale
 
-| Token            | Value  | Use                                                         |
-| ---------------- | ------ | ----------------------------------------------------------- |
-| `{rounded.xs}`   | 4px    | Badges, status pills, lime keyword highlight chips          |
-| `{rounded.sm}`   | 6px    | Text inputs, search boxes                                   |
-| `{rounded.md}`   | 8px    | Primary and inverted buttons, code blocks, select dropdowns |
-| `{rounded.lg}`   | 10px   | Generic divs, container blocks                              |
-| `{rounded.xl}`   | 12px   | Pricing cards, feature cards, navigation pill chrome        |
-| `{rounded.xxl}`  | 18px   | Image containers, large hero illustrations                  |
-| `{rounded.full}` | 9999px | Avatars, circular icon buttons                              |
-
-### Photography Geometry
-The site doesn't use traditional photography — it uses **illustrated stickers and product UI screenshots** in roughly equivalent geometric roles. Product UI mocks sit inside `{rounded.xxl}` 18px containers, often tilted slightly off-axis, against the dark canvas with no border. Sticker mascots have no container at all — they are layered directly on canvas, often overlapping section boundaries to break the grid. Avatar treatments (in customer-logo strips) are simple greyscale wordmarks, not photos.
+| Token | Value | Use |
+| --- | --- | --- |
+| `{rounded.xs}` | 4px | Chips and pills |
+| `{rounded.sm}` | 6px | Text inputs |
+| `{rounded.md}` | 8px | Buttons, banners, notices, selects |
+| `{rounded.xl}` | 12px | Panels, tabs, ghost buttons |
+| `{rounded.full}` | 9999px | Round controls (the microphone button, #35) |
 
 ## Components
 
-> **No hover states documented.** Every spec below shows only Default and Pressed/Active states. Variants are formal entries in the front-matter `components:` block.
+> The source documented no hover states. The app adds hover, focus-visible, disabled and busy states to every control.
 
 ### Buttons
 
-**`button-primary`** — the dominant CTA across light surfaces.
-- Background `{colors.primary}`, text `{colors.on-primary}`, type `{typography.button-cap}` (uppercase, 14px / 700, 0.2px tracking), padding `{spacing.md} {spacing.lg}` (12px 16px), rounded `{rounded.md}`. On dark hero surfaces, add the level-3 glow halo for emphasis.
-- Pressed state lives in `button-primary-pressed`: background flips to `{colors.surface-press-stronger}`, text to `{colors.ink-press}`. The button effectively swaps polarities on press.
+**`button-inverted`**: the single primary action on a screen (ENTRAR, ARMAR, DESARMAR, CONFIRMAR). White fill, ink `button-cap` label, `{rounded.md}`, at least 44px tall. Hover and press swap to `button-inverted-pressed`.
 
-**`button-inverted`** — the dominant CTA on dark canvas; visually identical hierarchy, polarity-flipped.
-- Background `{colors.on-primary}` (white), text `{colors.ink-deep}`, same `{typography.button-cap}`, rounded `{rounded.md}`.
-- Pressed in `button-inverted-pressed`: background drops to `{colors.surface-press-light}`, text to `{colors.ink-press}`.
+**`button-ghost-on-dark`**: secondary actions (SAIR, CANCELAR). Faint fill, white caps, `{rounded.xl}`, at least 44px tall.
 
-**`button-ghost-on-dark`** — secondary CTA on dark canvas (e.g., "Get Demo" beside "Get Started").
-- Translucent fill `{colors.on-dark-faint}`, text `{colors.on-primary}`, type `{typography.button-cap}`, padding `{spacing.sm}` (8px), rounded `{rounded.xl}`. The translucent fill lets the canvas texture show through.
-
-**`button-violet-token`** — pill-shaped tag/category button used inline in product navs.
-- Background `{colors.accent-violet-mid}`, text `{colors.on-primary}`, type `{typography.button-cap-light}`, padding `{spacing.sm} {spacing.lg}` (8px 16px), rounded `{rounded.xl}`, 1px hairline border in a slightly deeper violet.
-
-**`button-disabled`**
-- Background `{colors.hairline-cloud}`, text `{colors.on-dark-muted}`, otherwise identical to `button-primary`.
-
-### Cards & Containers
-
-**`card-pricing`** — the standard tier card on the pricing page.
-- Background `{colors.surface-canvas-light}`, text `{colors.ink-deep}`, padding `{spacing.xxl}` 32px, rounded `{rounded.xl}` 12px, 1px `{colors.hairline-cloud}` border. Headline at top in `{typography.heading-md}`, price in `{typography.display-large}`, feature list in `{typography.body-md}`, primary CTA pinned to the bottom of the card.
-
-**`card-pricing-featured`** — the dark inverted "featured" tier (Sentry uses the Business tier as the featured one).
-- Background `{colors.surface-night}`, text `{colors.on-primary}`, otherwise identical structure to `card-pricing`. The inversion (rather than an accent-bordered light card) is the brand's distinctive choice — the featured tier reads as the brand's voice, not as a marketing decoration.
-
-**`card-feature-dark`** — large feature-band card on dark surfaces, used to anchor product feature explanations.
-- Background `{colors.ink-deep}`, text `{colors.on-primary}`, padding `{spacing.xxl}` 32px, rounded `{rounded.xxl}` 18px. Often holds a UI mock plus a 27px headline plus 16px body.
-
-**`card-spotlight-violet`** — accent feature card with deeper violet fill, used for "Sentry-only" capability bands.
-- Background `{colors.accent-violet-deep}`, text `{colors.on-primary}`, padding `{spacing.xxl}`, rounded `{rounded.xxl}`. The deep violet reads as a feature highlight without breaking out of the brand's purple family.
-
-**`code-block`** — code/install snippets.
-- Background `{colors.surface-night}`, text `{colors.on-primary}` rendered in `{typography.code}`. Padding `{spacing.lg}` 16px, rounded `{rounded.md}`. On dark canvas the code block is barely lifted from canvas — only the slightly deeper fill differentiates it.
-
-### Inputs & Forms
-
-**`text-input`** — the contact-form first/last/email/etc. fields.
-- Background `{colors.surface-canvas-light}`, text `{colors.ink-deep}`, type `{typography.body-md}`, padding `{spacing.sm} {spacing.md}` (8px 12px), rounded `{rounded.sm}` 6px, 1px `{colors.hairline-cool}` border.
-- Focus state in `text-input-focused`: same fill, but adds an inset shadow `rgba(0,0,0,0.15) 0 2px 10px inset` to suggest depth pressed inward.
-
-**`select-violet`** — the dropdown variant used inside dark contact panels.
-- Background `{colors.accent-violet-deep}`, text `{colors.on-primary}`, type `{typography.body-md}`, padding `{spacing.sm} {spacing.lg}`, rounded `{rounded.md}`. Distinctive because it doesn't mimic a plain text input — it reads as a deliberate brand surface.
+**`button-disabled`**: faint fill and muted caps (5.76:1). A busy button keeps its colors and changes its label ("ENTRANDO…").
 
 ### Navigation
 
-**`nav-bar-light`** — the standard top nav across light pages (pricing, contact, docs).
-- Background `{colors.surface-canvas-light}`, text `{colors.ink-deep}`, type `{typography.body-md}`. Logo wordmark on the left at ~145×32px, primary nav items mid-bar with dropdown carets, and a `Get Demo` ghost + `Get Started` filled `button-primary` pair on the right. Padding `{spacing.lg} {spacing.xl}` (16px 24px).
+**`nav-tab`** and **`nav-tab-active`**: text tabs in sentence case (`label-md`). Inactive: muted text on night. Active: mid-violet fill and white text, marked with `aria-current="page"`.
 
-**Top Nav (dark variant)** — used on the home page; same structure but inverted polarity, sitting on `{colors.surface-canvas-dark}`. The right-side button becomes `button-inverted`.
+### Panels and messages
 
-**Mobile nav** — collapses to a hamburger toggle below the 768px breakpoint; dropdown carets become full-width accordion items.
+**`card-panel`**: `{colors.primary}` fill, 1px hairline border, `{rounded.xl}`, 16px padding on the phone and 24px on the PC. Panels are never nested.
 
-### Pills, Badges, and Highlight Chips
+**`card-panel-stale`**: the same panel with stale-grey text, when its data is older than 50 s.
 
-**`pill-neutral-dark`** — small status / category pill on dark surfaces.
-- Background `{colors.surface-night}`, text `{colors.on-primary}`, type `{typography.caption}` 12px, padding `{spacing.xs} {spacing.sm}` (4px 8px), rounded `{rounded.xs}` 4px.
+**`banner-danger`**: full-width red banner with white `body-strong` text, for `disparo` and `fora do ar` only. It stays until the condition ends.
 
-**`chip-lime-keyword`** — the signature inline highlight wrapping single words inside the hero display headline.
-- Background `{colors.accent-lime}`, text `{colors.ink-deep}`, type matches the surrounding `{typography.display-hero}`, rounded `{rounded.xs}` 4px, padding `0 {spacing.md}` (12px horizontal, 0 vertical so the chip hugs the cap-height).
+**`notice-attention`**: pink fill and ink text, for a sentence that needs attention (a login error, a refused command). Announced with `role="alert"`.
 
-### Signature Components
+**`chip-attention`**: pink `micro-cap` label (TESTE, DEG, FALHA, ATRASO).
 
-**Sticker Mascot Layer** — illustrated characters (astronauts, cartoon monsters, traffic cones, debugging avatars) drawn with hand-rendered outlines and saturated `{colors.accent-pink}` / `{colors.accent-lime}` fills. Mascots are placed at section junctions, often overlapping section boundaries by 30–40% of their height, with no container or shadow. They function as decorative section markers and brand personality carriers — never inside cards, never as buttons.
+**`chip-lime-keyword`** and **`chip-stale`**: the keyword chip inside a display heading, and its grey form for stale data. The chip hugs the cap height: no vertical padding, 12px on the sides.
 
-**Lime Squiggly Footer Divider** — a hand-drawn `{colors.accent-lime}` squiggle line, ~3px stroke, sitting above the footer at full container width. Replaces what would otherwise be a 1px hairline divider with a personality-laden flourish.
+**`pill-neutral-dark`**: small night pill for metadata (data age, origin of a command).
 
-**Starfield Hero Texture** — a faint white-on-violet pinprick pattern overlaid on the hero canvas at very low opacity. Adds atmospheric depth to the dark canvas without visible decoration. Implemented as a background image, not as repeating CSS.
+**`divider`**: a 1px `{colors.hairline-violet}` rule.
 
-**Window-Chrome UI Mock** — product UI screenshots framed in `{rounded.xxl}` containers, often tilted ±2–3 degrees off axis, positioned overlapping section boundaries on the dark feature pages. The chrome itself is just a rounded image with a subtle hairline; the content is the actual product UI.
+**`focus-ring`**: the 2px `{colors.ring-focus}` outline, offset 2px from the element.
 
-**`link-on-dark`** — inline links in body copy on dark surfaces. Default text is `{colors.on-primary}` rendered in `{typography.body-md}` with a persistent underline; the underline is the entire affordance, no color change. Sits flush in copy with no padding, no rounded corners beyond the inherited `{rounded.xs}`.
+### Inputs
 
-**`link-on-light`** — inline links in body copy on light surfaces. Same shape contract as `link-on-dark`, but text is `{colors.ink-deep}`. Used across pricing, contact, and docs surfaces.
+**`text-input`**: white field, ink text, `{rounded.sm}`, at least 44px tall, with a transparent 1px border so forced-colors mode still draws a frame. Focus adds the inset shadow `rgba(0,0,0,0.15) 0 2px 10px inset` and the `focus-ring`.
 
-**`footer-light`** — site-wide footer on the light-canvas template (pricing, contact, docs).
-- Background `{colors.surface-canvas-light}`, text `{colors.ink-deep}`, type `{typography.caption}`, padding `{spacing.xxl} {spacing.xl}` (32px 24px). Topped by the lime squiggly divider — see Signature Components. Holds three to four columns of link groups, social icons in a horizontal strip at the bottom right, and a small legal/copyright row at the very bottom in `{typography.caption}`.
+**`select-violet`**: deep-violet select for filters.
+
+**`link-on-dark`**: white and underlined; the underline is the whole affordance.
+
+### Browser surfaces
+
+Text selection in mid violet with white text, a dark caret in fields, thin violet scrollbars, autofilled fields kept white, and `color-scheme: dark` for native controls.
 
 ## Do's and Don'ts
 
 ### Do
-- Reserve `{colors.accent-lime}` for keyword-highlight chips inside display headlines and the footer squiggle divider — never use it as a button background, never as body text.
-- Pair every `button-primary` with `{typography.button-cap}` in uppercase with 0.2px tracking — the cadence is part of the brand, not a stylistic option.
-- Treat the dark canvas (`{colors.surface-canvas-dark}`) and light canvas (`{colors.surface-canvas-light}`) as two complete worlds — let one own marketing/feature pages and the other own transactional pages, with no half-measures.
-- Use sticker mascots to break section boundaries — let them overlap, tilt, and float; constraining them inside cards drains their personality.
-- Use `card-pricing-featured` (dark inverted tier) instead of an accent-bordered light tier for the featured pricing column.
-- Default body line-height to 1.5 on functional UI surfaces and 2.0 on marketing surfaces — the difference is intentional.
+- Lead every panel viewport with the central's state written as a sentence, the state word in the lime chip.
+- Keep `{colors.accent-lime}` to one element per viewport.
+- Use `{colors.danger}` only for `disparo` and `fora do ar`, as a full-width `banner-danger` with white text.
+- Use pink fills with ink text for attention: delay, DEG, fault, TESTE, login errors, refused commands.
+- Show the age of every live reading, and switch to stale grey past 50 s.
+- Write every state in words; color only reinforces it.
+- Give each screen one `button-inverted`; everything else is ghost or text.
+- Keep touch targets at 44px or more.
 
 ### Don't
-- Don't introduce additional accent colors beyond `{colors.accent-lime}` and `{colors.accent-pink}` — adding teal, orange, or yellow dilutes the violet-and-lime signature.
-- Don't apply drop shadows to cards on dark canvas — depth comes from texture and illustration, not from light-on-dark shadows that would muddy the violet.
-- Don't use `{typography.display-hero}` (88px) for anything except the marketing hero — even sub-pages cap at `{typography.display-large}` (60px).
-- Don't put body text in `{colors.accent-lime}` — it's a chip color, not a type color, and breaks contrast at body sizes.
-- Don't soften the `{colors.primary}` button to a brand-violet — the near-black is the point; it reads as the most authoritative action regardless of canvas polarity.
-- Don't put illustrated mascots inside cards or constrained containers — their job is to break grid, not occupy it.
+- Don't use red for errors, validation or decoration; that is pink's job.
+- Don't put an eyebrow above a heading.
+- Don't add accent colors beyond lime and pink; red and grey are state signals, not accents.
+- Don't put body text in lime or pink.
+- Don't add shadows to panels, and don't nest panels.
+- Don't use monospace for anything but data (IDs, times, counts).
+- Don't stand emoji or Unicode glyphs in for icons: draw SVG in one stroke weight, or use words.
+- Don't load fonts, scripts or styles from another site.
 
 ## Responsive Behavior
 
 ### Breakpoints
 
-| Name         | Width       | Key Changes                                                                              |
-| ------------ | ----------- | ---------------------------------------------------------------------------------------- |
-| 4K / Wide    | ≥ 1440px    | Full 4-tier pricing row, hero illustration sits beside headline at full scale            |
-| Desktop      | 1152–1440px | Default content max-width sits at 1152px, all 4-tier patterns hold                       |
-| Laptop       | 992–1151px  | Pricing collapses to 2-up rows, nav remains horizontal                                   |
-| Tablet       | 768–991px   | 2-column feature grids collapse to 1-up; nav still horizontal but compresses             |
-| Mobile Large | 640–767px   | Hamburger nav appears; hero display drops from 88px to ~56px                             |
-| Mobile       | 576–639px   | Single-column everything; section padding collapses from 96px to 32–48px                 |
-| Small Mobile | 1–575px     | Compact mode; sticker mascots drop in size or hide entirely to preserve content priority |
+| Name | Width | Key Changes |
+| --- | --- | --- |
+| Phone | under 800px | One column, tab bar fixed at the bottom, 16px panel padding |
+| PC | 800px and up | Two columns (status left, tabs and the selected screen right), 24px panel padding |
 
 ### Touch Targets
-- Primary buttons hit a minimum 44×44px on mobile (12px vertical padding × 16px font + line-height = ~44px). Maintains WCAG AAA touch-target spec.
-- Pill tags and badges in nav and feature surfaces stay above 32×32px even at small mobile breakpoints; they enlarge if necessary rather than shrink.
-- Form fields stay at the 44px minimum height on mobile contact pages.
+- Buttons, tabs and fields are at least 44px tall at every width.
+- The bottom tab bar adds `env(safe-area-inset-bottom)` so it clears the iPhone home indicator.
 
 ### Collapsing Strategy
-- **Hero display headline** drops from 88px → 60px → 48px across the breakpoint stair; the lime keyword chip preserves padding and corner radius at every step.
-- **Pricing tiers** stair-step from 4-up → 2-up → 1-up. The featured dark tier always remains visually distinguished — it never loses its inversion at any breakpoint.
-- **Sticker mascots** are progressively de-emphasized: at desktop they overlap section boundaries; at tablet they shift to inline within section padding; at small mobile most are hidden via `display: none` to keep the content scan-able.
-- **Top nav** collapses to a hamburger below 768px; the dropdown menu uses the same canvas polarity as the page (dark on hero, light on pricing).
-- **Code blocks** preserve 16px Monaco at every breakpoint — they never scale down — but switch to horizontal scroll on overflow rather than wrap.
-
-### Image Behavior
-- Product UI mocks scale proportionally; on small mobile they often anchor to one edge with horizontal overflow rather than shrink to illegibility.
-- Sticker mascots scale by 50–70% at mobile breakpoints, preserving their personality but ceding screen space to content.
-- The lime footer squiggle scales the SVG to container width while keeping stroke width visually consistent.
+- The status column and the selected screen stack into one column under 800px, and the tab bar moves to the bottom.
+- Tables (history, statistics) become lists on the phone instead of scrolling sideways.
 
 ## Iteration Guide
 
-1. Focus on ONE component at a time. Don't rebuild the system — extend it.
-2. Reference component names and tokens directly (`{colors.accent-lime}`, `{button-primary}-pressed`, `{rounded.xxl}`) — do not paraphrase.
-3. Run `npx @google/design.md lint DESIGN.md` after edits — `broken-ref`, `contrast-ratio`, and `orphaned-tokens` warnings flag issues automatically.
-4. Add new variants as separate component entries (`-pressed`, `-disabled`, `-focused`) — do not bury them inside prose.
-5. Default to `{typography.body-md}` for product UI body and `{typography.body-lg}` for marketing prose — the leading difference is intentional and load-bearing.
-6. Keep `{colors.accent-lime}` scarce — one lime element per viewport. The signature only works because it's rare.
-7. When polarizing a new surface, choose one canvas (`{colors.surface-canvas-dark}` or `{colors.surface-canvas-light}`) and commit to it; don't blend the two on a single page band.
+1. Focus on one component at a time; extend the system, don't rebuild it.
+2. Reference tokens by name (`{colors.danger}`, `card-panel-stale`). The CSS variables in `app/estilo.css` carry the same names.
+3. Run `npx @google/design.md lint DESIGN.md` after edits.
+4. New states are new component entries (`-pressed`, `-stale`, `-disabled`), not prose buried in a paragraph.
+5. Keep `{colors.accent-lime}` scarce: one per viewport.
+6. Before adding a color, try saying the state in words.
