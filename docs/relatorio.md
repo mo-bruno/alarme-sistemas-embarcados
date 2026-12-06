@@ -46,7 +46,7 @@ As setas duplas têm os dois sentidos: estado e eventos sobem até o painel; os 
 | MQTT com TLS, autenticação, QoS 1, event_id, cmd_id e fila                                                           | Firmware e backend                                                                        | Testes do firmware e do backend               |
 | Histórico com os campos pedidos, sem duplicar, incidente único                                                       | Backend com SQLite                                                                        | 53 testes do backend                          |
 | Alerta do disparo ao usuário                                                                                         | E-mail (SMTP) e WhatsApp (CallMeBot), uma vez por incidente                               | Teste do backend; envio real a fazer          |
-| Painel em PC e celular, histórico, estatísticas, voz                                                                 | API pronta; app com login, estado e comandos (#28, #30, #31); demais telas a fazer        | A completar                                   |
+| Painel em PC e celular, histórico, estatísticas, voz                                                                 | API pronta; app com login, estado, comandos e aviso (#28-#31, #65); demais telas a fazer  | A completar                                   |
 | Operação local sem internet                                                                                          | O FPGA não depende da ESP32 para decidir                                                  | Ensaio a fazer                                |
 
 ## Zonas e sensores
@@ -297,6 +297,7 @@ Para “Qual zona mais entrou em modo degradado?”, o agente chama calcular_est
 **Aplicação.** Uma página web servida pelo próprio backend (HTML, CSS e JavaScript, sem framework), com login, que abre no PC e no celular e fala só com a API. Prontos:
 - **Estado:** a central, as quatro zonas (com o estado da MEF, os sensores que já acusaram, DEG, falha, teste e isolamento) e a conexão. A idade do dado fica sempre escrita, e sem notícia por mais de 50 s a tela fica cinza, com a faixa vermelha de central fora do ar.
 - **Arme e desarme:** o desarme pede a senha de novo, e o pedido fica pendente até a central responder (aceito, recusado, vencido ou sem confirmação). A lista dos últimos 10 comandos mostra quem pediu, por onde, o caminho (MQTT ou HTTP), o cmd_id e o resultado: é a evidência de que um pedido repetido vira um comando só.
+- **Aviso de disparo:** a faixa vermelha do disparo (com a primeira zona) e a de central fora do ar ficam coladas no topo, em qualquer aba do painel (Estado, Histórico, Números ou Agente), no PC e no celular; a tela lê o estado a cada 2 s mesmo com outra aba do painel aberta. Isso vale com a página aberta e visível: fora dela, o aviso é o e-mail e o WhatsApp do backend. Na virada para disparo o painel toca dois bipes e vibra o celular (o navegador só libera o som depois do primeiro toque na página, e no iPhone não vibra). A faixa fica até a central sair de disparo.
 
 Faltam o histórico, as estatísticas e o agente por texto e voz.
 
@@ -417,7 +418,7 @@ A regra que guiou as decisões: o que decide o alarme fica no FPGA e é simples 
 | fpga/     | Blocos VHDL, blocos das aulas, pinos.xdc, cria_projeto.tcl e monta_bd.tcl, Block Design exportado, topo em VHDL, testbenches e resultados, teste de pinos |
 | esp32/    | Sketch do firmware, testes no PC, ferramentas, segredos_exemplo.h                                                                                         |
 | backend/  | Código, testes, requirements.txt, .env.exemplo                                                                                                            |
-| app/      | Aplicação do painel, servida pelo backend: login, estado e comandos prontos; demais telas a fazer                                                         |
+| app/      | Aplicação do painel, servida pelo backend: login, estado, comandos e aviso prontos; demais telas a fazer                                                  |
 | maquete/  | Arquivos de impressão por lote, manual de montagem, guia de solda                                                                                         |
 | docs/     | Este relatório, figuras, datasheets e o link do vídeo                                                                                                     |
 | README.md | A ordem para reproduzir: teste de pinos, bitstream, solda e montagem, firmware, backend, aplicação                                                        |

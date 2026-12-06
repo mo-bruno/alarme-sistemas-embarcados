@@ -38,8 +38,8 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 ## Decided
 
 - #30: the state sentence opens the Estado screen, under the banners, at display-medium (40px) on the phone and on the PC; the data-age pill follows it, then the Armar e desarmar slot (#31), then Zonas (one panel, one row per zone) and Conexão. Composition recorded in DESIGN.md, "Estado screen".
+- #65: the two red banners (disparo and fora do ar) live in one global region right below the header (`#faixas`), sticky at the top, full width: above both columns on the PC, and on every tab on the phone, so a trigger is never hidden behind Histórico, Números or Agente. It takes no space while both banners are hidden and it is hidden on the login. The pink TESTE banner and the read-error notice stay in the Estado screen. Outside the Estado tab the central's one-line state is not repeated: only the two emergencies interrupt, and Estado is one tap away. The trigger also beeps (Web Audio) and vibrates once per transition into disparo. Recorded in DESIGN.md, "Estado screen" and `banner-danger`.
 
 ## Open decisions
 
-- Whether the trigger banner (#65) pins above the header or opens the Estado column.
-- On the phone, outside the Estado tab: where the central's one-line state and the #65 alarm banner sit, so a trigger is never hidden behind Histórico, Números or Agente.
+None.
