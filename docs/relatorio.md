@@ -46,7 +46,7 @@ As setas duplas têm os dois sentidos: estado e eventos sobem até o painel; os 
 | MQTT com TLS, autenticação, QoS 1, event_id, cmd_id e fila                                                           | Firmware e backend                                                                        | Testes do firmware e do backend               |
 | Histórico com os campos pedidos, sem duplicar, incidente único                                                       | Backend com SQLite                                                                        | 53 testes do backend                          |
 | Alerta do disparo ao usuário                                                                                         | E-mail (SMTP) e WhatsApp (CallMeBot), uma vez por incidente                               | Teste do backend; envio real a fazer          |
-| Painel em PC e celular, histórico, estatísticas, voz                                                                 | API pronta; app: login, estado, comandos, aviso, histórico (#28-#32, #65); resto a fazer  | A completar                                   |
+| Painel em PC e celular, histórico, estatísticas, voz                                                                 | API pronta; app: login, estado, comandos, aviso, histórico, números; falta o agente       | A completar                                   |
 | Operação local sem internet                                                                                          | O FPGA não depende da ESP32 para decidir                                                  | Ensaio a fazer                                |
 
 ## Zonas e sensores
@@ -299,8 +299,9 @@ Para “Qual zona mais entrou em modo degradado?”, o agente chama calcular_est
 - **Arme e desarme:** o desarme pede a senha de novo, e o pedido fica pendente até a central responder (aceito, recusado, vencido ou sem confirmação). A lista dos últimos 10 comandos mostra quem pediu, por onde, o caminho (MQTT ou HTTP), o cmd_id e o resultado: é a evidência de que um pedido repetido vira um comando só.
 - **Aviso de disparo:** a faixa vermelha do disparo (com a primeira zona) e a de central fora do ar ficam coladas no topo, em qualquer aba do painel (Estado, Histórico, Números ou Agente), no PC e no celular; a tela lê o estado a cada 2 s mesmo com outra aba do painel aberta. Isso vale com a página aberta e visível: fora dela, o aviso é o e-mail e o WhatsApp do backend. Na virada para disparo o painel toca dois bipes e vibra o celular (o navegador só libera o som depois do primeiro toque na página, e no iPhone não vibra). A faixa fica até a central sair de disparo.
 - **Histórico:** os eventos da central (`GET /api/eventos`, os 100 mais recentes) numa tabela no PC e numa lista de duas linhas no celular. Cada evento mostra a hora, a zona, o que aconteceu, o estado depois dele e o motivo, com os sensores pelo nome da zona (um disparo aparece com a primeira zona; um alarme de zona, com o sensor que acusou). DEG e TESTE saem como etiquetas rosa. Filtros: período (1, 7 ou 30 dias), zona, tipo de evento e "Mostrar eventos de teste". A lista se atualiza a cada 10 s enquanto a aba está aberta.
+- **Números:** as estatísticas de `GET /api/estatisticas`, por período (1, 7 ou 30 dias, ou de uma data a outra, com o dia final inteiro) e sem os eventos de teste. Três frases dizem quantas vezes a central disparou (por incidente), a proporção de disparos em modo degradado e a zona mais degradada. Uma tabela mostra, por zona, os alarmes, os confirmados, os degradados, a proporção de degradados, as falhas, o tempo em falha e os isolamentos (no celular, cada zona vira um bloco). Embaixo, a conexão: quedas, tempo fora e reinícios da ESP32. Os números são os da API, calculados pelo backend; a tela só os escreve, e se atualiza a cada 30 s enquanto a aba está aberta.
 
-Faltam as estatísticas e o agente por texto e voz.
+Falta o agente por texto e voz.
 
 ## Maquete e cabeamento
 
@@ -419,7 +420,7 @@ A regra que guiou as decisões: o que decide o alarme fica no FPGA e é simples 
 | fpga/     | Blocos VHDL, blocos das aulas, pinos.xdc, cria_projeto.tcl e monta_bd.tcl, Block Design exportado, topo em VHDL, testbenches e resultados, teste de pinos |
 | esp32/    | Sketch do firmware, testes no PC, ferramentas, segredos_exemplo.h                                                                                         |
 | backend/  | Código, testes, requirements.txt, .env.exemplo                                                                                                            |
-| app/      | Aplicação do painel, servida pelo backend: login, estado, comandos, aviso e histórico prontos                                                             |
+| app/      | Aplicação do painel, servida pelo backend: login, estado, comandos, aviso, histórico e números prontos                                                    |
 | maquete/  | Arquivos de impressão por lote, manual de montagem, guia de solda                                                                                         |
 | docs/     | Este relatório, figuras, datasheets e o link do vídeo                                                                                                     |
 | README.md | A ordem para reproduzir: teste de pinos, bitstream, solda e montagem, firmware, backend, aplicação                                                        |

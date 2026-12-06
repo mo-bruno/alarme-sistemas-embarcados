@@ -58,7 +58,7 @@ function avisaDisparo() {
   navigator.vibrate?.([300, 100, 300]);
 }
 
-function duracao(s) {
+export function duracao(s) {
   s = Math.max(0, Math.round(s));
   if (s < 60) return `${s} s`;
   if (s < 3600) return `${Math.floor(s / 60)} min`;

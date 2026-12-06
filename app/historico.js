@@ -72,7 +72,7 @@ function poe(alvo, texto) {
   }
 }
 
-function nomeDaZona(n) {
+export function nomeDaZona(n) {
   return n === 0 ? "Central" : ZONAS[n] ? `${n} · ${ZONAS[n].nome}` : String(n);
 }
 
