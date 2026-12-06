@@ -124,7 +124,7 @@ components:
     backgroundColor: "{colors.on-dark-faint}"
     textColor: "{colors.on-primary}"
     typography: "{typography.button-cap}"
-    rounded: "{rounded.xl}"
+    rounded: "{rounded.md}"
     padding: 8px 12px
   button-disabled:
     backgroundColor: "{colors.on-dark-faint}"
@@ -199,6 +199,24 @@ components:
     rounded: "{rounded.xs}"
     padding: 2px 6px
   zone-state-alarm:
+    backgroundColor: "{colors.accent-pink}"
+    textColor: "{colors.ink-deep}"
+    typography: "{typography.body-strong}"
+    rounded: "{rounded.xs}"
+    padding: 0 8px
+  card-panel-compact:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.xl}"
+    padding: 12px 16px
+  command-status-neutral:
+    backgroundColor: "{colors.on-dark-faint}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.body-strong}"
+    rounded: "{rounded.xs}"
+    padding: 0 8px
+  command-status-problem:
     backgroundColor: "{colors.accent-pink}"
     textColor: "{colors.ink-deep}"
     typography: "{typography.body-strong}"
@@ -410,7 +428,7 @@ No shadows on the dark canvas: elevation is declared once, by fill and hairline.
 | `{rounded.xs}` | 4px | Chips and pills |
 | `{rounded.sm}` | 6px | Text inputs |
 | `{rounded.md}` | 8px | Buttons, banners, notices, selects |
-| `{rounded.xl}` | 12px | Panels, tabs, ghost buttons |
+| `{rounded.xl}` | 12px | Panels, tabs |
 | `{rounded.full}` | 9999px | Round controls (the microphone button, #35) |
 
 ## Components
@@ -421,9 +439,9 @@ No shadows on the dark canvas: elevation is declared once, by fill and hairline.
 
 **`button-inverted`**: the single primary action on a screen (ENTRAR, ARMAR, DESARMAR, CONFIRMAR). White fill, ink `button-cap` label, `{rounded.md}`, at least 48px tall, so it never reads as a third white field next to the 46px inputs. Hover (on devices with a mouse) and press swap to `button-inverted-pressed`.
 
-**`button-ghost-on-dark`**: secondary actions (SAIR, CANCELAR). Faint fill, white caps, `{rounded.xl}`, at least 44px tall.
+**`button-ghost-on-dark`**: secondary actions (SAIR, CANCELAR). Faint fill, white caps, `{rounded.md}` like the primary, so the two sit side by side with the same corners, at least 44px tall.
 
-**`button-disabled`**: faint fill and muted caps (5.76:1). A busy button keeps its colors and changes its label ("ENTRANDO…").
+**`button-disabled`**: faint fill and muted caps (5.76:1). A busy button (`aria-busy`) takes the pressed fill and changes its label ("ENTRANDO…", "ARMANDO…").
 
 ### Navigation
 
@@ -454,7 +472,11 @@ Top to bottom, in the phone's Estado tab and in the PC's left column:
 2. **The state sentence** in `display-medium`: "Central **desarmada**" and "Central **armada**" in `chip-lime-keyword`; "Central em **atraso**" and "Central em **disparo**" in `chip-pink-keyword`. The chip always sits on its own line, so the sentence keeps one height in every state and nothing under it jumps when the central arms or disarms. Red stays in the banner.
 3. **Detail line** in muted text: the delay countdown ("A sirene toca em cerca de **27 s**", the seconds in white `body-strong` with tabular figures, so they read first and do not shake as they tick), or what the trigger switched on; the `Modo degradado` chip when some zone is isolated or degraded.
 4. **Data-age pill** (`pill-neutral-dark`): "Atualizado há 3 s", or "Última notícia há 7 min" when stale.
-5. **Armar e desarmar** (#31), right under the state it changes.
+5. **Armar e desarmar** (#31), right under the state it changes:
+   - One full-width `button-inverted` naming the action the central accepts now: ARMAR while `desarmada`, DESARMAR otherwise. While there is no news it is disabled, with the reason in a caption ("Central fora do ar: o pedido não chegaria."), since the backend would refuse it anyway.
+   - DESARMAR opens an inline password form, not a modal: the field, CONFIRMAR DESARME (the screen's only primary while the form is open, so the action button hides) and CANCELAR as `button-ghost-on-dark`. While the request is in flight, CONFIRMAR DESARME reads DESARMANDO… and a second submit does nothing. A wrong password says so in the pink notice ("Senha errada. Digite de novo para desarmar.") and selects the field.
+   - While a request is in flight or pending, the button reads ARMANDO… or DESARMANDO… (`aria-busy`) and ignores taps: one tap, one request. After a network failure the next tap resends the same `pedido_id`, for as long as the command could still be alive (35 s); after that a tap is a new request.
+   - Under it, a `card-panel-compact` shows the last command: the status word (`command-status-neutral` for pendente and aceito, `command-status-problem` for recusado, vencido, ocupado, inválido, sem relógio, sem resposta, sem confirmação and não saiu), one sentence on what it means, and a caption with the action, who asked and how, the pending age and the `cmd_id` in `code-sm`.
 6. **Zonas**: one `card-panel` holding a list, one row per zone split by `divider`s, never four separate cards. Each row: number, room, the FPGA state name (`Vigia`, `Confirma`, `Alarme degradado`...; `zone-state-alarm` for the three alarm states; a zone switched off says "Isolada" in muted text, whatever its FSM state), the two `sensor-tag`s named after the real sensors (`sensor-tag-active` and the word "acusou" once a sensor fired since arming), and `chip-attention`s for DEG, Falha and Teste.
 7. **Conexão**: a two-column definition list; a value that needs attention (FPGA without answer, backend without MQTT) becomes `value-attention`.
 
