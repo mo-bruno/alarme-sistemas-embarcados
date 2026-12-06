@@ -296,7 +296,7 @@ Para “Qual zona mais entrou em modo degradado?”, o agente chama calcular_est
 
 **Aplicação.** Uma página web servida pelo próprio backend (HTML, CSS e JavaScript, sem framework), com login, que abre no PC e no celular e fala só com a API. Prontos:
 - **Estado:** a central, as quatro zonas (com o estado da MEF, os sensores que já acusaram, DEG, falha, teste e isolamento) e a conexão. A idade do dado fica sempre escrita, e sem notícia por mais de 50 s a tela fica cinza, com a faixa vermelha de central fora do ar.
-- **Arme e desarme:** o desarme pede a senha de novo, e o pedido fica pendente até a central responder (aceito, recusado, vencido ou sem confirmação).
+- **Arme e desarme:** o desarme pede a senha de novo, e o pedido fica pendente até a central responder (aceito, recusado, vencido ou sem confirmação). A lista dos últimos 10 comandos mostra quem pediu, por onde, o caminho (MQTT ou HTTP), o cmd_id e o resultado: é a evidência de que um pedido repetido vira um comando só.
 
 Faltam o histórico, as estatísticas e o agente por texto e voz.
 
