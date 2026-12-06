@@ -29,11 +29,11 @@ typography:
     fontSize: 40px
     fontWeight: 700
     lineHeight: 1.1
-    letterSpacing: 0
+    letterSpacing: -0.02em
   heading-md:
     fontFamily: "Rubik, -apple-system, system-ui, sans-serif"
     fontSize: 24px
-    fontWeight: 500
+    fontWeight: 600
     lineHeight: 1.25
     letterSpacing: 0
   heading-sm:
@@ -138,6 +138,12 @@ components:
     typography: "{typography.label-md}"
     rounded: "{rounded.xl}"
     padding: 8px
+  nav-tab-pressed:
+    backgroundColor: "{colors.on-dark-faint}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.label-md}"
+    rounded: "{rounded.xl}"
+    padding: 8px
   nav-tab-active:
     backgroundColor: "{colors.accent-violet-mid}"
     textColor: "{colors.on-primary}"
@@ -232,7 +238,7 @@ The language comes from a Sentry-inspired marketing system (kept in git history,
 
 **Key Characteristics:**
 - One polarity: the dark canvas (`{colors.surface-canvas-dark}`) on every screen, chosen by the group. There is no light page.
-- The central's state leads every panel viewport as a sentence ("Central **armada**"), with the state word in the lime chip.
+- The central's state leads the Estado screen (the phone's first tab, the PC's left column) as a sentence ("Central **armada**"), with the state word in the lime chip.
 - Color is a signal, never decoration: lime is the word to read first, pink is attention, red is emergency, grey is stale.
 - Midnight panels (`{colors.primary}`) with a 1px `{colors.hairline-violet}` border hold related content; depth is fill and hairline, never shadow.
 - One primary action per screen, always `button-inverted` (white fill, ink caps).
@@ -309,8 +315,8 @@ Rubik is the only UI face, self-hosted from `app/fontes/` under the SIL Open Fon
 
 | Token | Size | Weight | Line Height | Letter Spacing | Use |
 | --- | --- | --- | --- | --- | --- |
-| `{typography.display-medium}` | 40px | 700 | 1.1 | 0 | Login title; the central's state sentence |
-| `{typography.heading-md}` | 24px | 500 | 1.25 | 0 | Screen titles |
+| `{typography.display-medium}` | 40px | 700 | 1.1 | -0.02em | Login title; the central's state sentence |
+| `{typography.heading-md}` | 24px | 600 | 1.25 | 0 | Screen titles |
 | `{typography.heading-sm}` | 20px | 600 | 1.25 | 0 | Panel titles, the wordmark in the header |
 | `{typography.body-strong}` | 16px | 600 | 1.5 | 0 | Banner text, emphasized values |
 | `{typography.body-md}` | 16px | 500 | 1.5 | 0 | Default UI text, field labels, table cells |
@@ -325,7 +331,7 @@ Rubik is the only UI face, self-hosted from `app/fontes/` under the SIL Open Fon
 - **Functional leading only**: 1.5 on body text, tighter on headings. The marketing 2.0 leading is gone.
 - **Caps with tracking on buttons**: `button-cap` and `button-cap-light` are uppercase with a 0.2px lift. Everything else is sentence case, tabs included.
 - **No eyebrow above headings.**
-- **Tabular figures**: counters and times use tabular numerals so they do not jitter as they update.
+- **Tabular figures**: counters and times use tabular numerals so they do not jitter as they update. Only there: Rubik's tabular set also widens parentheses (20.5px against 11.6px for "()" at 16px), so prose keeps proportional figures.
 
 ## Layout
 
@@ -339,7 +345,7 @@ Rubik is the only UI face, self-hosted from `app/fontes/` under the SIL Open Fon
 - One breakpoint, 800px (issue #28).
 - **Phone (under 800px)**: one column with 16px side padding. The tab bar (Estado, Histórico, Números, Agente) is fixed at the bottom, within reach of the thumb, padded by the safe-area inset.
 - **PC (800px and up)**: two columns in a 1152px container with 24px gaps: status and commands on the left (up to 400px), the selected tab on the right, with the tabs on top of it. The Estado tab hides because the status never leaves the screen.
-- **Login**: one 400px column centered on the canvas, fields directly on the canvas, no panel around them.
+- **Login**: one 400px column, centered across and anchored 20vh from the top, fields directly on the canvas, no panel around them. It never re-centers: a notice that appears pushes only the button and the note down, so the fields stay under the thumb.
 
 ### Whitespace Philosophy
 Dense, like a log. Related items sit 8px apart, groups 24px apart, and a heading always has more space above it than below it.
@@ -371,7 +377,7 @@ No shadows on the dark canvas: elevation is declared once, by fill and hairline.
 
 ### Buttons
 
-**`button-inverted`**: the single primary action on a screen (ENTRAR, ARMAR, DESARMAR, CONFIRMAR). White fill, ink `button-cap` label, `{rounded.md}`, at least 44px tall. Hover and press swap to `button-inverted-pressed`.
+**`button-inverted`**: the single primary action on a screen (ENTRAR, ARMAR, DESARMAR, CONFIRMAR). White fill, ink `button-cap` label, `{rounded.md}`, at least 48px tall, so it never reads as a third white field next to the 46px inputs. Hover (on devices with a mouse) and press swap to `button-inverted-pressed`.
 
 **`button-ghost-on-dark`**: secondary actions (SAIR, CANCELAR). Faint fill, white caps, `{rounded.xl}`, at least 44px tall.
 
@@ -379,7 +385,7 @@ No shadows on the dark canvas: elevation is declared once, by fill and hairline.
 
 ### Navigation
 
-**`nav-tab`** and **`nav-tab-active`**: text tabs in sentence case (`label-md`). Inactive: muted text on night. Active: mid-violet fill and white text, marked with `aria-current="page"`.
+**`nav-tab`**, **`nav-tab-pressed`** and **`nav-tab-active`**: text tabs in sentence case (`label-md`). Inactive: muted text, on the night tab bar on the phone and straight on the canvas on the PC. Pressed: faint fill and white text. Active: mid-violet fill and white text, marked with `aria-current="page"`. On the PC the active tab names the screen, so the screen's own title is kept only for screen readers.
 
 ### Panels and messages
 
@@ -393,7 +399,7 @@ No shadows on the dark canvas: elevation is declared once, by fill and hairline.
 
 **`chip-attention`**: pink `micro-cap` label (TESTE, DEG, FALHA, ATRASO).
 
-**`chip-lime-keyword`** and **`chip-stale`**: the keyword chip inside a display heading, and its grey form for stale data. The chip hugs the cap height: no vertical padding, 12px on the sides.
+**`chip-lime-keyword`** and **`chip-stale`**: the keyword chip inside a display heading, and its grey form for stale data. The chip fills the display type's line box: no vertical padding, 12px on the sides.
 
 **`pill-neutral-dark`**: small night pill for metadata (data age, origin of a command).
 
@@ -403,7 +409,7 @@ No shadows on the dark canvas: elevation is declared once, by fill and hairline.
 
 ### Inputs
 
-**`text-input`**: white field, ink text, `{rounded.sm}`, at least 44px tall, with a transparent 1px border so forced-colors mode still draws a frame. Focus adds the inset shadow `rgba(0,0,0,0.15) 0 2px 10px inset` and the `focus-ring`.
+**`text-input`**: white field, ink text, `{rounded.sm}`, at least 44px tall, with a transparent 1px border so forced-colors mode still draws a frame. Focus adds an inset shadow of `{colors.ink-press}` at 15% (`0 2px 10px inset`) and the `focus-ring`.
 
 **`select-violet`**: deep-violet select for filters.
 
@@ -416,7 +422,7 @@ Text selection in mid violet with white text, a dark caret in fields, thin viole
 ## Do's and Don'ts
 
 ### Do
-- Lead every panel viewport with the central's state written as a sentence, the state word in the lime chip.
+- Lead the Estado screen with the central's state written as a sentence, the state word in the lime chip.
 - Keep `{colors.accent-lime}` to one element per viewport.
 - Use `{colors.danger}` only for `disparo` and `fora do ar`, as a full-width `banner-danger` with white text.
 - Use pink fills with ink text for attention: delay, DEG, fault, TESTE, login errors, refused commands.

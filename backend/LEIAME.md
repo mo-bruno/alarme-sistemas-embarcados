@@ -42,6 +42,8 @@ uvicorn g6.app:cria_app --factory --host 0.0.0.0 --port 8000
 
 Abra `http://localhost:8000/api/saude`. A lista `problemas` diz o que falta no `.env` (o backend liga mesmo assim, com a parte que falta desligada).
 
+O painel (a pasta `app/` da raiz do repositório) abre em `http://localhost:8000`, servido pelo próprio backend. Sem a pasta, a API funciona igual.
+
 Para o celular acessar: mesmo Wi-Fi do PC e o endereço `http://IP-DO-PC:8000`. Rode **um processo só** (sem `--workers`): cada processo abriria a sua própria conexão MQTT.
 
 ## O arquivo .env
@@ -148,7 +150,7 @@ O modelo **não calcula e não executa nada**. Ele escolhe uma ferramenta (`esta
 python3 -m pytest -q testes
 ```
 
-São 50 testes, sem rede e sem a central. O arquivo `testes/publicados_firmware.txt` tem as **157 mensagens que o firmware publicou no teste de rede dele**: o coletor e a API são testados contra o formato real (inclusive o `b1-30` que a ESP32 reenviou 6 vezes na queda de rede, que vira 1 evento só).
+São 52 testes, sem rede e sem a central. O arquivo `testes/publicados_firmware.txt` tem as **157 mensagens que o firmware publicou no teste de rede dele**: o coletor e a API são testados contra o formato real (inclusive o `b1-30` que a ESP32 reenviou 6 vezes na queda de rede, que vira 1 evento só).
 
 Para desenvolver o app sem a central ligada, encha um banco com essas mensagens:
 
@@ -186,6 +188,6 @@ g6/agente.py        modelo de linguagem com ferramentas
 g6/auth.py          hash de senha e token
 g6/adafruit.py      MQTT ao vivo e histórico pelo HTTP
 g6/app.py           as rotas da API
-testes/             50 testes (pytest)
+testes/             52 testes (pytest)
 ferramentas/        carrega_exemplo.py
 ```

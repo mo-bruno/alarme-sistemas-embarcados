@@ -23,7 +23,7 @@ Plain HTML, CSS and JS, no build, one `.js` per screen, only `/api`, no external
 
 ## Direction contract
 
-THESIS: A status console, not a dashboard. One written sentence about the central leads every panel viewport and everything else is subordinate to it. It refuses the category default of a grid of equal metric cards under an icon sidebar.
+THESIS: A status console, not a dashboard. One written sentence about the central leads the Estado screen (the phone's first tab and the PC's left column) and everything else is subordinate to it. It refuses the category default of a grid of equal metric cards under an icon sidebar.
 
 OWN-WORLD: Flat midnight-violet canvas (#1f1633), midnight panels with 1px violet hairlines, white inverted buttons in uppercase Rubik caps, white fields straight on the canvas, sentence-case text tabs with a mid-violet active fill, one lime keyword chip per viewport, pink fills for attention, red only as the disparo / fora do ar banner, grey for stale data. Self-hosted Rubik; monospace only for IDs and times.
 
@@ -31,7 +31,7 @@ STORY: The member logs in once, sees right away whether the central is calm, del
 
 FIRST VIEWPORT: Login on the phone: one column; the title "Alarme G6" at 40px with G6 in the lime chip; one line naming the four rooms; Usuário and Senha fields; the attention-notice slot; a full-width white ENTRAR within thumb reach; a hairline and the note that the Basys decides alone. On the PC, the same 400px column centered on the canvas. Shell: header with the wordmark, the user and SAIR; on the phone the tab bar is fixed at the bottom; on the PC two columns, Estado on the left (up to 400px), tabs over the selected screen on the right. Signature interaction: tabs switch instantly by the address (#estado, #historico...), the active tab fills mid-violet; no motion on data that refreshes every 2 s, only the press color swap.
 
-FORM: Status console, the approved plan's layout; seed: none (pinned) "Plano aprovado" (user, 06/12), pinning the plan's layout: "Phone: one column, with tabs at the bottom (Estado, Histórico, Números, Agente). PC (800 px or wider): two columns. Status and arm/disarm stay on the left; the selected tab is on the right."
+FORM: Status console, the approved plan's layout; seed: none (pinned). The world was pinned by the user's words (06/12): "Siga o new-work do Impeccable para adaptar o DESIGN.md, que é de marketing, a um app de operação", with "o vermelho "perigo" (só para disparo e fora do ar)", and the answers "Vermelho só para alarme" and "Escuro em todas as telas". The layout was pinned by "Plano aprovado", which approves: "Phone: one column, with tabs at the bottom (Estado, Histórico, Números, Agente). PC (800 px or wider): two columns. Status and arm/disarm stay on the left; the selected tab is on the right."
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
 
@@ -39,3 +39,4 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
 - Where the central's state sentence sits in the Estado column and how large it gets on the PC (#30).
 - Whether the trigger banner (#65) pins above the header or opens the Estado column.
+- On the phone, outside the Estado tab: where the central's one-line state and the #65 alarm banner sit, so a trigger is never hidden behind Histórico, Números or Agente.
