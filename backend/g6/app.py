@@ -167,7 +167,7 @@ def cria_app(cfg=None, banco=None, publica=None, post_llm=None, alertas=None, in
         nome, senha = str(d.get("usuario", "")), str(d.get("senha", ""))
         if nome not in cfg.usuarios or not confere(senha, cfg.usuarios[nome]):
             await asyncio.sleep(0.5)                    # atrasa quem tenta adivinhar senha
-            return erro("usuario ou senha errados", 401)
+            return erro("usuário ou senha errados", 401)
         return JSONResponse({"token": emite_token(nome, cfg.segredo_jwt, cfg.horas_token),
                              "usuario": nome, "valido_por_s": cfg.horas_token * 3600})
 
