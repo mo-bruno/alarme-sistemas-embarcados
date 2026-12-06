@@ -161,9 +161,57 @@
       <a href="#agente" data-aba="agente">Agente</a>
     </nav>
 
-    <section id="tela-historico" class="tela" aria-labelledby="titulo-historico">
+    <section id="tela-historico" class="tela historico" aria-labelledby="titulo-historico">
       <h2 id="titulo-historico" class="tela-titulo">Histórico</h2>
-      <p class="vazio">Em construção (#32): os eventos dos últimos dias, com a zona, o motivo e a marca de teste.</p>
+
+      <div class="filtros">
+        <div class="filtro filtro-periodo">
+          <span id="hist-rotulo-periodo" class="filtro-rotulo">Período</span>
+          <div class="periodo" role="group" aria-labelledby="hist-rotulo-periodo">
+            <button type="button" class="botao-filtro" data-dias="1" aria-pressed="false">1 dia</button>
+            <button type="button" class="botao-filtro" data-dias="7" aria-pressed="true">7 dias</button>
+            <button type="button" class="botao-filtro" data-dias="30" aria-pressed="false">30 dias</button>
+          </div>
+        </div>
+        <div class="filtro">
+          <label for="hist-zona" class="filtro-rotulo">Zona</label>
+          <span class="seleciona">
+            <select id="hist-zona" class="select"><option value="">Todas as zonas</option></select>
+            <svg class="seta" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </div>
+        <div class="filtro">
+          <label for="hist-tipo" class="filtro-rotulo">Evento</label>
+          <span class="seleciona">
+            <select id="hist-tipo" class="select"><option value="">Todos os eventos</option></select>
+            <svg class="seta" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </div>
+        <label class="filtro-teste"><input type="checkbox" id="hist-teste" checked> Mostrar eventos de teste</label>
+      </div>
+
+      <p id="hist-aviso" class="aviso" role="alert"></p>
+      <p id="hist-resumo" class="hist-resumo"></p>
+      <p id="hist-vazio" class="vazio">Lendo os eventos…</p>
+      <div id="hist-lista" class="hist-lista" hidden>
+        <table class="hist-tabela" role="table">
+          <thead role="rowgroup">
+            <tr role="row"><th role="columnheader" scope="col">Hora</th><th role="columnheader" scope="col">Zona</th><th role="columnheader" scope="col">Evento</th><th role="columnheader" scope="col">Estado</th><th role="columnheader" scope="col">Motivo</th><th role="columnheader" scope="col">Marcas</th></tr>
+          </thead>
+          <tbody id="hist-corpo" role="rowgroup"></tbody>
+        </table>
+      </div>
+      <template id="modelo-evento">
+        <tr role="row">
+          <td role="cell" class="hist-hora"></td>
+          <td role="cell" class="hist-zona"></td>
+          <td role="cell" class="hist-evento"></td>
+          <td role="cell" class="hist-estado"></td>
+          <td role="cell" class="hist-motivo"></td>
+          <td role="cell" class="hist-marcas"><span class="etiqueta" data-etiqueta="deg" hidden>DEG</span> <span class="etiqueta" data-etiqueta="teste" hidden>Teste</span></td>
+        </tr>
+      </template>
+      <script type="module" src="historico.js"></script>
     </section>
 
     <section id="tela-numeros" class="tela" aria-labelledby="titulo-numeros">
