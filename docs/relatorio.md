@@ -44,9 +44,9 @@ As setas duplas têm os dois sentidos: estado e eventos sobem até o painel; os 
 | Interface GPIO com a ESP32: dados com REQ/ACK, ARM_REQ, DISARM_REQ, CMD_ACK, heartbeat, reset por EN, MODO_DEGRADADO | Quadro serial de 13 bytes + 9 sinais no Pmod JC e no JXADC                                | tb_quadro, tb_comandos, testes do firmware    |
 | Watchdog da ESP32 testado                                                                                            | Task Watchdog de 8 s, vigia da rede de 90 s, heartbeat de 500 ms vigiado pelo FPGA        | Testes do firmware no PC; recuperação a medir |
 | MQTT com TLS, autenticação, QoS 1, event_id, cmd_id e fila                                                           | Firmware e backend                                                                        | Testes do firmware e do backend               |
-| Histórico com os campos pedidos, sem duplicar, incidente único                                                       | Backend com SQLite                                                                        | 52 testes do backend                          |
+| Histórico com os campos pedidos, sem duplicar, incidente único                                                       | Backend com SQLite                                                                        | 53 testes do backend                          |
 | Alerta do disparo ao usuário                                                                                         | E-mail (SMTP) e WhatsApp (CallMeBot), uma vez por incidente                               | Teste do backend; envio real a fazer          |
-| Painel em PC e celular, histórico, estatísticas, voz                                                                 | API pronta; o backend serve o app com login (#28); telas em construção                    | A completar                                   |
+| Painel em PC e celular, histórico, estatísticas, voz                                                                 | API pronta; app com login (#28) e estado (#30); outras telas em construção                | A completar                                   |
 | Operação local sem internet                                                                                          | O FPGA não depende da ESP32 para decidir                                                  | Ensaio a fazer                                |
 
 ## Zonas e sensores
@@ -413,7 +413,7 @@ A regra que guiou as decisões: o que decide o alarme fica no FPGA e é simples 
 | fpga/     | Blocos VHDL, blocos das aulas, pinos.xdc, cria_projeto.tcl e monta_bd.tcl, Block Design exportado, topo em VHDL, testbenches e resultados, teste de pinos |
 | esp32/    | Sketch do firmware, testes no PC, ferramentas, segredos_exemplo.h                                                                                         |
 | backend/  | Código, testes, requirements.txt, .env.exemplo                                                                                                            |
-| app/      | Aplicação do painel, servida pelo backend: login pronto, telas em construção                                                                              |
+| app/      | Aplicação do painel, servida pelo backend: login e estado prontos, outras telas em construção                                                             |
 | maquete/  | Arquivos de impressão por lote, manual de montagem, guia de solda                                                                                         |
 | docs/     | Este relatório, figuras, datasheets e o link do vídeo                                                                                                     |
 | README.md | A ordem para reproduzir: teste de pinos, bitstream, solda e montagem, firmware, backend, aplicação                                                        |

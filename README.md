@@ -16,7 +16,7 @@ Uma casa em maquete com quatro zonas e dois sensores por zona. O FPGA (Basys 3) 
 | [`maquete/`](maquete) | Arquivos de impressão (STL), fonte CAD, manual de montagem, guia de solda e visão geral dos fios |
 | [`docs/`](docs) | Relatório, uso na Basys e explicação dos blocos do FPGA |
 
-A aplicação do painel (`app/`) está em construção: o backend já serve o login em `http://localhost:8000`.
+A aplicação do painel (`app/`) está em construção: login e estado da central prontos, em `http://localhost:8000`.
 
 ## Como reproduzir
 
@@ -35,7 +35,7 @@ Nenhuma chave vai para o repositório: `segredos.h` e `.env` ficam só na máqui
 | --- | --- | --- |
 | FPGA | `bash fpga/ferramentas/roda_tudo.sh` (GHDL) | 167 casos, [`fpga/sim/RESULTADO.txt`](fpga/sim/RESULTADO.txt) |
 | Firmware | `bash esp32/testes_pc/roda_testes.sh` (g++) | 140 casos, [`esp32/testes_pc/RESULTADO.txt`](esp32/testes_pc/RESULTADO.txt) |
-| Backend | `cd backend && python -m pytest testes` | 52 testes |
+| Backend | `cd backend && python -m pytest testes` | 53 testes |
 
 ## Documentação
 

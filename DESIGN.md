@@ -180,12 +180,48 @@ components:
     typography: "{typography.display-medium}"
     rounded: "{rounded.xs}"
     padding: 0 12px
+  chip-pink-keyword:
+    backgroundColor: "{colors.accent-pink}"
+    textColor: "{colors.ink-deep}"
+    typography: "{typography.display-medium}"
+    rounded: "{rounded.xs}"
+    padding: 0 12px
   chip-attention:
     backgroundColor: "{colors.accent-pink}"
     textColor: "{colors.ink-deep}"
     typography: "{typography.micro-cap}"
     rounded: "{rounded.xs}"
     padding: 2px 6px
+  chip-attention-stale:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.stale}"
+    typography: "{typography.micro-cap}"
+    rounded: "{rounded.xs}"
+    padding: 2px 6px
+  zone-state-alarm:
+    backgroundColor: "{colors.accent-pink}"
+    textColor: "{colors.ink-deep}"
+    typography: "{typography.body-strong}"
+    rounded: "{rounded.xs}"
+    padding: 0 8px
+  value-attention:
+    backgroundColor: "{colors.accent-pink}"
+    textColor: "{colors.ink-deep}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.xs}"
+    padding: 0 8px
+  sensor-tag:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-dark-muted}"
+    typography: "{typography.caption}"
+    rounded: "{rounded.xs}"
+    padding: 2px 8px
+  sensor-tag-active:
+    backgroundColor: "{colors.on-dark-faint}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.caption}"
+    rounded: "{rounded.xs}"
+    padding: 2px 8px
   pill-neutral-dark:
     backgroundColor: "{colors.surface-night}"
     textColor: "{colors.on-primary}"
@@ -195,6 +231,12 @@ components:
   banner-danger:
     backgroundColor: "{colors.danger}"
     textColor: "{colors.on-primary}"
+    typography: "{typography.body-strong}"
+    rounded: "{rounded.md}"
+    padding: 12px 16px
+  banner-attention:
+    backgroundColor: "{colors.accent-pink}"
+    textColor: "{colors.ink-deep}"
     typography: "{typography.body-strong}"
     rounded: "{rounded.md}"
     padding: 12px 16px
@@ -238,7 +280,7 @@ The language comes from a Sentry-inspired marketing system (kept in git history,
 
 **Key Characteristics:**
 - One polarity: the dark canvas (`{colors.surface-canvas-dark}`) on every screen, chosen by the group. There is no light page.
-- The central's state leads the Estado screen (the phone's first tab, the PC's left column) as a sentence ("Central **armada**"), with the state word in the lime chip.
+- The central's state leads the Estado screen (the phone's first tab, the PC's left column) as a sentence ("Central **armada**"), with the state word in the lime chip while the central is calm and in the pink chip during the delay or the alarm.
 - Color is a signal, never decoration: lime is the word to read first, pink is attention, red is emergency, grey is stale.
 - Midnight panels (`{colors.primary}`) with a 1px `{colors.hairline-violet}` border hold related content; depth is fill and hairline, never shadow.
 - One primary action per screen, always `button-inverted` (white fill, ink caps).
@@ -279,8 +321,8 @@ From the source system, the app drops:
 - **Ink Press** (`{colors.ink-press}`, `#1a1a1a`): text of the pressed inverted button.
 
 ### State colors
-- **Danger red** (`{colors.danger}`, `#e0242f`), new in the app: only two situations, the alarm triggered (`disparo`) and the central offline (`fora do ar`: no message from the ESP32 for more than 50 s). Always a full-width `banner-danger`, red fill with white text (4.71:1). The fill stands out from the canvas at 3.66:1, which is enough for a shape and not enough for text, so red never colors text on the canvas. It never marks a login error, a validation message or decoration: two emergencies, one color.
-- **Pink for attention**: entry delay running (`atraso`), a zone degraded (DEG) or in fault, test mode (TESTE), a login error, a refused or expired command. Always a fill with ink text (7.11:1): `chip-attention` for short labels, `notice-attention` for sentences. Pink measures 7.11:1 on the canvas but stays off body-size text: in this system it is a fill, and a pink sentence would compete with the chips.
+- **Danger red** (`{colors.danger}`, `#e0242f`), new in the app: only two situations, the alarm triggered (`disparo`) and the central offline (`fora do ar`: no news of the central for more than 50 s, either because the ESP32 went silent, as the backend reports, or because the panel itself cannot reach the backend). Always a full-width `banner-danger`, red fill with white text (4.71:1). The fill stands out from the canvas at 3.66:1, which is enough for a shape and not enough for text, so red never colors text on the canvas. It never marks a login error, a validation message or decoration: two emergencies, one color.
+- **Pink for attention**: entry delay running (`atraso`), a zone degraded (DEG) or in fault, test mode (TESTE), a login error, a refused or expired command, and the state word while the delay runs or the alarm is triggered (the red banner carries the emergency itself). Always a fill with ink text (7.11:1): `chip-attention` for short labels, `notice-attention` for sentences. Pink measures 7.11:1 on the canvas but stays off body-size text: in this system it is a fill, and a pink sentence would compete with the chips.
 - **Stale grey** (`{colors.stale}`, `#8c8699`), new in the app: data older than 50 s, the backend's online limit. The panel's text switches to stale grey (4.90:1 on the canvas, 5.32:1 on night), the lime chip loses its fill (`chip-stale`), and the age is written next to it ("atualizado há 73 s"). Grey is never the only cue.
 - **Polarity rule**: red fills carry white text; pink and lime fills carry ink text. The flip keeps red and pink apart for color-blind readers, since the two measure only 1.95:1 against each other.
 
@@ -405,6 +447,19 @@ No shadows on the dark canvas: elevation is declared once, by fill and hairline.
 
 **`divider`**: a 1px `{colors.hairline-violet}` rule.
 
+### Estado screen
+
+Top to bottom, in the phone's Estado tab and in the PC's left column:
+1. **Banners**: `banner-danger` for `fora do ar` and for `disparo` (with the first zone), `banner-attention` for TESTE. Their text changes only when the cause changes, so a screen reader announces each cause once; the data age lives in the pill. The `fora do ar` banner says only what the panel knows: the ESP32 when the backend reports the silence, the backend when the panel cannot reach it. One failure, one alert: while the banner names the backend, the pink read-error notice stays hidden.
+2. **The state sentence** in `display-medium`: "Central **desarmada**" and "Central **armada**" in `chip-lime-keyword`; "Central em **atraso**" and "Central em **disparo**" in `chip-pink-keyword`. The chip always sits on its own line, so the sentence keeps one height in every state and nothing under it jumps when the central arms or disarms. Red stays in the banner.
+3. **Detail line** in muted text: the delay countdown ("A sirene toca em cerca de **27 s**", the seconds in white `body-strong` with tabular figures, so they read first and do not shake as they tick), or what the trigger switched on; the `Modo degradado` chip when some zone is isolated or degraded.
+4. **Data-age pill** (`pill-neutral-dark`): "Atualizado há 3 s", or "Última notícia há 7 min" when stale.
+5. **Armar e desarmar** (#31), right under the state it changes.
+6. **Zonas**: one `card-panel` holding a list, one row per zone split by `divider`s, never four separate cards. Each row: number, room, the FPGA state name (`Vigia`, `Confirma`, `Alarme degradado`...; `zone-state-alarm` for the three alarm states; a zone switched off says "Isolada" in muted text, whatever its FSM state), the two `sensor-tag`s named after the real sensors (`sensor-tag-active` and the word "acusou" once a sensor fired since arming), and `chip-attention`s for DEG, Falha and Teste.
+7. **Conexão**: a two-column definition list; a value that needs attention (FPGA without answer, backend without MQTT) becomes `value-attention`.
+
+Stale (no news for more than 50 s): every text in the screen turns `{colors.stale}`, labels and section titles included, keyword chips lose their fill (`chip-stale`), pink chips become a 1px stale ring on the midnight fill (`chip-attention-stale`), and only the age pill keeps white text, since it explains the grey. Tag fills hang 8px outside the text column, so plain sensor names line up with the room name and plain state words with the panel edge.
+
 **`focus-ring`**: the 2px `{colors.ring-focus}` outline, offset 2px from the element.
 
 ### Inputs
@@ -422,7 +477,7 @@ Text selection in mid violet with white text, a dark caret in fields, thin viole
 ## Do's and Don'ts
 
 ### Do
-- Lead the Estado screen with the central's state written as a sentence, the state word in the lime chip.
+- Lead the Estado screen with the central's state written as a sentence, the state word in the lime chip (pink during the delay or the alarm).
 - Keep `{colors.accent-lime}` to one element per viewport.
 - Use `{colors.danger}` only for `disparo` and `fora do ar`, as a full-width `banner-danger` with white text.
 - Use pink fills with ink text for attention: delay, DEG, fault, TESTE, login errors, refused commands.

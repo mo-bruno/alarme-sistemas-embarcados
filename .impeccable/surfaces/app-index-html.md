@@ -35,8 +35,11 @@ FORM: Status console, the approved plan's layout; seed: none (pinned). The world
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
 
+## Decided
+
+- #30: the state sentence opens the Estado screen, under the banners, at display-medium (40px) on the phone and on the PC; the data-age pill follows it, then the Armar e desarmar slot (#31), then Zonas (one panel, one row per zone) and Conexão. Composition recorded in DESIGN.md, "Estado screen".
+
 ## Open decisions
 
-- Where the central's state sentence sits in the Estado column and how large it gets on the PC (#30).
 - Whether the trigger banner (#65) pins above the header or opens the Estado column.
 - On the phone, outside the Estado tab: where the central's one-line state and the #65 alarm banner sit, so a trigger is never hidden behind Histórico, Números or Agente.

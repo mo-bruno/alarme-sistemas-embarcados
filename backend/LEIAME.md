@@ -150,7 +150,7 @@ O modelo **não calcula e não executa nada**. Ele escolhe uma ferramenta (`esta
 python3 -m pytest -q testes
 ```
 
-São 52 testes, sem rede e sem a central. O arquivo `testes/publicados_firmware.txt` tem as **157 mensagens que o firmware publicou no teste de rede dele**: o coletor e a API são testados contra o formato real (inclusive o `b1-30` que a ESP32 reenviou 6 vezes na queda de rede, que vira 1 evento só).
+São 53 testes, sem rede e sem a central. O arquivo `testes/publicados_firmware.txt` tem as **157 mensagens que o firmware publicou no teste de rede dele**: o coletor e a API são testados contra o formato real (inclusive o `b1-30` que a ESP32 reenviou 6 vezes na queda de rede, que vira 1 evento só).
 
 Para desenvolver o app sem a central ligada, encha um banco com essas mensagens:
 
@@ -188,6 +188,6 @@ g6/agente.py        modelo de linguagem com ferramentas
 g6/auth.py          hash de senha e token
 g6/adafruit.py      MQTT ao vivo e histórico pelo HTTP
 g6/app.py           as rotas da API
-testes/             52 testes (pytest)
+testes/             53 testes (pytest)
 ferramentas/        carrega_exemplo.py
 ```
