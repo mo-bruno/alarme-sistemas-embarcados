@@ -34,6 +34,10 @@ const EXPLICA = {
 const PROBLEMA = ["recusado", "vencido", "ocupado", "invalido", "sem_relogio", "sem_resposta", "sem_confirmacao",
   "erro_envio"];
 const JANELA_MS = 35000; // validade do comando (30 s) + folga do backend (5 s)
+const LISTA = 10; // os ultimos comandos (#66), relidos a cada 5 s e quando um comando muda
+const HORA = new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit",
+  second: "2-digit" });
+const DIA = new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit" });
 
 const el = (id) => document.getElementById(id);
 const botao = el("cmd-acao");
@@ -46,6 +50,7 @@ let noAr = false;
 let atual = null; // o ultimo comando, como a API devolveu
 let enviando = false;
 let relogio = null;
+let relogioLista = null;
 const pedidos = { armar: null, desarmar: null }; // { id, em }: o pedido_id vale ate o comando terminar
 
 // Troca o texto so quando muda: o leitor de tela nao repete a situacao a cada consulta.
@@ -105,6 +110,7 @@ function poeAviso(texto) {
 }
 
 function mostra(cmd) {
+  const mudou = atual?.cmd_id !== cmd.cmd_id || atual?.status !== cmd.status;
   atual = cmd;
   el("cmd-status").hidden = false;
   poe(el("cmd-situacao"), SITUACAO[cmd.status] ?? cmd.status);
@@ -121,7 +127,76 @@ function mostra(cmd) {
   }
   desenhaTempo();
   desenhaBotao();
-  document.dispatchEvent(new CustomEvent("g6:comando", { detail: cmd }));
+  if (mudou) {
+    document.dispatchEvent(new CustomEvent("g6:comando", { detail: cmd }));
+    leLista();
+  }
+}
+
+// ---- os ultimos comandos (#66): a evidencia de que o pedido repetido vira um comando so
+
+function hora(segundos) {
+  return HORA.format(new Date(segundos * 1000));
+}
+
+function dia(segundos) {
+  return DIA.format(new Date(segundos * 1000));
+}
+
+function linha(cmd) {
+  const li = el("modelo-ultimo").content.firstElementChild.cloneNode(true);
+  li.querySelector(".ultimo-hora").textContent = hora(cmd.criado_em);
+  li.querySelector(".ultimo-acao").textContent = cmd.acao === "armar" ? "Armar" : "Desarmar";
+  const situacao = li.querySelector(".ultimo-situacao");
+  situacao.textContent = SITUACAO[cmd.status] ?? cmd.status;
+  situacao.classList.toggle("problema", PROBLEMA.includes(cmd.status));
+  li.querySelector(".ultimo-quem").textContent = `${cmd.usuario} · ${cmd.origem === "voz" ? "voz" : "painel"} · ` +
+    (cmd.via ? `via ${cmd.via.toUpperCase()}` : "sem envio");
+  li.querySelector(".ultimo-id").textContent = cmd.cmd_id;
+  return li;
+}
+
+// Uma linha com o dia antes do primeiro comando de cada dia, mas so quando a lista mistura dias.
+function linhasComDia(cmds) {
+  const hoje = dia(Date.now() / 1000);
+  const mistura = cmds.some((c) => dia(c.criado_em) !== hoje);
+  const itens = [];
+  let anterior = "";
+  for (const cmd of cmds) {
+    const d = dia(cmd.criado_em);
+    if (mistura && d !== anterior) {
+      const titulo = document.createElement("li");
+      titulo.className = "ultimo-dia";
+      titulo.textContent = d === hoje ? "Hoje" : d;
+      itens.push(titulo);
+    }
+    anterior = d;
+    itens.push(linha(cmd));
+  }
+  return itens;
+}
+
+let leituras = 0; // a lista e lida a cada 5 s e a cada mudanca: so a resposta mais nova vale
+let desenhada = "";
+
+async function leLista() {
+  const minha = ++leituras;
+  try {
+    const cmds = await pede(`/api/comandos?limite=${LISTA}`);
+    const itens = linhasComDia(cmds);
+    const assinatura = JSON.stringify([cmds.map((c) => [c.cmd_id, c.status, c.via, hora(c.criado_em)]),
+      itens.map((i) => i.className === "ultimo-dia" ? i.textContent : "")]);
+    if (minha !== leituras || assinatura === desenhada) {
+      return; // chegou atrasada, ou nada mudou: nao refaz a lista
+    }
+    desenhada = assinatura;
+    el("ultimos").replaceChildren(...itens);
+    poe(el("ultimos-vazio"), cmds.length ? "" : "Nenhum comando ainda.");
+  } catch (erro) {
+    if (erro.status !== 401 && !el("ultimos").children.length) {
+      poe(el("ultimos-vazio"), frase(erro.message));
+    }
+  }
 }
 
 function desenhaTempo() {
@@ -242,6 +317,11 @@ registraTela("estado", {
       consulta();
       consultaACadaSegundo();
     }
+    leLista();
+    relogioLista = setInterval(leLista, 5000);
   },
-  fecha: para,
+  fecha() {
+    para();
+    clearInterval(relogioLista);
+  },
 });
