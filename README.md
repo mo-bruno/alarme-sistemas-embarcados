@@ -13,10 +13,11 @@ Uma casa em maquete com quatro zonas e dois sensores por zona. O FPGA (Basys 3) 
 | [`fpga/`](fpga) | VHDL dos blocos (novos e das aulas), Block Design em Tcl, `.bd` e PDF, `pinos.xdc`, testbenches e teste de pinos |
 | [`esp32/`](esp32) | Firmware da ESP32 (Arduino IDE) e testes no PC |
 | [`backend/`](backend) | Coletor MQTT, API, banco, alertas, estatísticas e agente (Python) |
+| [`app/`](app) | Painel web (HTML, CSS e JavaScript), servido pelo backend |
 | [`maquete/`](maquete) | Arquivos de impressão (STL), fonte CAD, manual de montagem, guia de solda e visão geral dos fios |
 | [`docs/`](docs) | Relatório, uso na Basys e explicação dos blocos do FPGA |
 
-A aplicação do painel (`app/`) está em construção (falta testar a voz no celular): login, estado da central, arme e desarme (com a lista dos últimos comandos), histórico de eventos (com filtros e a marca de teste), números (estatísticas por zona e período), agente por texto e por voz (pergunta, resposta com as consultas que a produziram e proposta de comando com Confirmar; a voz usa o microfone do navegador, só em `localhost` ou https) e aviso de disparo em qualquer aba do painel (faixa, som e vibração, com a página aberta e visível; fora dela valem o e-mail e o WhatsApp) prontos, em `http://localhost:8000`.
+A aplicação do painel ([`app/`](app), com o [LEIAME](app/LEIAME.md)) está em construção (falta testar a voz no celular): login, estado da central, arme e desarme (com a lista dos últimos comandos), histórico de eventos (com filtros e a marca de teste), números (estatísticas por zona e período), agente por texto e por voz (pergunta, resposta com as consultas que a produziram e proposta de comando com Confirmar; a voz usa o microfone do navegador, só em `localhost` ou https) e aviso de disparo em qualquer aba do painel (faixa, som e vibração, com a página aberta e visível; fora dela valem o e-mail e o WhatsApp) prontos, em `http://localhost:8000`.
 
 ## Como reproduzir
 
@@ -25,7 +26,8 @@ A aplicação do painel (`app/`) está em construção (falta testar a voz no ce
 3. **Solda e montagem:** [guia de solda](maquete/guia-de-solda.md), [arquivos de impressão](maquete/impressao/LEIAME.txt) e [manual de montagem](maquete/manual-de-montagem.md).
 4. **Firmware:** copie `segredos_exemplo.h` para `segredos.h` e siga [`esp32/LEIAME.txt`](esp32/LEIAME.txt).
 5. **Backend:** copie `.env.exemplo` para `.env` e siga [`backend/LEIAME.md`](backend/LEIAME.md).
-6. **Uso:** [como usar o alarme na Basys](docs/como-usar.md).
+6. **Aplicação:** com o backend rodando, abra `http://localhost:8000`; as telas e as rotas estão em [`app/LEIAME.md`](app/LEIAME.md).
+7. **Uso:** [como usar o alarme na Basys](docs/como-usar.md).
 
 Nenhuma chave vai para o repositório: `segredos.h` e `.env` ficam só na máquina de cada um.
 

@@ -422,7 +422,7 @@ A regra que guiou as decisões: o que decide o alarme fica no FPGA e é simples 
 | fpga/     | Blocos VHDL, blocos das aulas, pinos.xdc, cria_projeto.tcl e monta_bd.tcl, Block Design exportado, topo em VHDL, testbenches e resultados, teste de pinos |
 | esp32/    | Sketch do firmware, testes no PC, ferramentas, segredos_exemplo.h                                                                                         |
 | backend/  | Código, testes, requirements.txt, .env.exemplo                                                                                                            |
-| app/      | Aplicação do painel, servida pelo backend: login, estado, comandos, aviso, histórico, números e agente (texto e voz) prontos                              |
+| app/      | Painel servido pelo backend, com LEIAME.md: login, estado, comandos, aviso, histórico, números e agente (texto e voz)                                     |
 | maquete/  | Arquivos de impressão por lote, manual de montagem, guia de solda                                                                                         |
 | docs/     | Este relatório, figuras, datasheets e o link do vídeo                                                                                                     |
 | README.md | A ordem para reproduzir: teste de pinos, bitstream, solda e montagem, firmware, backend, aplicação                                                        |
