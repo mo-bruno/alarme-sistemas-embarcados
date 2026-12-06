@@ -1,0 +1,468 @@
+---
+version: alpha
+name: G6-painel
+description: The G6 alarm panel's design language, an operate adaptation of a Sentry-inspired marketing system (the original analysis is in git history, commit 0e98915). One dark midnight-violet canvas on every screen, night panels with violet hairlines, white inverted action buttons with uppercase caps, self-hosted Rubik for every role, a single electric-lime keyword chip per viewport, hot pink for attention, and a red reserved for the two emergencies, alarm triggered and central offline. Data older than 50 s turns grey so it never passes for fresh.
+
+colors:
+  primary: "#150f23"
+  surface-canvas-dark: "#1f1633"
+  surface-night: "#150f23"
+  surface-field: "#ffffff"
+  surface-press-light: "#f0f0f0"
+  ink-deep: "#1f1633"
+  ink-press: "#1a1a1a"
+  on-primary: "#ffffff"
+  on-dark-muted: "#bdb8c0"
+  on-dark-faint: "#3f3849"
+  accent-lime: "#c2ef4e"
+  accent-pink: "#fa7faa"
+  accent-violet-mid: "#79628c"
+  accent-violet-deep: "#422082"
+  hairline-violet: "#362d59"
+  ring-focus: "#9dc1f5"
+  danger: "#e0242f"
+  stale: "#8c8699"
+
+typography:
+  display-medium:
+    fontFamily: "Rubik, -apple-system, system-ui, sans-serif"
+    fontSize: 40px
+    fontWeight: 700
+    lineHeight: 1.1
+    letterSpacing: -0.02em
+  heading-md:
+    fontFamily: "Rubik, -apple-system, system-ui, sans-serif"
+    fontSize: 24px
+    fontWeight: 600
+    lineHeight: 1.25
+    letterSpacing: 0
+  heading-sm:
+    fontFamily: "Rubik, -apple-system, system-ui, sans-serif"
+    fontSize: 20px
+    fontWeight: 600
+    lineHeight: 1.25
+    letterSpacing: 0
+  body-strong:
+    fontFamily: "Rubik, -apple-system, system-ui, sans-serif"
+    fontSize: 16px
+    fontWeight: 600
+    lineHeight: 1.5
+    letterSpacing: 0
+  body-md:
+    fontFamily: "Rubik, -apple-system, system-ui, sans-serif"
+    fontSize: 16px
+    fontWeight: 500
+    lineHeight: 1.5
+    letterSpacing: 0
+  label-md:
+    fontFamily: "Rubik, -apple-system, system-ui, sans-serif"
+    fontSize: 14px
+    fontWeight: 500
+    lineHeight: 1.29
+    letterSpacing: 0
+  button-cap:
+    fontFamily: "Rubik, -apple-system, system-ui, sans-serif"
+    fontSize: 14px
+    fontWeight: 700
+    lineHeight: 1.14
+    letterSpacing: 0.2px
+  button-cap-light:
+    fontFamily: "Rubik, -apple-system, system-ui, sans-serif"
+    fontSize: 14px
+    fontWeight: 500
+    lineHeight: 1.29
+    letterSpacing: 0.2px
+  caption:
+    fontFamily: "Rubik, -apple-system, system-ui, sans-serif"
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 1.43
+    letterSpacing: 0
+  micro-cap:
+    fontFamily: "Rubik, -apple-system, system-ui, sans-serif"
+    fontSize: 10px
+    fontWeight: 600
+    lineHeight: 1.8
+    letterSpacing: 0.25px
+  code-sm:
+    fontFamily: "Monaco, Menlo, Ubuntu Mono, monospace"
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 1.43
+    letterSpacing: 0
+
+rounded:
+  xs: 4px
+  sm: 6px
+  md: 8px
+  xl: 12px
+  full: 9999px
+
+spacing:
+  xxs: 2px
+  xs: 4px
+  sm: 8px
+  md: 12px
+  lg: 16px
+  xl: 24px
+  xxl: 32px
+
+components:
+  button-inverted:
+    backgroundColor: "{colors.on-primary}"
+    textColor: "{colors.ink-deep}"
+    typography: "{typography.button-cap}"
+    rounded: "{rounded.md}"
+    padding: 12px 16px
+  button-inverted-pressed:
+    backgroundColor: "{colors.surface-press-light}"
+    textColor: "{colors.ink-press}"
+    typography: "{typography.button-cap}"
+    rounded: "{rounded.md}"
+    padding: 12px 16px
+  button-ghost-on-dark:
+    backgroundColor: "{colors.on-dark-faint}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.button-cap}"
+    rounded: "{rounded.xl}"
+    padding: 8px 12px
+  button-disabled:
+    backgroundColor: "{colors.on-dark-faint}"
+    textColor: "{colors.on-dark-muted}"
+    typography: "{typography.button-cap}"
+    rounded: "{rounded.md}"
+    padding: 12px 16px
+  nav-tab:
+    backgroundColor: "{colors.surface-night}"
+    textColor: "{colors.on-dark-muted}"
+    typography: "{typography.label-md}"
+    rounded: "{rounded.xl}"
+    padding: 8px
+  nav-tab-pressed:
+    backgroundColor: "{colors.on-dark-faint}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.label-md}"
+    rounded: "{rounded.xl}"
+    padding: 8px
+  nav-tab-active:
+    backgroundColor: "{colors.accent-violet-mid}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.label-md}"
+    rounded: "{rounded.xl}"
+    padding: 8px
+  text-input:
+    backgroundColor: "{colors.surface-field}"
+    textColor: "{colors.ink-deep}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.sm}"
+    padding: 10px 12px
+  text-input-focused:
+    backgroundColor: "{colors.surface-field}"
+    textColor: "{colors.ink-deep}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.sm}"
+    padding: 10px 12px
+  select-violet:
+    backgroundColor: "{colors.accent-violet-deep}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.md}"
+    padding: 8px 16px
+  chip-lime-keyword:
+    backgroundColor: "{colors.accent-lime}"
+    textColor: "{colors.ink-deep}"
+    typography: "{typography.display-medium}"
+    rounded: "{rounded.xs}"
+    padding: 0 12px
+  chip-stale:
+    backgroundColor: "{colors.surface-night}"
+    textColor: "{colors.stale}"
+    typography: "{typography.display-medium}"
+    rounded: "{rounded.xs}"
+    padding: 0 12px
+  chip-attention:
+    backgroundColor: "{colors.accent-pink}"
+    textColor: "{colors.ink-deep}"
+    typography: "{typography.micro-cap}"
+    rounded: "{rounded.xs}"
+    padding: 2px 6px
+  pill-neutral-dark:
+    backgroundColor: "{colors.surface-night}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.caption}"
+    rounded: "{rounded.xs}"
+    padding: 4px 8px
+  banner-danger:
+    backgroundColor: "{colors.danger}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.body-strong}"
+    rounded: "{rounded.md}"
+    padding: 12px 16px
+  notice-attention:
+    backgroundColor: "{colors.accent-pink}"
+    textColor: "{colors.ink-deep}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.md}"
+    padding: 12px 16px
+  card-panel:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.xl}"
+    padding: 24px
+  card-panel-stale:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.stale}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.xl}"
+    padding: 24px
+  link-on-dark:
+    backgroundColor: "{colors.surface-canvas-dark}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.xs}"
+    padding: 0px
+  divider:
+    backgroundColor: "{colors.hairline-violet}"
+    height: 1px
+  focus-ring:
+    backgroundColor: "{colors.ring-focus}"
+    size: 2px
+---
+
+## Overview
+
+The G6 panel is an operate surface. Four students check the alarm central on a phone held in one hand at the lab bench, under fluorescent light or at home at night, and on a PC during the 10/12 demo while the professor watches. That scene sets the rules: one dark canvas on every screen, so the alarm red and the lime state chip carry across a room and nothing glares at night; short, dense copy that reads like a console log; and every state written as words, never shown only as color.
+
+The language comes from a Sentry-inspired marketing system (kept in git history, commit `0e98915`) and keeps its recognizable atoms: the midnight-violet canvas, night panels with violet hairlines, white inverted buttons with uppercase caps and a 0.2px tracking lift, Rubik for every role, and the electric-lime keyword chip. The adaptation turns marketing devices into operating signals: the lime chip marks the one word to read first, hot pink marks attention, and a new red marks the two emergencies.
+
+**Key Characteristics:**
+- One polarity: the dark canvas (`{colors.surface-canvas-dark}`) on every screen, chosen by the group. There is no light page.
+- The central's state leads the Estado screen (the phone's first tab, the PC's left column) as a sentence ("Central **armada**"), with the state word in the lime chip.
+- Color is a signal, never decoration: lime is the word to read first, pink is attention, red is emergency, grey is stale.
+- Midnight panels (`{colors.primary}`) with a 1px `{colors.hairline-violet}` border hold related content; depth is fill and hairline, never shadow.
+- One primary action per screen, always `button-inverted` (white fill, ink caps).
+- Self-hosted fonts and no external requests: the panel works on localhost or through a tunnel, with no CDN.
+
+### Left out of the app
+
+From the source system, the app drops:
+- **Sticker mascots**: no illustration layer at all. The panel shows the house's real zones and states instead.
+- **Starfield hero texture**: the canvas is flat `{colors.surface-canvas-dark}`.
+- **Lime squiggly footer divider**: there is no marketing footer; separators are the 1px `divider`.
+- **The light canvas** (pricing, contact and docs pages) with its nav, footer, pricing cards and light-only pieces: the near-black `button-primary` (on the dark canvas the primary action is the white `button-inverted`), `ink`, `accent-violet`, `surface-press-stronger`, `hairline-cloud` and `hairline-cool`. The white of the light canvas survives only as `{colors.surface-field}`, the fill of text inputs.
+- **Marketing type**: `display-hero` (88px), `display-large` (60px), `body-lg` (2.0 leading), `heading-xl`, `heading-lg`, and `code` and `code-strong` at 16px.
+- **The eyebrow above headings**: banned in the app. The heading carries its own weight.
+- **The glow halo around the CTA**, tilted window-chrome mocks, and the 10px and 18px radii.
+
+## Colors
+
+### Brand & Accent
+- **Midnight Violet** (`{colors.primary}`, `#150f23`): the brand's deepest tone. In the app it fills the panels, the source's "strongest dark cards". It is never a button fill here: on the dark canvas the primary action is white.
+- **Electric Lime** (`{colors.accent-lime}`, `#c2ef4e`): the keyword chip, one per viewport: the product name on the login, the central's state word on the panel. Ink on lime measures 12.90:1. Never a button, never body text.
+- **Hot Pink** (`{colors.accent-pink}`, `#fa7faa`): attention that is not an emergency (see State colors).
+- **Mid Violet** (`{colors.accent-violet-mid}`, `#79628c`): the active tab and the selected filter. White on it measures 5.33:1.
+- **Deep Violet** (`{colors.accent-violet-deep}`, `#422082`): select fills for the history and statistics filters.
+
+### Surface
+- **Dark Canvas** (`{colors.surface-canvas-dark}`, `#1f1633`): the background of every screen.
+- **Night** (`{colors.surface-night}`, `#150f23`): the tab bar, pills and the stale chip. Same value as `primary`, as in the source.
+- **Field** (`{colors.surface-field}`, `#ffffff`): text-input fill.
+- **Press Light** (`{colors.surface-press-light}`, `#f0f0f0`): the hovered or pressed inverted button.
+- **Hairline Violet** (`{colors.hairline-violet}`, `#362d59`): 1px panel borders and dividers.
+
+### Text
+- **On Primary** (`{colors.on-primary}`, `#ffffff`): text on dark, and the fill of the inverted button.
+- **Ink Deep** (`{colors.ink-deep}`, `#1f1633`): text on white, lime and pink fills.
+- **On Dark Muted** (`{colors.on-dark-muted}`, `#bdb8c0`): secondary text, labels and inactive tabs.
+- **On Dark Faint** (`{colors.on-dark-faint}`, `#3f3849`): ghost and disabled button fills. Never text.
+- **Ink Press** (`{colors.ink-press}`, `#1a1a1a`): text of the pressed inverted button.
+
+### State colors
+- **Danger red** (`{colors.danger}`, `#e0242f`), new in the app: only two situations, the alarm triggered (`disparo`) and the central offline (`fora do ar`: no message from the ESP32 for more than 50 s). Always a full-width `banner-danger`, red fill with white text (4.71:1). The fill stands out from the canvas at 3.66:1, which is enough for a shape and not enough for text, so red never colors text on the canvas. It never marks a login error, a validation message or decoration: two emergencies, one color.
+- **Pink for attention**: entry delay running (`atraso`), a zone degraded (DEG) or in fault, test mode (TESTE), a login error, a refused or expired command. Always a fill with ink text (7.11:1): `chip-attention` for short labels, `notice-attention` for sentences. Pink measures 7.11:1 on the canvas but stays off body-size text: in this system it is a fill, and a pink sentence would compete with the chips.
+- **Stale grey** (`{colors.stale}`, `#8c8699`), new in the app: data older than 50 s, the backend's online limit. The panel's text switches to stale grey (4.90:1 on the canvas, 5.32:1 on night), the lime chip loses its fill (`chip-stale`), and the age is written next to it ("atualizado há 73 s"). Grey is never the only cue.
+- **Polarity rule**: red fills carry white text; pink and lime fills carry ink text. The flip keeps red and pink apart for color-blind readers, since the two measure only 1.95:1 against each other.
+
+### Focus
+- **Focus Ring** (`{colors.ring-focus}`, `#9dc1f5`): a 2px keyboard-focus outline with a 2px offset on every interactive element. The only blue in the system.
+
+### Measured contrast
+
+| Foreground on background | Ratio | Use |
+| --- | --- | --- |
+| `on-primary` on `surface-canvas-dark` | 17.20:1 | body text |
+| `on-dark-muted` on `surface-canvas-dark` | 8.83:1 | secondary text |
+| `on-dark-muted` on `surface-night` | 9.59:1 | inactive tabs, panel captions |
+| `accent-pink` on `surface-canvas-dark` | 7.11:1 | (fill only, see above) |
+| `ink-deep` on `accent-pink` | 7.11:1 | chips and notices |
+| `ink-deep` on `accent-lime` | 12.90:1 | keyword chip |
+| `on-primary` on `danger` | 4.71:1 | danger banner text |
+| `danger` on `surface-canvas-dark` | 3.66:1 | banner shape against the canvas |
+| `stale` on `surface-canvas-dark` | 4.90:1 | stale text |
+| `stale` on `surface-night` | 5.32:1 | stale text in panels |
+| `on-primary` on `accent-violet-mid` | 5.33:1 | active tab |
+| `on-dark-muted` on `on-dark-faint` | 5.76:1 | disabled button |
+| `ring-focus` on `surface-canvas-dark` | 9.32:1 | focus ring |
+
+## Typography
+
+### Font Family
+
+Rubik is the only UI face, self-hosted from `app/fontes/` under the SIL Open Font License, so the panel makes no request to another site. The source's proprietary display face is replaced by Rubik 700, its documented fallback. Data (`cmd_id`, `event_id`, times) uses the system monospace stack `Monaco, Menlo, Ubuntu Mono, monospace`; nothing else does.
+
+### Hierarchy
+
+| Token | Size | Weight | Line Height | Letter Spacing | Use |
+| --- | --- | --- | --- | --- | --- |
+| `{typography.display-medium}` | 40px | 700 | 1.1 | -0.02em | Login title; the central's state sentence |
+| `{typography.heading-md}` | 24px | 600 | 1.25 | 0 | Screen titles |
+| `{typography.heading-sm}` | 20px | 600 | 1.25 | 0 | Panel titles, the wordmark in the header |
+| `{typography.body-strong}` | 16px | 600 | 1.5 | 0 | Banner text, emphasized values |
+| `{typography.body-md}` | 16px | 500 | 1.5 | 0 | Default UI text, field labels, table cells |
+| `{typography.label-md}` | 14px | 500 | 1.29 | 0 | Tabs and filters, sentence case |
+| `{typography.button-cap}` | 14px | 700 | 1.14 | 0.2px | Button labels, uppercase |
+| `{typography.button-cap-light}` | 14px | 500 | 1.29 | 0.2px | Light button labels, uppercase |
+| `{typography.caption}` | 14px | 400 | 1.43 | 0 | Helper text, data age, fine print |
+| `{typography.micro-cap}` | 10px | 600 | 1.8 | 0.25px | Chip labels, uppercase |
+| `{typography.code-sm}` | 14px | 400 | 1.43 | 0 | IDs and times |
+
+### Principles
+- **Functional leading only**: 1.5 on body text, tighter on headings. The marketing 2.0 leading is gone.
+- **Caps with tracking on buttons**: `button-cap` and `button-cap-light` are uppercase with a 0.2px lift. Everything else is sentence case, tabs included.
+- **No eyebrow above headings.**
+- **Tabular figures**: counters and times use tabular numerals so they do not jitter as they update. Only there: Rubik's tabular set also widens parentheses (20.5px against 11.6px for "()" at 16px), so prose keeps proportional figures.
+
+## Layout
+
+### Spacing System
+- **Base unit**: 8px.
+- **Tokens**: `{spacing.xxs}` 2px · `{spacing.xs}` 4px · `{spacing.sm}` 8px · `{spacing.md}` 12px · `{spacing.lg}` 16px · `{spacing.xl}` 24px · `{spacing.xxl}` 32px.
+- **Panel padding**: `{spacing.lg}` on the phone, `{spacing.xl}` on the PC.
+- **Fields**: `{spacing.sm}` between a label and its field, `{spacing.lg}` between fields.
+
+### Grid & Container
+- One breakpoint, 800px (issue #28).
+- **Phone (under 800px)**: one column with 16px side padding. The tab bar (Estado, Histórico, Números, Agente) is fixed at the bottom, within reach of the thumb, padded by the safe-area inset.
+- **PC (800px and up)**: two columns in a 1152px container with 24px gaps: status and commands on the left (up to 400px), the selected tab on the right, with the tabs on top of it. The Estado tab hides because the status never leaves the screen.
+- **Login**: one 400px column, centered across and anchored 20vh from the top, fields directly on the canvas, no panel around them. It never re-centers: a notice that appears pushes only the button and the note down, so the fields stay under the thumb.
+
+### Whitespace Philosophy
+Dense, like a log. Related items sit 8px apart, groups 24px apart, and a heading always has more space above it than below it.
+
+## Elevation & Depth
+
+| Level | Treatment | Use |
+| --- | --- | --- |
+| 0 | Flat `{colors.surface-canvas-dark}` | Every screen |
+| 1 | `#150f23` fill (`{colors.primary}` on panels, `{colors.surface-night}` on the tab bar) and a 1px `{colors.hairline-violet}` border | Panels, the tab bar |
+
+No shadows on the dark canvas: elevation is declared once, by fill and hairline. The source's decorative depth (starfield, mascots, glow halo) is left out.
+
+## Shapes
+
+### Border Radius Scale
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `{rounded.xs}` | 4px | Chips and pills |
+| `{rounded.sm}` | 6px | Text inputs |
+| `{rounded.md}` | 8px | Buttons, banners, notices, selects |
+| `{rounded.xl}` | 12px | Panels, tabs, ghost buttons |
+| `{rounded.full}` | 9999px | Round controls (the microphone button, #35) |
+
+## Components
+
+> The source documented no hover states. The app adds hover, focus-visible, disabled and busy states to every control.
+
+### Buttons
+
+**`button-inverted`**: the single primary action on a screen (ENTRAR, ARMAR, DESARMAR, CONFIRMAR). White fill, ink `button-cap` label, `{rounded.md}`, at least 48px tall, so it never reads as a third white field next to the 46px inputs. Hover (on devices with a mouse) and press swap to `button-inverted-pressed`.
+
+**`button-ghost-on-dark`**: secondary actions (SAIR, CANCELAR). Faint fill, white caps, `{rounded.xl}`, at least 44px tall.
+
+**`button-disabled`**: faint fill and muted caps (5.76:1). A busy button keeps its colors and changes its label ("ENTRANDO…").
+
+### Navigation
+
+**`nav-tab`**, **`nav-tab-pressed`** and **`nav-tab-active`**: text tabs in sentence case (`label-md`). Inactive: muted text, on the night tab bar on the phone and straight on the canvas on the PC. Pressed: faint fill and white text. Active: mid-violet fill and white text, marked with `aria-current="page"`. On the PC the active tab names the screen, so the screen's own title is kept only for screen readers.
+
+### Panels and messages
+
+**`card-panel`**: `{colors.primary}` fill, 1px hairline border, `{rounded.xl}`, 16px padding on the phone and 24px on the PC. Panels are never nested.
+
+**`card-panel-stale`**: the same panel with stale-grey text, when its data is older than 50 s.
+
+**`banner-danger`**: full-width red banner with white `body-strong` text, for `disparo` and `fora do ar` only. It stays until the condition ends.
+
+**`notice-attention`**: pink fill and ink text, for a sentence that needs attention (a login error, a refused command). Announced with `role="alert"`.
+
+**`chip-attention`**: pink `micro-cap` label (TESTE, DEG, FALHA, ATRASO).
+
+**`chip-lime-keyword`** and **`chip-stale`**: the keyword chip inside a display heading, and its grey form for stale data. The chip fills the display type's line box: no vertical padding, 12px on the sides.
+
+**`pill-neutral-dark`**: small night pill for metadata (data age, origin of a command).
+
+**`divider`**: a 1px `{colors.hairline-violet}` rule.
+
+**`focus-ring`**: the 2px `{colors.ring-focus}` outline, offset 2px from the element.
+
+### Inputs
+
+**`text-input`**: white field, ink text, `{rounded.sm}`, at least 44px tall, with a transparent 1px border so forced-colors mode still draws a frame. Focus adds an inset shadow of `{colors.ink-press}` at 15% (`0 2px 10px inset`) and the `focus-ring`.
+
+**`select-violet`**: deep-violet select for filters.
+
+**`link-on-dark`**: white and underlined; the underline is the whole affordance.
+
+### Browser surfaces
+
+Text selection in mid violet with white text, a dark caret in fields, thin violet scrollbars, autofilled fields kept white, and `color-scheme: dark` for native controls.
+
+## Do's and Don'ts
+
+### Do
+- Lead the Estado screen with the central's state written as a sentence, the state word in the lime chip.
+- Keep `{colors.accent-lime}` to one element per viewport.
+- Use `{colors.danger}` only for `disparo` and `fora do ar`, as a full-width `banner-danger` with white text.
+- Use pink fills with ink text for attention: delay, DEG, fault, TESTE, login errors, refused commands.
+- Show the age of every live reading, and switch to stale grey past 50 s.
+- Write every state in words; color only reinforces it.
+- Give each screen one `button-inverted`; everything else is ghost or text.
+- Keep touch targets at 44px or more.
+
+### Don't
+- Don't use red for errors, validation or decoration; that is pink's job.
+- Don't put an eyebrow above a heading.
+- Don't add accent colors beyond lime and pink; red and grey are state signals, not accents.
+- Don't put body text in lime or pink.
+- Don't add shadows to panels, and don't nest panels.
+- Don't use monospace for anything but data (IDs, times, counts).
+- Don't stand emoji or Unicode glyphs in for icons: draw SVG in one stroke weight, or use words.
+- Don't load fonts, scripts or styles from another site.
+
+## Responsive Behavior
+
+### Breakpoints
+
+| Name | Width | Key Changes |
+| --- | --- | --- |
+| Phone | under 800px | One column, tab bar fixed at the bottom, 16px panel padding |
+| PC | 800px and up | Two columns (status left, tabs and the selected screen right), 24px panel padding |
+
+### Touch Targets
+- Buttons, tabs and fields are at least 44px tall at every width.
+- The bottom tab bar adds `env(safe-area-inset-bottom)` so it clears the iPhone home indicator.
+
+### Collapsing Strategy
+- The status column and the selected screen stack into one column under 800px, and the tab bar moves to the bottom.
+- Tables (history, statistics) become lists on the phone instead of scrolling sideways.
+
+## Iteration Guide
+
+1. Focus on one component at a time; extend the system, don't rebuild it.
+2. Reference tokens by name (`{colors.danger}`, `card-panel-stale`). The CSS variables in `app/estilo.css` carry the same names.
+3. Run `npx @google/design.md lint DESIGN.md` after edits.
+4. New states are new component entries (`-pressed`, `-stale`, `-disabled`), not prose buried in a paragraph.
+5. Keep `{colors.accent-lime}` scarce: one per viewport.
+6. Before adding a color, try saying the state in words.
