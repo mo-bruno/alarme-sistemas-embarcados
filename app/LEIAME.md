@@ -13,7 +13,22 @@ O painel mostra o estado da central, guarda e mostra o histórico e pede armar e
    ```
 
 2. No PC, abra `http://localhost:8000` e entre com um usuário do `G6_USUARIOS` do `.env` do backend (o hash sai de `python3 -m g6.auth`). A senha nunca fica no repositório.
-3. No celular, hoje: mesmo Wi-Fi do PC e `http://IP-DO-PC:8000` (por isso o `--host 0.0.0.0` acima). Assim o painel abre, mas **sem o microfone**: o Chrome só libera o microfone em `localhost` ou em https. O endereço https do túnel (#29) é o caminho futuro, e com ele a voz funciona no celular.
+3. No celular, pelo túnel (https): instale o [`cloudflared`](https://developers.cloudflare.com/tunnel/downloads/) e, com o backend rodando, em outro terminal:
+
+   ```bash
+   cloudflared tunnel --url http://localhost:8000
+   ```
+
+   Ele imprime um endereço `https://….trycloudflare.com`: abra-o no celular e entre com o mesmo login. Não precisa de conta, e o celular pode estar no 4G. Com https o Chrome libera o **microfone**, e a voz do agente funciona. O endereço **muda toda vez** que o túnel liga: abra o túnel no dia e mande o endereço no grupo. Fechar o `cloudflared` encerra o acesso. Se o backend só precisa do túnel, use `--host 127.0.0.1` no passo 1: assim a porta não fica aberta para a rede.
+
+   Alternativa sem o túnel: mesmo Wi-Fi do PC e `http://IP-DO-PC:8000` (por isso o `--host 0.0.0.0` do passo 1). O painel abre, mas **sem o microfone**: o Chrome só libera o microfone em `localhost` ou em https.
+
+### Cuidados com o túnel
+
+- Quem tem o endereço vê a tela de login e a rota `/api/saude`; o resto de `/api` pede o token. O login não limita tentativas: no `G6_USUARIOS`, use uma frase longa, de quatro palavras ou mais (o `python3 -m g6.auth` aceita 8 caracteres, e isso é pouco), nunca a senha de teste, e não divulgue o endereço.
+- Para pedir também um código por e-mail antes da tela de login, ligue o túnel com `--allowed-mail seu@email.com` (pode repetir; `cloudflared` 2026.9.2 ou mais novo). A Cloudflare manda um PIN de uso único para esses e-mails, e só depois o pedido chega ao painel. Só funciona em navegador, não em `curl`. Ainda não foi testado com o painel e uma caixa de e-mail de verdade.
+- É um túnel de teste: a Cloudflare não garante que fique no ar, e ele serve só para teste e demonstração. Se existir um `~/.cloudflared/config.yml` (de um túnel antigo), o `cloudflared` pode ignorar o `--url`: renomeie o arquivo.
+- O alarme não depende do túnel: se ele cair, o FPGA continua decidindo, e o e-mail e o WhatsApp do backend seguem valendo.
 
 ## Telas
 
@@ -46,7 +61,7 @@ O agente é um modelo de linguagem: o **Claude Haiku 5.5** pela API da Anthropic
 
 Sem `G6_LLM_URL` ou `G6_LLM_MODELO`, o backend responde 503 e o app mostra o aviso "Agente desligado: falta G6_LLM_URL ou G6_LLM_MODELO no .env. A sua pergunta continua na caixa." e a pergunta fica na caixa. Se o modelo não responde (502), o aviso pede para tentar de novo. O resto do painel não depende do agente.
 
-O agente foi testado só com um modelo falso: falta o teste com o modelo de verdade (#27) e a voz no celular, pelo túnel (#29).
+O agente foi testado só com um modelo falso: falta o teste com o modelo de verdade (#27). O túnel foi testado pelo PC, com o login e as telas pelo endereço https; falta abri-lo num celular de verdade, no 4G, e falar com o microfone (#29).
 
 ## Testar sem a placa
 

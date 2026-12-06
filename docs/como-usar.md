@@ -104,6 +104,18 @@ O roteiro é o mesmo da zona 1: subir a chave, armar, acionar um sensor, desarma
 
 No fim, subam as quatro chaves juntas, armem e acionem qualquer sensor. O display mostra o número da zona que disparou primeiro.
 
+## O painel no celular
+
+O painel mostra o estado do alarme, o histórico e pede armar e desarmar, mas quem decide é a Basys: sem o painel, o alarme funciona igual. No dia da apresentação:
+
+1.  No notebook do backend, deixem o backend rodando e, em outro terminal, liguem o túnel: `cloudflared tunnel --url http://localhost:8000`.
+
+2.  O terminal imprime um endereço que começa com `https://` e termina em `.trycloudflare.com`. Ele muda toda vez que o túnel liga: mandem o endereço no grupo.
+
+3.  No celular, abram o endereço e entrem com o usuário e a senha do grupo. O celular pode estar no 4G ou no Wi-Fi, e o microfone do agente só funciona por esse endereço https.
+
+Se o túnel cair ou o endereço não abrir, ligue o túnel de novo e mande o endereço novo. Para encerrar o acesso, feche o terminal do túnel. A instalação e os cuidados estão em [`app/LEIAME.md`](../app/LEIAME.md).
+
 ## Se não acontecer o que está escrito
 
 | O que aconteceu                                    | Por quê                                                                                                                             | O que fazer                                                                                                                   |
