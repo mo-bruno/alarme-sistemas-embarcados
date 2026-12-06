@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#1f1633">
+  <title>Alarme G6</title>
+  <link rel="preload" href="fontes/rubik-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="estilo.css">
+  <script type="module" src="api.js"></script>
+</head>
+<body>
+  <main id="login" class="login">
+    <form id="form-login" class="login-form" method="post" novalidate>
+      <h1 class="login-titulo">Alarme <span class="chip-lima">G6</span></h1>
+      <p class="login-casa">Painel da central: hall, sala, quarto e escritório, com dois sensores em cada.</p>
+      <div class="campo">
+        <label for="usuario">Usuário</label>
+        <input id="usuario" name="usuario" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+      </div>
+      <div class="campo">
+        <label for="senha">Senha</label>
+        <input id="senha" name="senha" type="password" autocomplete="current-password" required>
+      </div>
+      <p id="login-aviso" class="aviso" role="alert"></p>
+      <noscript><p class="aviso">O painel precisa de JavaScript. Ative no navegador e recarregue a página.</p></noscript>
+      <button type="submit" class="botao-principal">Entrar</button>
+    </form>
+    <p class="login-nota">A Basys decide o alarme sozinha, mesmo sem internet. Este painel só observa e pede.</p>
+  </main>
+
+  <header id="topo" class="topo" hidden>
+    <h1 class="marca" tabindex="-1">Alarme G6</h1>
+    <div class="sessao">
+      <span id="usuario-atual" class="sessao-nome"></span>
+      <button type="button" id="sair" class="botao-secundario">Sair</button>
+    </div>
+  </header>
+
+  <main id="painel" class="painel" hidden>
+    <section id="tela-estado" class="tela" aria-labelledby="titulo-estado">
+      <h2 id="titulo-estado" class="tela-titulo">Estado</h2>
+      <p class="vazio">Em construção (#30): a central, as 4 zonas e a conexão, lidas a cada 2 s.</p>
+      <h3 class="tela-subtitulo">Armar e desarmar</h3>
+      <p class="vazio">Em construção (#31): os comandos, pendentes até a central responder.</p>
+    </section>
+
+    <nav class="abas" aria-label="Telas do painel">
+      <a href="#estado" data-aba="estado">Estado</a>
+      <a href="#historico" data-aba="historico">Histórico</a>
+      <a href="#numeros" data-aba="numeros">Números</a>
+      <a href="#agente" data-aba="agente">Agente</a>
+    </nav>
+
+    <section id="tela-historico" class="tela" aria-labelledby="titulo-historico">
+      <h2 id="titulo-historico" class="tela-titulo">Histórico</h2>
+      <p class="vazio">Em construção (#32): os eventos dos últimos dias, com a zona, o motivo e a marca de teste.</p>
+    </section>
+
+    <section id="tela-numeros" class="tela" aria-labelledby="titulo-numeros">
+      <h2 id="titulo-numeros" class="tela-titulo">Números</h2>
+      <p class="vazio">Em construção (#33): disparos, degradados e tempo em falha, por zona e por período.</p>
+    </section>
+
+    <section id="tela-agente" class="tela" aria-labelledby="titulo-agente">
+      <h2 id="titulo-agente" class="tela-titulo">Agente</h2>
+      <p class="vazio">Em construção (#34 e #35): perguntas por texto e por voz, com a proposta de comando.</p>
+    </section>
+  </main>
+</body>
+</html>

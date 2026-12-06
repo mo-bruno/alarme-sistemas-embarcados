@@ -2,18 +2,21 @@
 
 Tudo em /api exige o token do login, menos /api/saude e /api/login.
 O app (painel no celular ou no PC) so conversa com esta API: nunca com o Adafruit IO direto.
+O proprio backend serve o app (a pasta app/ na raiz do repositorio) em /.
 """
 import asyncio
 import json
 import time
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from starlette.applications import Starlette
 from starlette.concurrency import run_in_threadpool
 from starlette.middleware import Middleware
 from starlette.middleware.cors import CORSMiddleware
 from starlette.responses import JSONResponse
-from starlette.routing import Route
+from starlette.routing import Mount, Route
+from starlette.staticfiles import StaticFiles
 
 from . import estatisticas
 from .adafruit import ClienteMqtt, recupera_historico
@@ -26,6 +29,7 @@ from .comandos import Comandos, publica_rest
 from .config import Config, hora_local
 
 VERSAO = "0.1"
+PASTA_APP = Path(__file__).resolve().parents[2] / "app"
 
 
 def estado_atual(banco, cfg, agora, mqtt_conectado=None):
@@ -76,7 +80,8 @@ def _sim(valor):
     return str(valor).lower() in ("1", "true", "sim", "s")
 
 
-def cria_app(cfg=None, banco=None, publica=None, post_llm=None, alertas=None, iniciar=True, agora=time.time):
+def cria_app(cfg=None, banco=None, publica=None, post_llm=None, alertas=None, iniciar=True, agora=time.time,
+             pasta_app=PASTA_APP):
     cfg = cfg or Config.do_ambiente()
     banco = banco or Banco(cfg.banco)
     alertas = alertas or Alertas(cfg)
@@ -248,19 +253,23 @@ def cria_app(cfg=None, banco=None, publica=None, post_llm=None, alertas=None, in
         if iniciar:
             mqtt.para()
 
+    rotas = [
+        Route("/api/saude", saude, methods=["GET"]),
+        Route("/api/login", login, methods=["POST"]),
+        Route("/api/estado", estado, methods=["GET"]),
+        Route("/api/eventos", eventos, methods=["GET"]),
+        Route("/api/incidentes", incidentes, methods=["GET"]),
+        Route("/api/estatisticas", estat, methods=["GET"]),
+        Route("/api/comandos", novo_comando, methods=["POST"]),
+        Route("/api/comandos", lista_comandos, methods=["GET"]),
+        Route("/api/comandos/{cmd_id}", ve_comando, methods=["GET"]),
+        Route("/api/agente", pergunta, methods=["POST"]),
+    ]
+    if Path(pasta_app).is_dir():                    # o app fica em /, depois das rotas da API
+        rotas.append(Mount("/", app=StaticFiles(directory=pasta_app, html=True)))
+
     app = Starlette(
-        routes=[
-            Route("/api/saude", saude, methods=["GET"]),
-            Route("/api/login", login, methods=["POST"]),
-            Route("/api/estado", estado, methods=["GET"]),
-            Route("/api/eventos", eventos, methods=["GET"]),
-            Route("/api/incidentes", incidentes, methods=["GET"]),
-            Route("/api/estatisticas", estat, methods=["GET"]),
-            Route("/api/comandos", novo_comando, methods=["POST"]),
-            Route("/api/comandos", lista_comandos, methods=["GET"]),
-            Route("/api/comandos/{cmd_id}", ve_comando, methods=["GET"]),
-            Route("/api/agente", pergunta, methods=["POST"]),
-        ],
+        routes=rotas,
         middleware=[Middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])],
         lifespan=ciclo,
     )
