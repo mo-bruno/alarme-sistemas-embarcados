@@ -717,7 +717,8 @@ input {
 
 /* ---------------------------------------------------------------- historico */
 
-.historico .aviso {
+.historico .aviso,
+.numeros .aviso {
   margin-bottom: var(--spacing-md);
 }
 
@@ -835,7 +836,8 @@ input {
   display: none;
 }
 
-.hist-lista {
+.hist-lista,
+.num-lista {
   container-type: inline-size;
   border: 1px solid var(--hairline-violet);
   border-radius: var(--rounded-xl);
@@ -843,19 +845,22 @@ input {
   overflow: hidden;
 }
 
-.hist-tabela {
+.hist-tabela,
+.num-tabela {
   width: 100%;
   border-collapse: collapse;
 }
 
-.hist-tabela th {
+.hist-tabela th,
+.num-tabela th {
   padding: var(--spacing-md) var(--spacing-sm);
   color: var(--on-dark-muted);
   font: var(--label-md);
   text-align: left;
 }
 
-.hist-tabela td {
+.hist-tabela td,
+.num-tabela td {
   padding: var(--spacing-md) var(--spacing-sm);
   border-top: 1px solid var(--hairline-violet);
   vertical-align: baseline;
@@ -870,12 +875,16 @@ input {
 .hist-tabela th:nth-child(6) { width: 13%; }
 
 .hist-tabela th:first-child,
-.hist-tabela td:first-child {
+.hist-tabela td:first-child,
+.num-tabela th:first-child,
+.num-tabela td:first-child {
   padding-left: var(--spacing-lg);
 }
 
 .hist-tabela th:last-child,
-.hist-tabela td:last-child {
+.hist-tabela td:last-child,
+.num-tabela th:last-child,
+.num-tabela td:last-child {
   padding-right: var(--spacing-lg);
 }
 
@@ -907,7 +916,8 @@ input {
    de duas linhas por evento. Linha 1: hora, marcas (encostadas na direita) e o evento, que cai para
    a linha de baixo quando nao cabe ao lado. Depois do ::after, que quebra a linha: zona, estado e motivo. */
 @container (max-width: 40rem) {
-  .hist-tabela thead {
+  .hist-tabela thead,
+  .num-tabela thead {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -916,7 +926,9 @@ input {
   }
 
   .hist-tabela,
-  .hist-tabela tbody {
+  .hist-tabela tbody,
+  .num-tabela,
+  .num-tabela tbody {
     display: block;
   }
 
@@ -928,7 +940,8 @@ input {
     padding: var(--spacing-md) var(--spacing-lg);
   }
 
-  .hist-tabela tbody tr + tr {
+  .hist-tabela tbody tr + tr,
+  .num-tabela tbody tr + tr {
     border-top: 1px solid var(--hairline-violet);
   }
 
@@ -960,6 +973,136 @@ input {
   .hist-tabela .hist-estado,
   .hist-tabela .hist-motivo {
     order: 4;
+  }
+}
+
+/* ---------------------------------------------------------------- numeros */
+
+.filtros-numeros .botao-secundario {
+  grid-column: 1 / -1;
+}
+
+.filtros-numeros input {
+  min-width: 0;
+}
+
+@media (min-width: 800px) {
+  .filtros-numeros {
+    grid-template-columns: repeat(2, minmax(0, 12rem)) auto;
+    align-items: end;
+  }
+
+  .filtros-numeros .botao-secundario {
+    grid-column: auto;
+    justify-self: start;
+  }
+}
+
+.num-contexto {
+  margin-bottom: var(--spacing-md);
+  color: var(--on-dark-muted);
+  font: var(--caption);
+}
+
+.num-frase {
+  max-width: 65ch;
+  font-weight: 400;
+}
+
+.num-frase + .num-frase {
+  margin-top: var(--spacing-xs);
+}
+
+.num-frase strong {
+  font: var(--body-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.num-tabela .num-n {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* oito colunas na coluna da direita do PC (cerca de 680 px): bordas laterais mais estreitas que as do historico */
+.num-tabela th,
+.num-tabela td {
+  padding-right: var(--spacing-xs);
+  padding-left: var(--spacing-xs);
+}
+
+.num-tabela th:first-child,
+.num-tabela td:first-child {
+  padding-left: var(--spacing-md);
+}
+
+.num-tabela th:last-child,
+.num-tabela td:last-child {
+  padding-right: var(--spacing-md);
+}
+
+.num-tabela th.num-n {
+  vertical-align: bottom;
+}
+
+.num-zona {
+  font: var(--body-strong);
+  white-space: nowrap;
+}
+
+.num-tempo {
+  white-space: nowrap;
+}
+
+/* so na tabela (a lista estreita zera o padding): o cabecalho "% degra-dados" nao pode colar em "Falhas" */
+@container (min-width: 40.01rem) {
+  .num-tabela th:nth-child(6),
+  .num-tabela td:nth-child(6) {
+    padding-left: var(--spacing-md);
+  }
+}
+
+/* a lista estreita: zona na primeira linha e os sete numeros em duas colunas, cada um com o seu nome,
+   que o cabecalho (so para leitor de tela) deixa de mostrar. O nome vem de data-rotulo e e escondido do leitor.
+   O tempo em falha, que pode ter varias horas, ganha a ultima linha inteira. */
+@container (max-width: 40rem) {
+  .num-tabela tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-xs) var(--spacing-md);
+    padding: var(--spacing-md);
+  }
+
+  .num-tabela td,
+  .num-tabela td:first-child,
+  .num-tabela td:last-child {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--spacing-sm);
+    padding: 0;
+    border: 0;
+  }
+
+  .num-tabela td::before {
+    content: attr(data-rotulo);
+    content: attr(data-rotulo) / "";
+    color: var(--on-dark-muted);
+    font: var(--caption);
+    text-align: left;
+  }
+
+  .num-tabela .num-zona {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+
+  .num-tabela .num-tempo {
+    grid-column: 1 / -1;
+    order: 1;
+  }
+
+  .num-tabela .num-zona::before {
+    content: none;
   }
 }
 

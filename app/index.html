@@ -214,9 +214,68 @@
       <script type="module" src="historico.js"></script>
     </section>
 
-    <section id="tela-numeros" class="tela" aria-labelledby="titulo-numeros">
+    <section id="tela-numeros" class="tela numeros" aria-labelledby="titulo-numeros">
       <h2 id="titulo-numeros" class="tela-titulo">Números</h2>
-      <p class="vazio">Em construção (#33): disparos, degradados e tempo em falha, por zona e por período.</p>
+
+      <form id="num-filtros" class="filtros filtros-numeros" method="post" novalidate>
+        <div class="filtro filtro-periodo">
+          <span id="num-rotulo-periodo" class="filtro-rotulo">Período</span>
+          <div class="periodo" role="group" aria-labelledby="num-rotulo-periodo">
+            <button type="button" class="botao-filtro" data-dias="1" aria-pressed="false">1 dia</button>
+            <button type="button" class="botao-filtro" data-dias="7" aria-pressed="true">7 dias</button>
+            <button type="button" class="botao-filtro" data-dias="30" aria-pressed="false">30 dias</button>
+          </div>
+        </div>
+        <div class="filtro campo">
+          <label for="num-desde" class="filtro-rotulo">De</label>
+          <input id="num-desde" name="desde" type="date">
+        </div>
+        <div class="filtro campo">
+          <label for="num-ate" class="filtro-rotulo">Até</label>
+          <input id="num-ate" name="ate" type="date">
+        </div>
+        <button type="submit" class="botao-secundario num-aplicar">Aplicar</button>
+      </form>
+
+      <p id="num-aviso" class="aviso" role="alert"></p>
+      <p id="num-vazio" class="vazio">Lendo os números…</p>
+      <div id="num-conteudo" hidden>
+        <p class="num-contexto"><span id="num-periodo"></span> Sem os eventos de teste.</p>
+        <p class="num-frase">Nesse período, a central disparou <strong id="num-disparos"></strong>.</p>
+        <p id="num-frase-proporcao" class="num-frase">Disparos em modo degradado: <strong id="num-proporcao"></strong>.</p>
+        <p id="num-sem-disparos" class="num-frase" hidden>Sem disparos para medir a proporção de degradados.</p>
+        <p class="num-frase">Zona mais degradada: <strong id="num-pior"></strong>.</p>
+
+        <h3 id="num-titulo-zonas" class="tela-subtitulo">Por zona</h3>
+        <div class="num-lista">
+          <table class="num-tabela" role="table" aria-labelledby="num-titulo-zonas">
+            <thead role="rowgroup">
+              <tr role="row"><th role="columnheader" scope="col">Zona</th><th role="columnheader" scope="col" class="num-n">Alarmes</th><th role="columnheader" scope="col" class="num-n">Confir&shy;mados</th><th role="columnheader" scope="col" class="num-n">Degra&shy;dados</th><th role="columnheader" scope="col" class="num-n">% degra&shy;dados</th><th role="columnheader" scope="col" class="num-n">Falhas</th><th role="columnheader" scope="col" class="num-n">Tempo em falha</th><th role="columnheader" scope="col" class="num-n">Isola&shy;mentos</th></tr>
+            </thead>
+            <tbody id="num-corpo" role="rowgroup"></tbody>
+          </table>
+        </div>
+        <template id="modelo-zona">
+          <tr role="row">
+            <td role="cell" class="num-zona"></td>
+            <td role="cell" class="num-n num-alarmes" data-rotulo="Alarmes"></td>
+            <td role="cell" class="num-n num-confirmados" data-rotulo="Confirmados"></td>
+            <td role="cell" class="num-n num-degradados" data-rotulo="Degradados"></td>
+            <td role="cell" class="num-n num-proporcao" data-rotulo="% degradados"></td>
+            <td role="cell" class="num-n num-falhas" data-rotulo="Falhas"></td>
+            <td role="cell" class="num-n num-tempo" data-rotulo="Tempo em falha"></td>
+            <td role="cell" class="num-n num-isolamentos" data-rotulo="Isolamentos"></td>
+          </tr>
+        </template>
+
+        <h3 class="tela-subtitulo">Conexão</h3>
+        <dl class="conexao">
+          <div><dt>Quedas</dt><dd id="num-quedas"></dd></div>
+          <div><dt>Tempo fora</dt><dd id="num-fora"></dd></div>
+          <div><dt>Reinícios da ESP32</dt><dd id="num-reinicios"></dd></div>
+        </dl>
+      </div>
+      <script type="module" src="estatisticas.js"></script>
     </section>
 
     <section id="tela-agente" class="tela" aria-labelledby="titulo-agente">
