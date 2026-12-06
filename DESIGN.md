@@ -250,7 +250,7 @@ components:
     backgroundColor: "{colors.danger}"
     textColor: "{colors.on-primary}"
     typography: "{typography.body-strong}"
-    rounded: "{rounded.md}"
+    rounded: 0px
     padding: 12px 16px
   banner-attention:
     backgroundColor: "{colors.accent-pink}"
@@ -339,7 +339,7 @@ From the source system, the app drops:
 - **Ink Press** (`{colors.ink-press}`, `#1a1a1a`): text of the pressed inverted button.
 
 ### State colors
-- **Danger red** (`{colors.danger}`, `#e0242f`), new in the app: only two situations, the alarm triggered (`disparo`) and the central offline (`fora do ar`: no news of the central for more than 50 s, either because the ESP32 went silent, as the backend reports, or because the panel itself cannot reach the backend). Always a full-width `banner-danger`, red fill with white text (4.71:1). The fill stands out from the canvas at 3.66:1, which is enough for a shape and not enough for text, so red never colors text on the canvas. It never marks a login error, a validation message or decoration: two emergencies, one color.
+- **Danger red** (`{colors.danger}`, `#e0242f`), new in the app: only two situations, the alarm triggered (`disparo`) and the central offline (`fora do ar`: no news of the central for more than 50 s, either because the ESP32 went silent, as the backend reports, or because the panel itself cannot reach the backend). Always a full-width `banner-danger`, red fill with white text (4.71:1), on every tab. The fill stands out from the canvas at 3.66:1, which is enough for a shape and not enough for text, so red never colors text on the canvas. It never marks a login error, a validation message or decoration: two emergencies, one color.
 - **Pink for attention**: entry delay running (`atraso`), a zone degraded (DEG) or in fault, test mode (TESTE), a login error, a refused or expired command, and the state word while the delay runs or the alarm is triggered (the red banner carries the emergency itself). Always a fill with ink text (7.11:1): `chip-attention` for short labels, `notice-attention` for sentences. Pink measures 7.11:1 on the canvas but stays off body-size text: in this system it is a fill, and a pink sentence would compete with the chips.
 - **Stale grey** (`{colors.stale}`, `#8c8699`), new in the app: data older than 50 s, the backend's online limit. The panel's text switches to stale grey (4.90:1 on the canvas, 5.32:1 on night), the lime chip loses its fill (`chip-stale`), and the age is written next to it ("atualizado há 73 s"). Grey is never the only cue.
 - **Polarity rule**: red fills carry white text; pink and lime fills carry ink text. The flip keeps red and pink apart for color-blind readers, since the two measure only 1.95:1 against each other.
@@ -405,6 +405,7 @@ Rubik is the only UI face, self-hosted from `app/fontes/` under the SIL Open Fon
 - One breakpoint, 800px (issue #28).
 - **Phone (under 800px)**: one column with 16px side padding. The tab bar (Estado, Histórico, Números, Agente) is fixed at the bottom, within reach of the thumb, padded by the safe-area inset.
 - **PC (800px and up)**: two columns in a 1152px container with 24px gaps: status and commands on the left (up to 400px), the selected tab on the right, with the tabs on top of it. The Estado tab hides because the status never leaves the screen.
+- **Emergency banners**: one sticky strip right below the header, full width on both layouts, above the two columns on the PC and above whichever tab is open on the phone.
 - **Login**: one 400px column, centered across and anchored 20vh from the top, fields directly on the canvas, no panel around them. It never re-centers: a notice that appears pushes only the button and the note down, so the fields stay under the thumb.
 
 ### Whitespace Philosophy
@@ -427,7 +428,8 @@ No shadows on the dark canvas: elevation is declared once, by fill and hairline.
 | --- | --- | --- |
 | `{rounded.xs}` | 4px | Chips and pills |
 | `{rounded.sm}` | 6px | Text inputs |
-| `{rounded.md}` | 8px | Buttons, banners, notices, selects |
+| `{rounded.md}` | 8px | Buttons, the TESTE banner, notices, selects |
+| 0 | 0px | The emergency banners (`banner-danger`), full width |
 | `{rounded.xl}` | 12px | Panels, tabs |
 | `{rounded.full}` | 9999px | Round controls (the microphone button, #35) |
 
@@ -453,7 +455,7 @@ No shadows on the dark canvas: elevation is declared once, by fill and hairline.
 
 **`card-panel-stale`**: the same panel with stale-grey text, when its data is older than 50 s.
 
-**`banner-danger`**: full-width red banner with white `body-strong` text, for `disparo` and `fora do ar` only. It stays until the condition ends.
+**`banner-danger`**: full-width red banner with white `body-strong` text, for `disparo` and `fora do ar` only. Both live in one global region right below the header, stuck to the top edge while the page scrolls and visible on every tab, so an emergency is never hidden behind another screen. It runs edge to edge with square corners (the sticky strip would show scrolling content behind rounded ones), its text aligned with the page's content column, and it takes no space while both banners are hidden. It stays until the condition ends. The transition into `disparo` also beeps (two short 880 Hz tones, Web Audio) and vibrates (`[300, 100, 300]`) once; it needs the page open and visible, because the panel only reads the central while it is on screen (outside it, the alert is the backend's e-mail and WhatsApp). The browser only plays sound after the first tap, click or key press on the page, so a page reloaded with a saved session stays silent until then.
 
 **`notice-attention`**: pink fill and ink text, for a sentence that needs attention (a login error, a refused command). Announced with `role="alert"`.
 
@@ -468,7 +470,7 @@ No shadows on the dark canvas: elevation is declared once, by fill and hairline.
 ### Estado screen
 
 Top to bottom, in the phone's Estado tab and in the PC's left column:
-1. **Banners**: `banner-danger` for `fora do ar` and for `disparo` (with the first zone), `banner-attention` for TESTE. Their text changes only when the cause changes, so a screen reader announces each cause once; the data age lives in the pill. The `fora do ar` banner says only what the panel knows: the ESP32 when the backend reports the silence, the backend when the panel cannot reach it. One failure, one alert: while the banner names the backend, the pink read-error notice stays hidden.
+1. **Banners**: `banner-danger` for `fora do ar` and for `disparo` (with the first zone) sit outside this screen, in the global sticky region above both columns (the PC) and above every panel tab (the phone), while the page is open and visible; only `banner-attention` for TESTE opens the Estado screen. Their text changes only when the cause changes, so a screen reader announces each cause once; the data age lives in the pill. The `fora do ar` banner says only what the panel knows: the ESP32 when the backend reports the silence, the backend when the panel cannot reach it. One failure, one alert: while the banner names the backend, the pink read-error notice stays hidden.
 2. **The state sentence** in `display-medium`: "Central **desarmada**" and "Central **armada**" in `chip-lime-keyword`; "Central em **atraso**" and "Central em **disparo**" in `chip-pink-keyword`. The chip always sits on its own line, so the sentence keeps one height in every state and nothing under it jumps when the central arms or disarms. Red stays in the banner.
 3. **Detail line** in muted text: the delay countdown ("A sirene toca em cerca de **27 s**", the seconds in white `body-strong` with tabular figures, so they read first and do not shake as they tick), or what the trigger switched on; the `Modo degradado` chip when some zone is isolated or degraded.
 4. **Data-age pill** (`pill-neutral-dark`): "Atualizado há 3 s", or "Última notícia há 7 min" when stale.
@@ -502,7 +504,7 @@ Text selection in mid violet with white text, a dark caret in fields, thin viole
 ### Do
 - Lead the Estado screen with the central's state written as a sentence, the state word in the lime chip (pink during the delay or the alarm).
 - Keep `{colors.accent-lime}` to one element per viewport.
-- Use `{colors.danger}` only for `disparo` and `fora do ar`, as a full-width `banner-danger` with white text.
+- Use `{colors.danger}` only for `disparo` and `fora do ar`, as a full-width `banner-danger` with white text, visible on every tab.
 - Use pink fills with ink text for attention: delay, DEG, fault, TESTE, login errors, refused commands.
 - Show the age of every live reading, and switch to stale grey past 50 s.
 - Write every state in words; color only reinforces it.

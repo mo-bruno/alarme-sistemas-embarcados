@@ -21,12 +21,41 @@ let falhou = false; // a ultima leitura nao chegou: o painel nao alcanca o backe
 let lendo = false;
 let relogio = null;
 let passos = 0;
+let emDisparo = false; // a leitura anterior ja mostrava a faixa de disparo
+let audio = null; // so nasce depois de um toque ou tecla: sem isso o navegador nao deixa tocar
 
 // Troca o texto so quando muda: o leitor de tela nao repete tudo a cada 2 s.
 function poe(alvo, texto) {
   if (alvo.textContent !== texto) {
     alvo.textContent = texto;
   }
+}
+
+// O navegador so toca som depois de um gesto do usuario (o login conta). Cada navegador aceita um
+// gesto diferente (no celular, pointerup e click; no iPhone, so click), entao ouvimos todos.
+function preparaSom() {
+  audio ??= new AudioContext();
+  audio.resume();
+}
+for (const gesto of ["pointerdown", "pointerup", "click", "keydown"]) {
+  document.addEventListener(gesto, preparaSom);
+}
+
+// Dois bipes de 0,2 s a 880 Hz, e vibracao no celular que vibra (no iPhone o navegador nao vibra).
+function avisaDisparo() {
+  if (audio?.state === "running") {
+    for (const atraso of [0, 0.3]) {
+      const tom = audio.createOscillator();
+      const volume = audio.createGain();
+      tom.frequency.value = 880;
+      volume.gain.value = 0.2;
+      tom.connect(volume);
+      volume.connect(audio.destination);
+      tom.start(audio.currentTime + atraso);
+      tom.stop(audio.currentTime + atraso + 0.2);
+    }
+  }
+  navigator.vibrate?.([300, 100, 300]);
 }
 
 function duracao(s) {
@@ -68,6 +97,10 @@ function desenha() {
   }
   const disparo = noAr && dados.central === "disparo";
   el("faixa-disparo").hidden = !disparo;
+  if (disparo && !emDisparo) {
+    avisaDisparo(); // so na virada para disparo, nao a cada leitura
+  }
+  emDisparo = disparo;
   if (disparo) {
     poe(el("faixa-disparo"), dados.primeira_zona
       ? `Disparo na central. Primeira zona: ${nomeDaZona(dados, dados.primeira_zona)}.`
@@ -183,5 +216,8 @@ registraTela("estado", {
   },
   fecha() {
     clearInterval(relogio);
+    if (document.getElementById("painel").hidden) {
+      emDisparo = false; // saiu do painel: quem entrar de novo e avisado outra vez
+    }
   },
 });
