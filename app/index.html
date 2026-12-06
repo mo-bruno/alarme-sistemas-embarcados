@@ -15,7 +15,7 @@
 <body>
   <main id="login" class="login">
     <form id="form-login" class="login-form" method="post" novalidate>
-      <h1 class="login-titulo" tabindex="-1">Alarme <span class="chip-lima">G6</span></h1>
+      <h1 class="login-titulo" tabindex="-1">Alarme <span class="chip chip-lima">G6</span></h1>
       <p class="login-casa">Painel da central: hall, sala, quarto e escritório, com dois sensores em cada.</p>
       <div class="campo">
         <label for="usuario">Usuário</label>
@@ -41,11 +41,83 @@
   </header>
 
   <main id="painel" class="painel" hidden>
-    <section id="tela-estado" class="tela" aria-labelledby="titulo-estado">
-      <h2 id="titulo-estado" class="tela-titulo">Estado</h2>
-      <p class="vazio">Em construção (#30): a central, as 4 zonas e a conexão, lidas a cada 2 s.</p>
+    <section id="tela-estado" class="tela estado" aria-labelledby="titulo-estado">
+      <p id="faixa-fora" class="faixa faixa-perigo" role="alert" hidden>Central fora do ar: nenhuma notícia da ESP32 há mais de 50 s. A Basys decide o alarme sozinha, sem depender da rede.</p>
+      <p id="faixa-disparo" class="faixa faixa-perigo" role="alert" hidden></p>
+      <p id="faixa-teste" class="faixa faixa-atencao" hidden>Teste ligado na Basys: os eventos saem marcados como teste.</p>
+      <p id="estado-aviso" class="aviso" role="alert"></p>
+
+      <h2 id="titulo-estado" class="estado-frase" aria-live="polite"><span id="estado-prefixo">Central</span> <span id="estado-central" class="chip" hidden></span></h2>
+      <p id="estado-atraso" class="estado-detalhe" hidden>A sirene toca <span id="estado-em-cerca">em cerca de <strong id="estado-resta" class="contagem"></strong></span><span id="estado-instantes" hidden>em instantes</span>, se ninguém desarmar.<span id="estado-primeira"></span></p>
+      <p id="estado-disparo" class="estado-detalhe" hidden>Sirene, estrobo e cerca ligados até o desarme.</p>
+      <p id="estado-degradado" class="estado-detalhe" hidden><span class="etiqueta">Modo degradado</span> Alguma zona está isolada ou com DEG.</p>
+      <p class="estado-idade"><span id="estado-idade" class="pilula">Lendo a central…</span></p>
+
       <h3 class="tela-subtitulo">Armar e desarmar</h3>
       <p class="vazio">Em construção (#31): os comandos, pendentes até a central responder.</p>
+
+      <h3 id="titulo-zonas" class="tela-subtitulo">Zonas</h3>
+      <ol class="zonas" aria-labelledby="titulo-zonas">
+        <li class="zona" data-zona="1">
+          <span class="zona-numero">1</span>
+          <span class="zona-nome">Hall</span>
+          <span class="zona-estado">…</span>
+          <span class="zona-sinais">
+            <span class="sensor" data-sensor="a" data-nome="PIR">PIR</span>
+            <span class="sensor" data-sensor="b" data-nome="laser">laser</span>
+            <span class="etiqueta" data-etiqueta="deg" hidden>DEG</span>
+            <span class="etiqueta" data-etiqueta="falha" hidden>Falha</span>
+            <span class="etiqueta" data-etiqueta="teste" hidden></span>
+          </span>
+        </li>
+        <li class="zona" data-zona="2">
+          <span class="zona-numero">2</span>
+          <span class="zona-nome">Sala</span>
+          <span class="zona-estado">…</span>
+          <span class="zona-sinais">
+            <span class="sensor" data-sensor="a" data-nome="reed">reed</span>
+            <span class="sensor" data-sensor="b" data-nome="ultrassom">ultrassom</span>
+            <span class="etiqueta" data-etiqueta="deg" hidden>DEG</span>
+            <span class="etiqueta" data-etiqueta="falha" hidden>Falha</span>
+            <span class="etiqueta" data-etiqueta="teste" hidden></span>
+          </span>
+        </li>
+        <li class="zona" data-zona="3">
+          <span class="zona-numero">3</span>
+          <span class="zona-nome">Quarto</span>
+          <span class="zona-estado">…</span>
+          <span class="zona-sinais">
+            <span class="sensor" data-sensor="a" data-nome="vibração">vibração</span>
+            <span class="sensor" data-sensor="b" data-nome="força">força</span>
+            <span class="etiqueta" data-etiqueta="deg" hidden>DEG</span>
+            <span class="etiqueta" data-etiqueta="falha" hidden>Falha</span>
+            <span class="etiqueta" data-etiqueta="teste" hidden></span>
+          </span>
+        </li>
+        <li class="zona" data-zona="4">
+          <span class="zona-numero">4</span>
+          <span class="zona-nome">Escritório</span>
+          <span class="zona-estado">…</span>
+          <span class="zona-sinais">
+            <span class="sensor" data-sensor="a" data-nome="som">som</span>
+            <span class="sensor" data-sensor="b" data-nome="toque">toque</span>
+            <span class="etiqueta" data-etiqueta="deg" hidden>DEG</span>
+            <span class="etiqueta" data-etiqueta="falha" hidden>Falha</span>
+            <span class="etiqueta" data-etiqueta="teste" hidden></span>
+          </span>
+        </li>
+      </ol>
+
+      <h3 class="tela-subtitulo">Conexão</h3>
+      <dl class="conexao">
+        <div><dt>ESP32</dt><dd id="con-esp32">…</dd></div>
+        <div><dt>Wi-Fi</dt><dd id="con-wifi">…</dd></div>
+        <div><dt>FPGA</dt><dd id="con-fpga">…</dd></div>
+        <div><dt>Fila de eventos</dt><dd id="con-fila">…</dd></div>
+        <div><dt>Última mudança</dt><dd id="con-mudanca">…</dd></div>
+        <div><dt>Backend</dt><dd id="con-backend">…</dd></div>
+      </dl>
+      <script type="module" src="estado.js"></script>
     </section>
 
     <nav class="abas" aria-label="Telas do painel">

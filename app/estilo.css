@@ -152,10 +152,18 @@ input {
   outline: none;
 }
 
-.chip-lima {
+.chip {
   padding: 0 var(--spacing-md);
   border-radius: var(--rounded-xs);
+}
+
+.chip-lima {
   background: var(--accent-lime);
+  color: var(--ink-deep);
+}
+
+.chip-rosa {
+  background: var(--accent-pink);
   color: var(--ink-deep);
 }
 
@@ -382,6 +390,206 @@ input {
   color: var(--on-primary);
 }
 
+/* ---------------------------------------------------------------- tela estado */
+
+.faixa {
+  margin-bottom: var(--spacing-md);
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-radius: var(--rounded-md);
+  font: var(--body-strong);
+}
+
+.faixa-perigo {
+  background: var(--danger);
+  color: var(--on-primary);
+}
+
+.faixa-atencao {
+  background: var(--accent-pink);
+  color: var(--ink-deep);
+}
+
+.estado .aviso {
+  margin-bottom: var(--spacing-md);
+}
+
+.estado-frase {
+  font: var(--display-medium);
+  letter-spacing: -0.02em;
+}
+
+/* o chip sempre na sua linha: a frase tem a mesma altura em todos os estados e nada abaixo dela pula */
+.estado-frase .chip {
+  display: block;
+  width: fit-content;
+}
+
+.estado-detalhe {
+  max-width: 65ch;
+  margin-top: var(--spacing-sm);
+  color: var(--on-dark-muted);
+}
+
+.contagem {
+  color: var(--on-primary);
+  font: var(--body-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.estado-idade {
+  margin-top: var(--spacing-md);
+}
+
+.pilula {
+  display: inline-block;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--rounded-xs);
+  background: var(--surface-night);
+  font: var(--caption);
+  font-variant-numeric: tabular-nums;
+}
+
+.etiqueta {
+  display: inline-block;
+  padding: var(--spacing-xxs) 6px;
+  border-radius: var(--rounded-xs);
+  background: var(--accent-pink);
+  color: var(--ink-deep);
+  font: var(--micro-cap);
+  letter-spacing: 0.25px;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+.zonas {
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--hairline-violet);
+  border-radius: var(--rounded-xl);
+  background: var(--primary);
+  list-style: none;
+}
+
+.zona {
+  display: grid;
+  grid-template-columns: 1.25rem 1fr auto;
+  align-items: baseline;
+  gap: var(--spacing-xs) var(--spacing-md);
+  padding: var(--spacing-md) var(--spacing-lg);
+}
+
+.zona + .zona {
+  border-top: 1px solid var(--hairline-violet);
+}
+
+.zona-numero {
+  color: var(--on-dark-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.zona-nome {
+  font: var(--body-strong);
+}
+
+.zona-estado {
+  justify-self: end;
+  margin-right: calc(-1 * var(--spacing-sm));
+  padding: 0 var(--spacing-sm);
+  border-radius: var(--rounded-xs);
+}
+
+.zona.em-alarme .zona-estado {
+  background: var(--accent-pink);
+  color: var(--ink-deep);
+  font: var(--body-strong);
+}
+
+.zona.isolada .zona-nome,
+.zona.isolada .zona-estado {
+  color: var(--on-dark-muted);
+}
+
+.zona-sinais {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-xs);
+  grid-column: 2 / -1;
+  margin-left: calc(-1 * var(--spacing-sm));
+}
+
+.sensor {
+  padding: var(--spacing-xxs) var(--spacing-sm);
+  border-radius: var(--rounded-xs);
+  color: var(--on-dark-muted);
+  font: var(--caption);
+}
+
+.sensor.acusou {
+  background: var(--on-dark-faint);
+  color: var(--on-primary);
+}
+
+.conexao {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  align-items: baseline;
+  gap: var(--spacing-xs) var(--spacing-lg);
+  margin: 0;
+}
+
+.conexao div {
+  display: contents;
+}
+
+.conexao dt {
+  color: var(--on-dark-muted);
+  font: var(--caption);
+}
+
+.conexao dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.conexao dd.alerta {
+  justify-self: start;
+  padding: 0 var(--spacing-sm);
+  border-radius: var(--rounded-xs);
+  background: var(--accent-pink);
+  color: var(--ink-deep);
+}
+
+/* dado com mais de 50 s: tudo cinza, e a idade escrita ao lado (stale no DESIGN.md) */
+.estado.velha .estado-frase,
+.estado.velha .estado-detalhe,
+.estado.velha .contagem,
+.estado.velha .tela-subtitulo,
+.estado.velha .vazio,
+.estado.velha .zona-numero,
+.estado.velha .zona-nome,
+.estado.velha .zona-estado,
+.estado.velha .sensor,
+.estado.velha .conexao dt,
+.estado.velha .conexao dd {
+  color: var(--stale);
+}
+
+.estado.velha .chip,
+.estado.velha .zona.em-alarme .zona-estado,
+.estado.velha .sensor.acusou {
+  background: var(--surface-night);
+  color: var(--stale);
+}
+
+.estado.velha .etiqueta,
+.estado.velha .faixa-atencao,
+.estado.velha .conexao dd.alerta {
+  background: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--stale);
+  color: var(--stale);
+}
+
 @media (min-width: 800px) {
   .topo {
     padding-right: max(var(--spacing-xl), env(safe-area-inset-right), calc((100% - var(--largura)) / 2 + var(--spacing-xl)));
@@ -440,8 +648,13 @@ input {
 }
 
 @media (forced-colors: active) {
-  .chip-lima,
+  .chip,
   .aviso,
+  .faixa,
+  .etiqueta,
+  .sensor.acusou,
+  .zona.em-alarme .zona-estado,
+  .conexao dd.alerta,
   .abas a[aria-current="page"] {
     outline: 2px solid CanvasText;
   }
