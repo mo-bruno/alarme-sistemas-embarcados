@@ -11,6 +11,7 @@ const formulario = document.getElementById("form-login");
 const aviso = document.getElementById("login-aviso");
 const entrar = formulario.querySelector("button[type=submit]");
 const topo = document.getElementById("topo");
+const faixas = document.getElementById("faixas");
 const painel = document.getElementById("painel");
 
 const telas = {};
@@ -127,6 +128,7 @@ function abrePainel() {
   document.getElementById("usuario-atual").textContent = usuario();
   login.hidden = true;
   topo.hidden = false;
+  faixas.hidden = false;
   painel.hidden = false;
   mostraAba();
 }
@@ -137,6 +139,7 @@ function sai(motivo = "") {
     sessao.removeItem(chave);
   }
   topo.hidden = true;
+  faixas.hidden = true;
   painel.hidden = true;
   login.hidden = false;
   atualizaTelas();
@@ -170,13 +173,12 @@ function mostraAba() {
 }
 
 // Abre as telas que acabaram de aparecer e fecha as que sumiram (a lista para de se atualizar).
+// O estado fica aberto em qualquer aba: e ele que avisa o disparo na faixa do topo.
 function atualizaTelas() {
   const visiveis = new Set();
   if (!painel.hidden && document.visibilityState === "visible") {
     visiveis.add(painel.dataset.aba);
-    if (larga.matches) {
-      visiveis.add("estado");
-    }
+    visiveis.add("estado");
   }
   for (const nome of abertas) {
     if (!visiveis.has(nome)) {

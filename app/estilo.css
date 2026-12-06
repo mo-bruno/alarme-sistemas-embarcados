@@ -392,6 +392,20 @@ input {
   color: var(--on-primary);
 }
 
+/* ---------------------------------------------------------------- faixas de emergencia */
+
+/* uma regiao so, logo abaixo do topo e colada na borda de cima ao rolar; sem faixa visivel ela nao ocupa espaco */
+.faixas {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.faixas .faixa {
+  margin: 0;
+  border-radius: 0;
+}
+
 /* ---------------------------------------------------------------- tela estado */
 
 .faixa {
@@ -741,6 +755,11 @@ input {
 
 @media (min-width: 800px) {
   .topo {
+    padding-right: max(var(--spacing-xl), env(safe-area-inset-right), calc((100% - var(--largura)) / 2 + var(--spacing-xl)));
+    padding-left: max(var(--spacing-xl), env(safe-area-inset-left), calc((100% - var(--largura)) / 2 + var(--spacing-xl)));
+  }
+
+  .faixas .faixa {
     padding-right: max(var(--spacing-xl), env(safe-area-inset-right), calc((100% - var(--largura)) / 2 + var(--spacing-xl)));
     padding-left: max(var(--spacing-xl), env(safe-area-inset-left), calc((100% - var(--largura)) / 2 + var(--spacing-xl)));
   }

@@ -40,10 +40,13 @@
     </div>
   </header>
 
+  <div id="faixas" class="faixas" hidden>
+    <p id="faixa-fora" class="faixa faixa-perigo" role="alert" hidden>Central fora do ar: nenhuma notícia da ESP32 há mais de 50 s. A Basys decide o alarme sozinha, sem depender da rede.</p>
+    <p id="faixa-disparo" class="faixa faixa-perigo" role="alert" hidden></p>
+  </div>
+
   <main id="painel" class="painel" hidden>
     <section id="tela-estado" class="tela estado" aria-labelledby="titulo-estado">
-      <p id="faixa-fora" class="faixa faixa-perigo" role="alert" hidden>Central fora do ar: nenhuma notícia da ESP32 há mais de 50 s. A Basys decide o alarme sozinha, sem depender da rede.</p>
-      <p id="faixa-disparo" class="faixa faixa-perigo" role="alert" hidden></p>
       <p id="faixa-teste" class="faixa faixa-atencao" hidden>Teste ligado na Basys: os eventos saem marcados como teste.</p>
       <p id="estado-aviso" class="aviso" role="alert"></p>
 
