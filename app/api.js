@@ -17,9 +17,10 @@ const telas = {};
 let abertas = new Set();
 
 export class ErroApi extends Error {
-  constructor(status, mensagem) {
+  constructor(status, mensagem, dados = null) {
     super(mensagem);
     this.status = status;
+    this.dados = dados; // o corpo da resposta (o comando com erro_envio vem com HTTP 502)
   }
 }
 
@@ -49,14 +50,15 @@ export async function pede(caminho, { metodo = "GET", corpo } = {}) {
     throw new ErroApi(401, erro);
   }
   if (!resposta.ok) {
-    throw new ErroApi(resposta.status, erro);
+    throw new ErroApi(resposta.status, erro, dados);
   }
   return dados;
 }
 
 // Cada tela se registra aqui: abre() quando ela aparece, fecha() quando some.
+// Uma tela pode ter mais de um arquivo (a tela Estado tem estado.js e comandos.js).
 export function registraTela(nome, funcoes) {
-  telas[nome] = funcoes;
+  (telas[nome] ??= []).push(funcoes);
   if (abertas.has(nome)) {
     funcoes.abre?.();
   }
@@ -66,11 +68,17 @@ export function usuario() {
   return sessao.getItem("g6_usuario");
 }
 
-function mostraAviso(texto) {
-  if (texto && !/[.!?…]$/.test(texto)) {
-    texto += ".";
+// Mensagem da API com cara de frase: maiuscula no comeco e ponto no fim.
+export function frase(texto) {
+  if (!texto) {
+    return "";
   }
-  aviso.textContent = texto ? texto[0].toUpperCase() + texto.slice(1) : "";
+  texto = texto[0].toUpperCase() + texto.slice(1);
+  return /[.!?…]$/.test(texto) ? texto : texto + ".";
+}
+
+function mostraAviso(texto) {
+  aviso.textContent = frase(texto);
 }
 
 async function entra(evento) {
@@ -172,12 +180,12 @@ function atualizaTelas() {
   }
   for (const nome of abertas) {
     if (!visiveis.has(nome)) {
-      telas[nome]?.fecha?.();
+      telas[nome]?.forEach((t) => t.fecha?.());
     }
   }
   for (const nome of visiveis) {
     if (!abertas.has(nome)) {
-      telas[nome]?.abre?.();
+      telas[nome]?.forEach((t) => t.abre?.());
     }
   }
   abertas = visiveis;

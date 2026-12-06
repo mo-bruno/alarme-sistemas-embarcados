@@ -251,6 +251,8 @@ input {
 }
 
 .botao-principal[aria-busy="true"] {
+  background: var(--surface-press-light);
+  color: var(--ink-press);
   cursor: progress;
 }
 
@@ -262,7 +264,7 @@ input {
 
 .botao-secundario {
   padding: var(--spacing-sm) var(--spacing-md);
-  border-radius: var(--rounded-xl);
+  border-radius: var(--rounded-md);
   background: var(--on-dark-faint);
   color: var(--on-primary);
 }
@@ -558,6 +560,72 @@ input {
   border-radius: var(--rounded-xs);
   background: var(--accent-pink);
   color: var(--ink-deep);
+}
+
+/* ---------------------------------------------------------------- armar e desarmar */
+
+.comandos .botao-principal {
+  width: 100%;
+}
+
+.cmd-ajuda {
+  margin-top: var(--spacing-sm);
+  color: var(--on-dark-muted);
+  font: var(--caption);
+}
+
+.cmd-ajuda:empty {
+  display: none;
+}
+
+.cmd-senha > * + * {
+  margin-top: var(--spacing-md);
+}
+
+.cmd-botoes {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.cmd-botoes .botao-principal {
+  flex: 1;
+}
+
+.comandos .aviso {
+  margin-top: var(--spacing-md);
+}
+
+.cmd-status {
+  margin-top: var(--spacing-md);
+  padding: var(--spacing-md) var(--spacing-lg);
+  border: 1px solid var(--hairline-violet);
+  border-radius: var(--rounded-xl);
+  background: var(--primary);
+}
+
+.cmd-situacao {
+  margin-right: var(--spacing-xs);
+  padding: 0 var(--spacing-sm);
+  border-radius: var(--rounded-xs);
+  background: var(--on-dark-faint);
+  font: var(--body-strong);
+}
+
+.cmd-situacao.problema {
+  background: var(--accent-pink);
+  color: var(--ink-deep);
+}
+
+.cmd-meta {
+  margin-top: var(--spacing-xs);
+  color: var(--on-dark-muted);
+  font: var(--caption);
+  font-variant-numeric: tabular-nums;
+}
+
+.cmd-meta code {
+  font: var(--code-sm);
+  white-space: nowrap;
 }
 
 /* dado com mais de 50 s: tudo cinza, e a idade escrita ao lado (stale no DESIGN.md) */

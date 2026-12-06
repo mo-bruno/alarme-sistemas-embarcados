@@ -1,5 +1,5 @@
 // Tela Estado (#30): a central, as 4 zonas e a conexao, lidas de /api/estado a cada 2 s.
-import { pede, registraTela } from "./api.js";
+import { frase, pede, registraTela } from "./api.js";
 
 const LIMITE_S = 50; // sem noticia da ESP32 por mais que isso, a central esta fora do ar (online_s do backend)
 const NOME_ESTADO = {
@@ -139,6 +139,9 @@ function desenha() {
   poe(el("con-mudanca"), dados.idade_estado_s === null ? "—" : `há ${duracao(dados.idade_estado_s + passou)}`);
   poe(el("con-backend"), dados.backend_mqtt ? "MQTT conectado" : "sem MQTT");
   el("con-backend").classList.toggle("alerta", !dados.backend_mqtt);
+
+  // avisa as outras telas (comandos.js): qual e a central e se um comando chegaria agora
+  document.dispatchEvent(new CustomEvent("g6:estado", { detail: { central, noAr } }));
 }
 
 // A idade conta da hora do pedido: numa rede lenta, a resposta atrasada nao parece mais nova do que e.
@@ -157,12 +160,19 @@ async function le() {
       return; // o api.js ja voltou para o login
     }
     falhou = true;
-    poe(el("estado-aviso"), leitura ? `${erro.message} Os dados abaixo são da última leitura.` : erro.message);
+    poe(el("estado-aviso"), leitura ? `${frase(erro.message)} Os dados abaixo são da última leitura.` : frase(erro.message));
   } finally {
     lendo = false;
   }
   desenha();
 }
+
+// Um comando terminou (comandos.js): le de novo na hora, para a frase nao ficar 2 s atrasada.
+document.addEventListener("g6:comando", (evento) => {
+  if (evento.detail.status !== "pendente" && relogio) {
+    le();
+  }
+});
 
 // Le a cada 2 s e redesenha a cada 1 s, para a idade e o atraso nao pularem de 2 em 2.
 registraTela("estado", {
