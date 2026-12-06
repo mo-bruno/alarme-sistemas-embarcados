@@ -116,6 +116,20 @@ def test_comando_completo(cfg, banco):
     assert chama(app, "GET", "/api/comandos")[0] == 401
 
 
+def test_estado_tem_o_que_a_tela_estado_le(cfg, banco):
+    """Contrato com app/estado.js (#30): os campos que a tela le de /api/estado."""
+    app, _, _ = monta(cfg, banco)
+    for i, (feed, texto) in enumerate(mensagens_do_firmware()):
+        app.state.coletor.processa(feed, texto, recebido_em=HORA + i * 0.1)
+    r = chama(app, "GET", "/api/estado", token=entra(app))[1]
+    assert {"central", "resta_s", "primeira_zona", "modo_degradado", "teste", "zonas", "idade_estado_s",
+            "conexao", "backend_mqtt"} <= set(r)
+    assert {"online", "ultima_mensagem_s", "wifi_dbm", "fpga_respondendo", "fila"} <= set(r["conexao"])
+    assert len(r["zonas"]) == 4 and all(
+        {"zona", "nome", "estado", "deg", "falha", "habilitada", "sensor_a", "sensor_b", "modo_teste"} <= set(z)
+        for z in r["zonas"])
+
+
 def test_estado_recente_tambem_conta_como_no_ar(cfg, banco):
     """Sem a mensagem de conexao, um estado de agora mostra que a central esta no ar."""
     app, _, rel = monta(cfg, banco)
