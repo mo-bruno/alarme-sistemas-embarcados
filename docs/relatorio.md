@@ -326,7 +326,7 @@ A casa é impressa em PLA numa Creality K1C (mesa de 22 × 22 cm), em peças peq
 
 ## Testes e resultados
 
-Os testes automáticos somam 356 casos, todos passando: 167 no FPGA, 140 no firmware e 49 no backend. Na placa, as zonas 1 a 3 já funcionaram com os sensores reais; o que só a bancada mostra (latência, frequências, watchdog, rede) está no roteiro abaixo, com a coluna do valor medido a preencher.
+Os testes automáticos somam 360 casos, todos passando: 167 no FPGA, 140 no firmware e 53 no backend. Na placa, as zonas 1 a 3 já funcionaram com os sensores reais; o que só a bancada mostra (latência, frequências, watchdog, rede) está no roteiro abaixo, com a coluna do valor medido a preencher.
 
 | Teste            | Casos | O que confere                                                                                                                                                         |
 |------------------|-------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -341,7 +341,7 @@ Os testes automáticos somam 356 casos, todos passando: 167 no FPGA, 140 no firm
 | tb_alarme_top    | 29    | O alarme inteiro, do pino do sensor até as saídas e o quadro serial, e o período do estrobo medido                                                                    |
 | tb_zona4         | 20    | A zona 4 com a sirene: som e toque nas duas ordens, com e sem atraso                                                                                                  |
 | Firmware no PC   | 140   | 8 cenários com Arduino simulado e modelo do FPGA: quadros, eventos, fila, limite de envios, reconexão, comandos, watchdogs; inclui 14 quadros reais gerados pelo VHDL |
-| Backend (pytest) | 49    | As 157 mensagens reais do teste de rede do firmware, duplicatas, incidentes, alertas, comandos, estatísticas, agente, login e o servidor rodando de verdade           |
+| Backend (pytest) | 53    | As 157 mensagens reais do teste de rede do firmware, duplicatas, incidentes, alertas, comandos, estatísticas, agente, login, o app em `/` e o servidor rodando de verdade |
 
 **Diagnóstico da zona 4.** Na placa, em 2/12, a zona 4 alarmava e terminava sempre degradada, mesmo com som e toque juntos; as outras zonas estavam normais.
 
