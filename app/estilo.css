@@ -285,6 +285,11 @@ textarea {
   cursor: progress;
 }
 
+.botao-secundario:disabled {
+  color: var(--on-dark-muted);
+  cursor: not-allowed;
+}
+
 @media (hover: hover) {
   .botao-principal:hover {
     background: var(--surface-press-light);
@@ -1152,6 +1157,16 @@ textarea {
   white-space: pre-wrap;
 }
 
+.ag-via {
+  margin-bottom: var(--spacing-sm);
+  color: var(--on-dark-muted);
+  font: var(--caption);
+}
+
+.ag-via:not([hidden]) {
+  margin-top: calc(-1 * var(--spacing-xs));
+}
+
 .ag-resposta {
   padding: var(--spacing-md) var(--spacing-lg);
   border: 1px solid var(--hairline-violet);
@@ -1207,6 +1222,56 @@ textarea {
 
 .ag-form {
   margin-top: var(--spacing-xl);
+}
+
+/* a caixa e o microfone lado a lado; o microfone fica na base, junto do PERGUNTAR */
+.ag-caixa {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--spacing-sm);
+}
+
+.ag-caixa textarea {
+  flex: 1;
+  min-width: 0;
+}
+
+.ag-voz {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--alvo);
+  height: var(--alvo);
+  padding: 0;
+  border: 0;
+  border-radius: var(--rounded-full);
+  background: var(--on-dark-faint);
+  color: var(--on-primary);
+  cursor: pointer;
+}
+
+.ag-voz[hidden] {
+  display: none;
+}
+
+.ag-voz:active {
+  background: color-mix(in srgb, var(--on-dark-faint) 85%, var(--on-primary));
+}
+
+/* ouvindo: o mesmo violeta do filtro escolhido */
+.ag-voz[aria-pressed="true"] {
+  background: var(--accent-violet-mid);
+}
+
+.ag-voz:disabled {
+  color: var(--on-dark-muted);
+  cursor: not-allowed;
+}
+
+@media (hover: hover) {
+  .ag-voz:hover:not(:disabled):not([aria-pressed="true"]) {
+    background: color-mix(in srgb, var(--on-dark-faint) 85%, var(--on-primary));
+  }
 }
 
 .ag-conversa:not(:empty) + .ag-form {
@@ -1350,6 +1415,7 @@ textarea {
   .conexao dd.alerta,
   .cmd-situacao,
   .botao-filtro[aria-pressed="true"],
+  .ag-voz,
   .abas a[aria-current="page"] {
     outline: 2px solid CanvasText;
   }

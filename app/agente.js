@@ -1,6 +1,8 @@
 // Tela Agente (#34): pergunta por texto a /api/agente. A resposta vem com as ferramentas do backend que
 // produziram os numeros e, as vezes, com uma proposta de armar ou desarmar. A proposta nao executa nada:
 // so o toque em CONFIRMAR chama envia() de comandos.js, o mesmo caminho do botao da tela Estado.
+// Voz (#35): o microfone reconhece a fala (Web Speech API, pt-BR) e manda o texto pelo mesmo caminho,
+// com origem "voz"; a proposta que nasce de uma pergunta falada confirma com origem "voz" tambem.
 import { EXPLICA, PROBLEMA, SITUACAO, envia } from "./comandos.js";
 import { frase, pede, registraTela } from "./api.js";
 
@@ -19,9 +21,13 @@ const campo = el("ag-pergunta");
 const enviar = el("ag-enviar");
 const aviso = el("ag-aviso");
 const ajuda = el("ag-ajuda");
+const voz = el("ag-voz");
+const Reconhecimento = window.SpeechRecognition || window.webkitSpeechRecognition;
 const toque = window.matchMedia("(pointer: coarse)");
 
 let perguntando = false;
+let origemDaCaixa = "texto"; // "voz" enquanto a caixa guarda o que o microfone ouviu; editar volta para "texto"
+let escuta = null; // o reconhecimento em andamento; null quando o microfone esta parado
 let aberta = null; // a proposta que espera o toque: so uma por vez
 let sessaoDaConversa = null; // o token de quem fez as perguntas: outro login nao ve a conversa do anterior
 const acompanhadas = new Set(); // propostas confirmadas cujo comando ainda esta pendente
@@ -112,7 +118,7 @@ async function confirma(evento, p) {
   avisaNaProposta(p, "");
   desenhaConfirmar(p);
   try {
-    const cmd = await envia(p.acao, { senha, origem: "painel", semAviso: true });
+    const cmd = await envia(p.acao, { senha, origem: p.origem === "voz" ? "voz" : "painel", semAviso: true });
     if (!cmd) {
       // ja havia um pedido em andamento (da tela Estado, por exemplo): o envia() nao mandou nada
       avisaNaProposta(p, "Já há um pedido em andamento na central. Espere ele terminar e confirme de novo.");
@@ -137,9 +143,9 @@ async function confirma(evento, p) {
   }
 }
 
-function abreProposta(troca, acao) {
+function abreProposta(troca, acao, origem) {
   const bloco = troca.querySelector(".ag-proposta");
-  const p = { bloco, acao, aberta: true, enviando: false, cmd: null };
+  const p = { bloco, acao, origem, aberta: true, enviando: false, cmd: null };
   bloco.hidden = false;
   poe(bloco.querySelector(".ag-proposta-frase"), `O agente propõe ${nomeDaAcao(acao)} a central.`);
   bloco.querySelector(".ag-senha").hidden = acao !== "desarmar";
@@ -164,26 +170,29 @@ document.addEventListener("g6:comando", (evento) => {
 
 // ---- a conversa
 
-function desenhaTroca(pergunta, r) {
+function desenhaTroca(pergunta, r, origem) {
   const troca = el("modelo-troca").content.firstElementChild.cloneNode(true);
   troca.querySelector(".ag-pergunta").textContent = pergunta;
+  troca.querySelector(".ag-via").hidden = origem !== "voz";
   troca.querySelector(".ag-texto").textContent = r.resposta || "O agente não escreveu resposta.";
   troca.querySelector(".ag-fonte").textContent = fonte(Array.isArray(r.ferramentas) ? r.ferramentas : []);
   conversa.append(troca);
   vazio.hidden = true;
   const acao = r.proposta?.acao;
   if (acao === "armar" || acao === "desarmar") {
-    abreProposta(troca, acao);
+    abreProposta(troca, acao, origem);
   }
   return troca;
 }
 
 function limpa() {
+  paraDeOuvir();
   conversa.replaceChildren();
   acompanhadas.clear();
   aberta = null;
   sessaoDaConversa = null;
   campo.value = "";
+  origemDaCaixa = "texto";
   poe(aviso, "");
   vazio.hidden = false;
 }
@@ -195,8 +204,12 @@ function confereSessao() {
   }
 }
 
+// Enquanto o modelo pensa ou o microfone escuta, a caixa fica so de leitura e o PERGUNTAR nao envia.
 function desenhaEnvio() {
-  campo.readOnly = perguntando;
+  campo.readOnly = perguntando || escuta !== null;
+  enviar.disabled = escuta !== null;
+  voz.disabled = perguntando;
+  voz.setAttribute("aria-pressed", String(escuta !== null));
   if (perguntando) {
     enviar.setAttribute("aria-busy", "true");
     poe(enviar, "Pensando…");
@@ -204,7 +217,7 @@ function desenhaEnvio() {
   } else {
     enviar.removeAttribute("aria-busy");
     poe(enviar, "Perguntar");
-    poe(ajuda, "");
+    poe(ajuda, escuta !== null ? "Ouvindo…" : "");
   }
 }
 
@@ -220,9 +233,8 @@ function mensagemDeErro(erro) {
     : `${saida} A sua pergunta continua na caixa.`;
 }
 
-async function pergunta(evento) {
-  evento.preventDefault();
-  if (perguntando) {
+async function pergunta(origem) {
+  if (perguntando || escuta) {
     return; // um envio de cada vez
   }
   const texto = campo.value.trim();
@@ -239,7 +251,7 @@ async function pergunta(evento) {
     campo.blur(); // fecha o teclado do celular para a resposta aparecer inteira
   }
   try {
-    const r = await pede("/api/agente", { metodo: "POST", corpo: { pergunta: texto, origem: "texto" } });
+    const r = await pede("/api/agente", { metodo: "POST", corpo: { pergunta: texto, origem } });
     if (token() !== minha) {
       return; // saiu da conta enquanto o modelo pensava
     }
@@ -249,8 +261,9 @@ async function pergunta(evento) {
     }
     confereSessao();
     sessaoDaConversa = minha;
-    const troca = desenhaTroca(texto, r);
+    const troca = desenhaTroca(texto, r, origem);
     campo.value = "";
+    origemDaCaixa = "texto";
     troca.scrollIntoView({ block: "nearest" }); // so rola se a troca nao couber a vista: no PC, o Estado nao sai da tela sem precisar
   } catch (erro) {
     if (erro.status !== 401 && token() === minha) {
@@ -262,7 +275,97 @@ async function pergunta(evento) {
   }
 }
 
-formulario.addEventListener("submit", pergunta);
+formulario.addEventListener("submit", (evento) => {
+  evento.preventDefault();
+  pergunta(origemDaCaixa);
+});
+
+campo.addEventListener("input", () => {
+  origemDaCaixa = "texto";
+});
+
+// ---- o microfone
+
+const ERRO_DE_VOZ = {
+  "not-allowed": "O navegador bloqueou o microfone. No celular, abra pelo endereço https do túnel.",
+  "service-not-allowed": "O navegador bloqueou o microfone. No celular, abra pelo endereço https do túnel.",
+  "no-speech": "Não ouvi nada. Toque no microfone e fale de novo.",
+};
+const ERRO_DE_VOZ_GERAL = "Não consegui ouvir agora. Toque no microfone e tente de novo, ou escreva a pergunta.";
+
+// Cancela a escuta: o que o navegador ainda mandar dela e ignorado (cada evento confere que e o da escuta atual).
+function paraDeOuvir() {
+  const atual = escuta;
+  escuta = null;
+  if (atual) {
+    try {
+      atual.abort();
+    } catch {
+      // ja tinha terminado
+    }
+  }
+  desenhaEnvio();
+}
+
+function ouve() {
+  const r = new Reconhecimento();
+  r.lang = "pt-BR";
+  r.interimResults = false;
+  r.maxAlternatives = 1;
+  const minha = () => escuta === r;
+  r.onresult = (evento) => {
+    if (!minha()) {
+      return;
+    }
+    const fala = evento.results[0]?.[0]?.transcript.trim();
+    escuta = null;
+    desenhaEnvio();
+    if (!fala) {
+      poe(aviso, ERRO_DE_VOZ["no-speech"]);
+      return;
+    }
+    campo.value = fala;
+    origemDaCaixa = "voz";
+    pergunta("voz");
+  };
+  r.onerror = (evento) => {
+    if (!minha()) {
+      return;
+    }
+    escuta = null;
+    poe(aviso, evento.error === "aborted" ? "" : ERRO_DE_VOZ[evento.error] ?? ERRO_DE_VOZ_GERAL);
+    desenhaEnvio();
+  };
+  r.onend = () => {
+    if (minha()) {
+      escuta = null; // terminou sem resultado e sem erro
+      desenhaEnvio();
+    }
+  };
+  escuta = r;
+  poe(aviso, "");
+  desenhaEnvio();
+  try {
+    r.start();
+  } catch {
+    escuta = null;
+    poe(aviso, ERRO_DE_VOZ_GERAL);
+    desenhaEnvio();
+  }
+}
+
+// Sem a Web Speech API (Firefox, alguns iPhones) o botao nem aparece: o microfone do teclado do celular
+// dita na caixa de texto.
+if (Reconhecimento) {
+  voz.hidden = false;
+  voz.addEventListener("click", () => {
+    if (escuta) {
+      paraDeOuvir(); // o segundo toque cancela
+    } else if (!perguntando) {
+      ouve();
+    }
+  });
+}
 
 // Enter envia; Shift+Enter quebra a linha. Durante a composicao (acento, ditado) o Enter e do teclado.
 campo.addEventListener("keydown", (evento) => {
@@ -275,11 +378,15 @@ campo.addEventListener("keydown", (evento) => {
 for (const botao of document.querySelectorAll(".ag-exemplo")) {
   botao.addEventListener("click", () => {
     campo.value = botao.textContent;
+    origemDaCaixa = "texto";
     campo.focus();
   });
 }
 
 registraTela("agente", {
   abre: confereSessao,
-  fecha: confereSessao,
+  fecha: () => {
+    paraDeOuvir(); // o microfone nao fica aberto com a tela escondida
+    confereSessao();
+  },
 });

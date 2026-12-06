@@ -295,7 +295,12 @@
         <p id="ag-aviso" class="aviso" role="alert"></p>
         <div class="campo">
           <label for="ag-pergunta">Pergunta</label>
-          <textarea id="ag-pergunta" name="pergunta" rows="3" maxlength="1000" enterkeyhint="send" spellcheck="true"></textarea>
+          <div class="ag-caixa">
+            <textarea id="ag-pergunta" name="pergunta" rows="3" maxlength="1000" enterkeyhint="send" spellcheck="true"></textarea>
+            <button type="button" id="ag-voz" class="ag-voz" aria-label="Falar a pergunta" aria-pressed="false" hidden>
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg>
+            </button>
+          </div>
         </div>
         <button type="submit" id="ag-enviar" class="botao-secundario">Perguntar</button>
         <p id="ag-ajuda" class="ag-ajuda" role="status"></p>
@@ -303,6 +308,7 @@
       <template id="modelo-troca">
         <article class="ag-troca">
           <p class="ag-pergunta"></p>
+          <p class="ag-via" hidden>Por voz</p>
           <div class="ag-resposta">
             <p class="ag-texto"></p>
             <p class="ag-fonte"></p>
