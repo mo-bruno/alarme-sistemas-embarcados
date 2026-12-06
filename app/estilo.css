@@ -108,7 +108,8 @@ p {
 }
 
 button,
-input {
+input,
+textarea {
   font: inherit;
 }
 
@@ -195,7 +196,8 @@ input {
   gap: var(--spacing-sm);
 }
 
-.campo input {
+.campo input,
+.campo textarea {
   width: 100%;
   min-height: var(--alvo);
   padding: 10px var(--spacing-md);
@@ -207,8 +209,13 @@ input {
   color-scheme: light;
 }
 
-.campo input:focus {
+.campo input:focus,
+.campo textarea:focus {
   box-shadow: color-mix(in srgb, var(--ink-press) 15%, transparent) 0 2px 10px inset;
+}
+
+.campo textarea {
+  resize: vertical;
 }
 
 .campo input:-webkit-autofill {
@@ -271,6 +278,11 @@ input {
 
 .botao-secundario:active {
   background: color-mix(in srgb, var(--on-dark-faint) 85%, var(--on-primary));
+}
+
+.botao-secundario[aria-busy="true"] {
+  color: var(--on-dark-muted);
+  cursor: progress;
 }
 
 @media (hover: hover) {
@@ -1103,6 +1115,128 @@ input {
 
   .num-tabela .num-zona::before {
     content: none;
+  }
+}
+
+/* ---------------------------------------------------------------- agente */
+
+.ag-vazio .vazio {
+  margin-bottom: var(--spacing-md);
+}
+
+.ag-exemplos {
+  display: grid;
+  gap: var(--spacing-sm);
+  justify-items: start;
+}
+
+.ag-exemplo {
+  padding: var(--spacing-sm) var(--spacing-md);
+  text-align: left;
+  cursor: pointer;
+}
+
+.ag-troca {
+  scroll-margin: var(--spacing-lg) 0 calc(var(--alvo) + 3 * var(--spacing-sm) + var(--spacing-lg) + env(safe-area-inset-bottom));
+}
+
+.ag-troca + .ag-troca {
+  margin-top: var(--spacing-xl);
+}
+
+.ag-pergunta {
+  max-width: 65ch;
+  margin-bottom: var(--spacing-sm);
+  font: var(--body-strong);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.ag-resposta {
+  padding: var(--spacing-md) var(--spacing-lg);
+  border: 1px solid var(--hairline-violet);
+  border-radius: var(--rounded-xl);
+  background: var(--primary);
+}
+
+.ag-texto {
+  max-width: 65ch;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.ag-fonte {
+  margin-top: var(--spacing-sm);
+  color: var(--on-dark-muted);
+  font: var(--caption);
+}
+
+.ag-fonte:empty {
+  display: none;
+}
+
+/* a proposta mora dentro do painel da resposta, separada por um divisor: painel dentro de painel nao */
+.ag-proposta {
+  margin-top: var(--spacing-md);
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--hairline-violet);
+}
+
+.ag-proposta-frase {
+  font: var(--body-strong);
+}
+
+.ag-proposta.encerrada .ag-proposta-frase {
+  color: var(--on-dark-muted);
+  font: var(--caption);
+}
+
+.ag-proposta-form > * {
+  margin-top: var(--spacing-md);
+}
+
+.ag-proposta-status {
+  margin-top: var(--spacing-sm);
+}
+
+.ag-proposta .cmd-botoes .botao-principal,
+.ag-proposta .cmd-botoes .botao-secundario {
+  flex: 1;
+}
+
+.ag-form {
+  margin-top: var(--spacing-xl);
+}
+
+.ag-conversa:not(:empty) + .ag-form {
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid var(--hairline-violet);
+}
+
+.ag-form .aviso {
+  margin-bottom: var(--spacing-md);
+}
+
+.ag-form .botao-secundario {
+  width: 100%;
+  margin-top: var(--spacing-md);
+}
+
+.ag-ajuda {
+  margin-top: var(--spacing-sm);
+  color: var(--on-dark-muted);
+  font: var(--caption);
+}
+
+.ag-ajuda:empty {
+  display: none;
+}
+
+@media (min-width: 800px) {
+  .ag-form .botao-secundario {
+    width: auto;
+    min-width: 10rem;
   }
 }
 
