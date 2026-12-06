@@ -53,8 +53,27 @@
       <p id="estado-degradado" class="estado-detalhe" hidden><span class="etiqueta">Modo degradado</span> Alguma zona está isolada ou com DEG.</p>
       <p class="estado-idade"><span id="estado-idade" class="pilula">Lendo a central…</span></p>
 
-      <h3 class="tela-subtitulo">Armar e desarmar</h3>
-      <p class="vazio">Em construção (#31): os comandos, pendentes até a central responder.</p>
+      <div class="comandos">
+        <h3 class="tela-subtitulo">Armar e desarmar</h3>
+        <button type="button" id="cmd-acao" class="botao-principal" disabled>Armar</button>
+        <form id="cmd-senha" class="cmd-senha" method="post" hidden novalidate>
+          <div class="campo">
+            <label for="cmd-senha-campo">Sua senha, para confirmar o desarme</label>
+            <input id="cmd-senha-campo" name="senha" type="password" autocomplete="current-password" required>
+          </div>
+          <div class="cmd-botoes">
+            <button type="submit" class="botao-principal">Confirmar desarme</button>
+            <button type="button" id="cmd-cancelar" class="botao-secundario">Cancelar</button>
+          </div>
+        </form>
+        <p id="cmd-ajuda" class="cmd-ajuda">Lendo a central…</p>
+        <p id="cmd-aviso" class="aviso" role="alert"></p>
+        <div id="cmd-status" class="cmd-status" hidden>
+          <p class="cmd-linha" role="status"><span id="cmd-situacao" class="cmd-situacao"></span> <span id="cmd-explica"></span></p>
+          <p class="cmd-meta"><span id="cmd-quem"></span> <span id="cmd-tempo" aria-hidden="true"></span> <code id="cmd-id"></code></p>
+        </div>
+        <script type="module" src="comandos.js"></script>
+      </div>
 
       <h3 id="titulo-zonas" class="tela-subtitulo">Zonas</h3>
       <ol class="zonas" aria-labelledby="titulo-zonas">
