@@ -2,7 +2,7 @@
 import { frase, pede, registraTela } from "./api.js";
 
 const LIMITE_S = 50; // sem noticia da ESP32 por mais que isso, a central esta fora do ar (online_s do backend)
-const NOME_ESTADO = {
+export const NOME_ESTADO = {
   isolada: "Isolada",
   monitora: "Monitora",
   vigia: "Vigia",
