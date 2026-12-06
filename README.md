@@ -16,7 +16,7 @@ Uma casa em maquete com quatro zonas e dois sensores por zona. O FPGA (Basys 3) 
 | [`maquete/`](maquete) | Arquivos de impressão (STL), fonte CAD, manual de montagem, guia de solda e visão geral dos fios |
 | [`docs/`](docs) | Relatório, uso na Basys e explicação dos blocos do FPGA |
 
-A aplicação do painel (`app/`) está em construção: login, estado da central, arme e desarme prontos, em `http://localhost:8000`.
+A aplicação do painel (`app/`) está em construção: login, estado da central, arme e desarme (com a lista dos últimos comandos) prontos, em `http://localhost:8000`.
 
 ## Como reproduzir
 

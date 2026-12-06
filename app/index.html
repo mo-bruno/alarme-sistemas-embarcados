@@ -136,6 +136,18 @@
         <div><dt>Última mudança</dt><dd id="con-mudanca">…</dd></div>
         <div><dt>Backend</dt><dd id="con-backend">…</dd></div>
       </dl>
+
+      <h3 id="titulo-ultimos" class="tela-subtitulo">Últimos comandos</h3>
+      <p id="ultimos-vazio" class="vazio">Lendo os comandos…</p>
+      <ol id="ultimos" class="ultimos" aria-labelledby="titulo-ultimos"></ol>
+      <template id="modelo-ultimo">
+        <li class="ultimo">
+          <span class="ultimo-hora"></span>
+          <span class="ultimo-acao"></span>
+          <span class="ultimo-situacao cmd-situacao"></span>
+          <span class="ultimo-meta"><span class="ultimo-quem"></span> <code class="ultimo-id"></code></span>
+        </li>
+      </template>
       <script type="module" src="estado.js"></script>
     </section>
 

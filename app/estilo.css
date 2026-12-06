@@ -628,6 +628,79 @@ input {
   white-space: nowrap;
 }
 
+/* ---------------------------------------------------------------- ultimos comandos */
+
+.ultimos {
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--hairline-violet);
+  border-radius: var(--rounded-xl);
+  background: var(--primary);
+  list-style: none;
+}
+
+.ultimos:empty {
+  display: none;
+}
+
+.vazio:empty {
+  display: none;
+}
+
+/* a hora tem sempre a mesma largura (so HH:MM:SS), entao a acao alinha em todas as linhas */
+.ultimo {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: baseline;
+  gap: var(--spacing-xs) var(--spacing-sm);
+  padding: var(--spacing-md) var(--spacing-lg);
+}
+
+.ultimo + .ultimo {
+  border-top: 1px solid var(--hairline-violet);
+}
+
+/* o dia vem numa linha propria, antes do primeiro comando dele */
+.ultimo-dia {
+  padding: var(--spacing-md) var(--spacing-lg) 0;
+  color: var(--on-dark-muted);
+  font: var(--caption);
+}
+
+.ultimo-dia:not(:first-child) {
+  border-top: 1px solid var(--hairline-violet);
+}
+
+.ultimo-hora {
+  color: var(--on-dark-muted);
+  font: var(--code-sm);
+}
+
+.ultimo-acao {
+  font: var(--body-strong);
+}
+
+/* o chip so quebra em ultimo caso */
+.ultimo-situacao {
+  justify-self: end;
+  margin-right: calc(-1 * var(--spacing-sm));
+}
+
+/* a legenda ocupa a linha toda; se nao couber, o cmd_id desce inteiro, sem separador sobrando */
+.ultimo-meta {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  column-gap: var(--spacing-sm);
+  color: var(--on-dark-muted);
+  font: var(--caption);
+}
+
+.ultimo-id {
+  font: var(--code-sm);
+  white-space: nowrap;
+}
+
 /* dado com mais de 50 s: tudo cinza, e a idade escrita ao lado (stale no DESIGN.md) */
 .estado.velha .estado-frase,
 .estado.velha .estado-detalhe,
@@ -639,20 +712,28 @@ input {
 .estado.velha .zona-estado,
 .estado.velha .sensor,
 .estado.velha .conexao dt,
-.estado.velha .conexao dd {
+.estado.velha .conexao dd,
+.estado.velha .cmd-linha,
+.estado.velha .cmd-meta,
+.estado.velha .ultimo-hora,
+.estado.velha .ultimo-dia,
+.estado.velha .ultimo-acao,
+.estado.velha .ultimo-meta {
   color: var(--stale);
 }
 
 .estado.velha .chip,
 .estado.velha .zona.em-alarme .zona-estado,
-.estado.velha .sensor.acusou {
+.estado.velha .sensor.acusou,
+.estado.velha .cmd-situacao {
   background: var(--surface-night);
   color: var(--stale);
 }
 
 .estado.velha .etiqueta,
 .estado.velha .faixa-atencao,
-.estado.velha .conexao dd.alerta {
+.estado.velha .conexao dd.alerta,
+.estado.velha .cmd-situacao.problema {
   background: var(--primary);
   box-shadow: inset 0 0 0 1px var(--stale);
   color: var(--stale);
@@ -723,6 +804,7 @@ input {
   .sensor.acusou,
   .zona.em-alarme .zona-estado,
   .conexao dd.alerta,
+  .cmd-situacao,
   .abas a[aria-current="page"] {
     outline: 2px solid CanvasText;
   }
