@@ -44,7 +44,7 @@ Abra `http://localhost:8000/api/saude`. A lista `problemas` diz o que falta no `
 
 O painel (a pasta `app/` da raiz do repositório) abre em `http://localhost:8000`, servido pelo próprio backend. Sem a pasta, a API funciona igual.
 
-Para o celular acessar: mesmo Wi-Fi do PC e o endereço `http://IP-DO-PC:8000`. Rode **um processo só** (sem `--workers`): cada processo abriria a sua própria conexão MQTT.
+Para o celular acessar: pelo túnel https do `cloudflared` (com o microfone; passo a passo em [`app/LEIAME.md`](../app/LEIAME.md)) ou, na mesma rede, pelo endereço `http://IP-DO-PC:8000` (sem o microfone). Rode **um processo só** (sem `--workers`): cada processo abriria a sua própria conexão MQTT.
 
 ## O arquivo .env
 
@@ -166,7 +166,7 @@ G6_BANCO=exemplo.sqlite3 uvicorn g6.app:cria_app --factory --port 8000
 - **Hora do evento**: a hora que a ESP32 mandou. Se a ESP32 ainda não tinha relógio (`hora` 0), vale a hora de chegada menos o tempo que o evento esperou na fila (`espera_ms`).
 - **Histórico**: ao ligar e toda vez que o MQTT volta depois de cair, o backend busca no HTTP do Adafruit IO os eventos das últimas 24 h. O `event_id` impede duplicar; a conexão é identificada por `boot` + `ligada_s`.
 - **Alerta**: só para disparo recente (até 10 min). Evento antigo recuperado do histórico entra no banco mas não manda WhatsApp de madrugada. Textos na hora de Brasília, mesmo com o servidor em UTC.
-- **Segurança**: acessos separados (a ESP32 e o backend usam a chave do Adafruit IO; a pessoa usa só o login do app e nunca vê essa chave), senha guardada como hash PBKDF2 (200 mil iterações), token JWT de 12 h, desarme com senha de novo, chaves só no `.env`. O CORS fica aberto porque o app usa token, não cookie. Para abrir o backend na internet, use HTTPS na frente (um túnel ou proxy com certificado).
+- **Segurança**: acessos separados (a ESP32 e o backend usam a chave do Adafruit IO; a pessoa usa só o login do app e nunca vê essa chave), senha guardada como hash PBKDF2 (200 mil iterações), token JWT de 12 h, desarme com senha de novo, chaves só no `.env`. O CORS fica aberto porque o app usa token, não cookie. Para abrir o backend na internet, use HTTPS na frente (um túnel ou proxy com certificado). O login não limita tentativas, e cada senha errada de um usuário existente ocupa o backend por uns 0,3 s: com o túnel aberto, use uma frase longa, de quatro palavras ou mais, e nunca a senha de teste.
 
 ## Limites conhecidos
 
