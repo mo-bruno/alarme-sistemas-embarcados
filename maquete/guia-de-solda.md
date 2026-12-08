@@ -2,14 +2,14 @@
 
 ## Resumo
 
-Faltam cerca de 250 pontos de solda, em oito tipos de peça. Para uma pessoa são umas 7 horas; com dois ferros, perto de 4. Só os rabichos que passam pelo piso e as fitas de LED dependem da maquete impressa.
+Faltam cerca de 240 pontos de solda, em oito tipos de peça. Para uma pessoa são umas 7 horas; com dois ferros, perto de 4. Só os rabichos que passam pelo piso e as fitas de LED dependem da maquete impressa.
 
 | Peça                                          | Qtde.      | Pontos de solda | Quando                              | Seção              |
 |-----------------------------------------------|------------|-----------------|-------------------------------------|--------------------|
 | Placa de potência: PC817 e resistores         | 1          | feita em 2/12   | —                                   | Placa de potência  |
 | Placa de potência: fios de entrada e de saída | 1          | 15              | agora                               | Placa de potência  |
-| Módulos MOSFET                                | 3          | 15              | agora                               | MOSFET e 12 V      |
-| Diodo da sirene                               | 1          | 2               | agora                               | MOSFET e 12 V      |
+| Módulos MOSFET: só o gatilho; o resto é borne | 3          | 3               | agora                               | MOSFET e 12 V      |
+| Diodo da sirene, no borne                     | 1          | 0               | agora                               | MOSFET e 12 V      |
 | Plugues Pmod                                  | 4          | 80              | agora                               | Plugues Pmod       |
 | Plugue do cabo de cada zona                   | 4          | 32              | agora                               | Cabos das zonas    |
 | Caixas de passagem: placa, cabo e resistores  | 4          | 38              | agora                               | Caixas de passagem |
@@ -41,7 +41,7 @@ Cortem e descasquem tudo antes de ligar o ferro: soldar fica sendo só soldar. T
 | Diodo 1N4007                     | 1             | sirene                                                                                            |
 | Jumper macho-fêmea               | 2             | pernas do FSR                                                                                     |
 | Termorretrátil de 2 mm           | uns 60 cm     | um pedaço de 1 cm em cada solda de fio solto                                                      |
-| Termorretrátil de 4 a 6 mm       | uns 20 cm     | emendas com dois fios juntos e o diodo da sirene                                                  |
+| Termorretrátil de 4 a 6 mm       | uns 20 cm     | emendas com dois fios juntos                                                                      |
 | Cola quente, fita crepe e caneta | —             | alívio de tração e etiquetas                                                                      |
 
 Lista de corte:
@@ -52,9 +52,9 @@ Lista de corte:
 | JXADC até a placa de potência: sirene, estrobo, cerca e GND | 4     | 50 cm                           | 3 mm nas duas pontas                             |
 | Cabos das zonas, inteiros                                   | 4     | 90 cm (Z1, Z2) e 70 cm (Z3, Z4) | 3 cm de capa e 3 mm de cada fio, nas duas pontas |
 | Rabichos dos sensores                                       | 21    | 25 cm                           | 3 mm nas duas pontas                             |
-| Placa de potência até cada MOSFET: +12 V, GND e gatilho     | 9     | 15 cm                           | 3 mm                                             |
-| MOSFET do estrobo até a luminária                           | 4     | 60 cm                           | 3 mm; vão em pares, dois condutores por polo     |
-| MOSFET da cerca até a fita                                  | 2     | 60 cm                           | 3 mm                                             |
+| Placa de potência até cada MOSFET: +12 V, GND e gatilho     | 9     | 15 cm                           | 3 mm na placa e no TRIG; 6 mm no borne           |
+| MOSFET do estrobo até a luminária                           | 4     | 60 cm                           | 6 mm no borne, 3 mm na fita; dois por polo       |
+| MOSFET da cerca até a fita                                  | 2     | 60 cm                           | 6 mm no borne, 3 mm na fita                      |
 | Barramentos das caixas, sem capa                            | 19    | 3 cm                            | inteiro                                          |
 | Pontes entre as fileiras do estrobo                         | 10    | 2 cm                            | 2 mm em cada ponta                               |
 
@@ -98,6 +98,20 @@ No desenho: a solda certa, as quatro erradas com o conserto de cada uma, o fio n
 
 ## Placa de potência
 
+Tudo desta seção e da próxima se faz na bancada, antes de colar qualquer peça no painel:
+
+1.  Conferir a placa com o multímetro (abaixo).
+
+2.  Soldar os 15 fios na placa: primeiro os 9 curtos, depois os 2 da fonte e por último os 4 compridos, que assim não atrapalham.
+
+3.  Testar a placa com a fonte ligada, ainda sem os MOSFET.
+
+4.  Preparar os módulos MOSFET e ligar as cargas (próxima seção), testando canal por canal.
+
+5.  Só então colar tudo no painel, como no passo 10 do manual de montagem.
+
+Nenhum fio desta placa vai para a protoboard. Os 4 de 50 cm são os mesmos do plugue JXADC: uma ponta no plugue, a outra aqui.
+
 A placa soldada em 2/12 precisa de duas conferências e dos 15 fios que saem dela: 4 vêm do plugue JXADC, 2 da fonte de 12 V e 9 vão para os três módulos MOSFET.
 
 Antes de qualquer fio, com o multímetro no bip e nada ligado:
@@ -138,33 +152,41 @@ Nos desenhos, a placa por cima com o destino de cada fio e por baixo, do lado da
 
 ![A mesma placa por baixo, do lado da solda, espelhada, com as colunas numeradas de 16 a 1](figuras/guia-de-solda/image4.png)
 
+No desenho seguinte, o caminho inteiro: do plugue JXADC e da fonte até cada carga, com o comprimento de cada fio e onde é solda ou parafuso.
+
+![Caminho dos fios de potência: 4 fios de 50 cm do plugue JXADC e 2 do rabicho da fonte até a placa de potência; 3 fios de 15 cm (+12 V, GND e gatilho) da placa até cada um dos três módulos MOSFET; e do OUT de cada módulo à fita do muro (2 fios de 60 cm), à luminária (4 fios de 60 cm) e à sirene, com o diodo no borne](figuras/guia-de-solda/potencia-caminho.png)
+
 ## MOSFET, sirene e fonte de 12 V
 
-Cada módulo MOSFET recebe cinco fios: três da placa de potência (+12 V, GND dos 12 V e gatilho) e dois da carga, no OUT+ e no OUT−. Os três módulos são iguais.
+Os módulos são XY-MOS, cada um com dois MOSFET. O VIN e o OUT são bornes de parafuso, e a única solda é a do gatilho, no J1. Os nomes (VIN+, VIN−, OUT+, OUT−, GND e TRIG/PWM) estão impressos só atrás; pela frente, cada borne fica em cima dos furos de mesmo nome. Os três módulos são iguais.
 
 Em cada módulo:
 
-1.  Antes de soldar, multímetro no bip entre o VIN− e o GND do gatilho. Na maioria desses módulos os dois apitam, porque são o mesmo ponto: aí o GND do gatilho fica sem fio. Se não apitar, solde um fio curto do GND do gatilho ao VIN− no próprio módulo.
+1.  Separem os módulos que vieram juntos dobrando na linha branca, com um alicate de cada lado: eles vão em coluna no painel.
 
-2.  Solde os três fios de 15 cm que vêm da placa de potência: branco-laranja no VIN+, laranja no VIN− e azul no TRIG.
+2.  Multímetro no bip entre o GND do J1 e o VIN−. Se apitar, que é o normal nesse módulo, o GND do J1 fica sem fio. Se não apitar, soldem um fio curto do GND do J1 ao VIN−.
 
-3.  Solde os dois fios da carga, como na tabela.
+3.  Soldem o fio azul (gatilho) que vem da placa de potência num furo TRIG/PWM: ele entra pela frente e a solda fica atrás.
 
-| Módulo  | OUT+                   | OUT−                | Fio                                                  | Quando                                            |
-|---------|------------------------|---------------------|------------------------------------------------------|---------------------------------------------------|
-| sirene  | fio vermelho da sirene | fio preto da sirene | os da própria sirene; se não chegarem, emendem 30 cm | agora, com o diodo                                |
-| estrobo | \+ das seis fileiras   | − das seis fileiras | 4 de 60 cm: dois condutores juntos em cada polo      | agora no módulo; na luminária depois da impressão |
-| cerca   | \+ da fita do muro     | − da fita do muro   | 2 de 60 cm                                           | agora no módulo e na ponta da fita                |
+4.  Parafusem os outros dois fios de 15 cm: branco-laranja no VIN+ e laranja no VIN−. Descasquem 6 mm, apertem e puxem o fio para conferir.
 
-O diodo 1N4007 fica entre os dois fios da sirene, com a faixa no fio vermelho. Ele absorve o pico de tensão que a sirene devolve ao desligar; virado ao contrário, vira um curto no instante em que ela liga.
+5.  Parafusem a carga no OUT+ e no OUT−, como na tabela.
+
+| Módulo  | OUT+                                                  | OUT−                                         | Fio                                                  | Quando                                            |
+|---------|-------------------------------------------------------|----------------------------------------------|------------------------------------------------------|---------------------------------------------------|
+| sirene  | fio vermelho da sirene e a perna do diodo com a faixa | fio preto da sirene e a outra perna do diodo | os da própria sirene; se não chegarem, emendem 30 cm | agora                                             |
+| estrobo | \+ das seis fileiras                                  | − das seis fileiras                          | 4 de 60 cm: dois condutores juntos em cada polo      | agora no módulo; na luminária depois da impressão |
+| cerca   | \+ da fita do muro                                    | − da fita do muro                            | 2 de 60 cm                                           | agora no módulo e na ponta da fita                |
+
+O diodo 1N4007 da sirene vai no próprio borne, sem solda: a perna do lado da faixa no OUT+, junto com o fio vermelho, e a outra no OUT−, junto com o preto. Ele absorve o pico de tensão que a sirene devolve ao desligar; virado ao contrário, vira um curto no instante em que ela liga.
 
 A fonte precisa dar pelo menos 2 A: o estrobo puxa 1,1 A, a cerca 0,4 A e a sirene o resto. Confiram na etiqueta dela.
 
-Teste de cada canal, com a fonte ligada: encostem o fio de entrada do canal na placa de potência no 3,3 V de um Pmod, com o GND da Basys ligado. A carga liga enquanto encosta e desliga quando solta. Na sirene, um segundo basta.
+Teste de cada canal, com a fonte ligada: encostem o fio de entrada do canal na placa de potência no 3,3 V de um Pmod, com o GND da Basys ligado. A carga liga enquanto encosta e desliga quando solta, e o LED do módulo deve acender junto. Na sirene, um segundo basta.
 
-No desenho: o módulo com os cinco fios, a carga de cada um e o diodo da sirene.
+No desenho: o módulo visto por trás, com o nome de cada furo, os cinco passos e o diodo da sirene no borne.
 
-![Módulo MOSFET visto por cima com VIN+, VIN−, TRIG, GND, OUT+ e OUT−; a carga de cada um dos três módulos; e o diodo 1N4007 entre os fios da sirene, com a faixa no fio vermelho](figuras/guia-de-solda/image5.png)
+![Módulo XY-MOS visto por trás: VIN+ e VIN− de um lado, OUT+ e OUT− do outro, e no J1 os furos de GND e de TRIG/PWM; os cinco passos de cada módulo; e a sirene com o diodo 1N4007 no borne OUT, com a faixa no OUT+](figuras/guia-de-solda/mosfet-xy-mos.png)
 
 ## Plugues Pmod
 
