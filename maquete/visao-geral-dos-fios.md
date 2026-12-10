@@ -34,4 +34,4 @@ As figuras 5 a 8 são o mapa da protoboard. O passo a passo para montá-la está
 
 ## 8. Protoboard: a ESP32 (plugues JC e JXADC)
 
-![ESP32 de 30 pinos nas colunas 44 a 58, com os sinais do JC e do JXADC, o VIN na trilha de 5 V e o PC817 do reset](figuras/fios/8_protoboard_ESP32.png)
+![ESP32 de 38 pinos nas colunas 43 a 61, com os sinais do JC e do JXADC todos do lado do EN, o V5 na trilha de 5 V e o PC817 do reset](figuras/fios/8_protoboard_ESP32.png)

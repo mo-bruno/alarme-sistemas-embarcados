@@ -206,7 +206,7 @@ set_property PACKAGE_PIN C15 [get_ports pres4]
 
 ##Pmod Header JC
 ##Sch name = JC1
-## ESP32 GPIO16 (RX2): quadro serial
+## ESP32 GPIO14: quadro serial (RX da Serial2)
 set_property PACKAGE_PIN K17 [get_ports dados_tx]
 	set_property IOSTANDARD LVCMOS33 [get_ports dados_tx]
 ##Sch name = JC2
@@ -237,7 +237,7 @@ set_property PACKAGE_PIN P17 [get_ports disarm_req]
 	set_property IOSTANDARD LVCMOS33 [get_ports disarm_req]
 	set_property PULLDOWN true [get_ports disarm_req]
 ##Sch name = JC10
-## ESP32 GPIO4: heartbeat
+## ESP32 GPIO13: heartbeat
 set_property PACKAGE_PIN R18 [get_ports hb]
 	set_property IOSTANDARD LVCMOS33 [get_ports hb]
 	set_property PULLDOWN true [get_ports hb]

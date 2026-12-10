@@ -76,14 +76,14 @@ E assim que se faz o primeiro teste com a Basys.
 4. LIGACAO COM A BASYS (conector JC)
 --------------------------------------------------------------------------------
   Basys          sinal        sentido          ESP32
-  JC1  (K17)     DADOS_TX     Basys -> ESP32   GPIO16 (RX2)
+  JC1  (K17)     DADOS_TX     Basys -> ESP32   GPIO14 (RX da Serial2)
   JC2  (M18)     EVT_REQ      Basys -> ESP32   GPIO34
   JC3  (N17)     CMD_ACK      Basys -> ESP32   GPIO32
   JC4  (P18)     CMD_RES      Basys -> ESP32   GPIO33
   JC7  (L17)     EVT_ACK      ESP32 -> Basys   GPIO25
   JC8  (M19)     ARM_REQ      ESP32 -> Basys   GPIO26
   JC9  (P17)     DISARM_REQ   ESP32 -> Basys   GPIO27
-  JC10 (R18)     HB           ESP32 -> Basys   GPIO4
+  JC10 (R18)     HB           ESP32 -> Basys   GPIO13
   GND do JC      terra                         GND
   JXADC1 (J3)    MODO_DEG     Basys -> ESP32   GPIO35   (opcional)
 
@@ -98,17 +98,18 @@ No JC, olhando a placa de frente e contando a partir da ponta do 3,3 V:
   do fio.
 - O lugar de cada fio na protoboard, furo a furo, esta na figura 8
   (maquete/figuras/fios/8_protoboard_ESP32.png) e no guia de solda, secao
-  "Protoboard da central". Na placa de 30 pinos, RX2 e D4 ficam do lado
-  oposto aos outros sinais.
-- O VIN da ESP32 alimenta a trilha de 5 V das zonas 1 e 2: ela fica no USB
-  sempre que o alarme estiver ligado.
+  "Protoboard da central", feita para a ESP32 de 38 pinos do grupo (USB-C).
+- O pino de 5 V da ESP32 (V5 na placa de 38 pinos, VIN na de 30) alimenta a
+  trilha de 5 V das zonas 1 e 2: ela fica no USB sempre que o alarme estiver
+  ligado.
 - JXADC2 (REINICIA_ESP) so e ligado na montagem final, pelo PC817, no pino EN.
   Durante o desenvolvimento esse fio fica solto.
-- O GPIO17 fica livre.
-- Vale para a ESP32 DevKit com modulo WROOM (a comum, de 30 ou 38 pinos). Em
-  placa com modulo WROVER os GPIO16 e 17 sao da memoria: avisar antes de ligar.
-- Nas placas de 30 pinos os furos vem marcados como RX2 (GPIO16), D34, D32, D33,
-  D25, D26, D27 e D4.
+- Todos os pinos usados ficam do lado do EN, na placa de 30 e na de 38 pinos.
+  Na de 38, a protoboard so deixa furo livre desse lado: por isso o RX e o
+  GPIO14 (e nao o 16, RX2) e o heartbeat e o GPIO13 (e nao o 4).
+- Nunca ligar nada no GPIO12 (pino de boot) nem nos SD2, SD3 e CMD (memoria).
+- Os furos vem marcados como G34, G35, G32, G33, G25, G26, G27, G14 e G13 na
+  placa de 38 pinos, e como D34, D35, D32, D33, D25, D26, D27, D14 e D13 na de 30.
 
 --------------------------------------------------------------------------------
 5. MONITOR SERIAL
@@ -276,12 +277,12 @@ servidor de verdade.
 10. SE DER ERRADO
 --------------------------------------------------------------------------------
 "FPGA: sem quadros" a cada 5 s
-   Mandar x. "0 bytes crus": conferir o fio JC1 -> GPIO16, o GND em comum e se a
+   Mandar x. "0 bytes crus": conferir o fio JC1 -> GPIO14, o GND em comum e se a
    Basys esta gravada. Vieram bytes que nao comecam com A5: mandar o print.
 Quadros "ruins" subindo
    Mau contato no JC1 ou no GND, ou fio comprido demais.
 LD15 da Basys apagado
-   Fio GPIO4 -> JC10 ou GND.
+   Fio GPIO13 -> JC10 ou GND.
 Pedido da "sem_resposta"
    LD15 esta aceso? Sem heartbeat o FPGA ignora pedidos. Depois, fios JC8/JC9
    (pedido) e JC3 (CMD_ACK).

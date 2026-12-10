@@ -120,11 +120,11 @@ void loop() {
     espia_falta = 0;
     Serial.printf("Serial do FPGA, %u bytes crus (um quadro tem 13 e comeca com A5):", (unsigned)espia_n);
     for (int i = 0; i < espia_n; i++) Serial.printf("%s%02X", i % 13 == 0 ? "\n  " : " ", (unsigned)espia_buf[i]);
-    Serial.println(espia_n == 0 ? " nenhum. O fio JC1 -> GPIO16 esta ligado? O FPGA esta gravado?" : "");
+    Serial.println(espia_n == 0 ? " nenhum. O fio JC1 -> GPIO14 esta ligado? O FPGA esta gravado?" : "");
   }
   if (!fpga_ok && millis() - t_aviso >= 5000) {           // ajuda na bancada
     t_aviso = millis();
-    Serial.printf("FPGA: sem quadros (bons: %lu, ruins: %lu). Confira JC1 -> GPIO16 e o GND em comum.\n",
+    Serial.printf("FPGA: sem quadros (bons: %lu, ruins: %lu). Confira JC1 -> GPIO14 e o GND em comum.\n",
                   (unsigned long)quadros_ok, (unsigned long)quadros_ruins);
   }
   delay(5);

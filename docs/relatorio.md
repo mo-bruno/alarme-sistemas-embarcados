@@ -226,11 +226,11 @@ A ESP32 só observa e pede: ela recebe o estado completo do FPGA por um quadro s
 
 | Sinal               | Sentido                     | Função                                                                           |
 |---------------------|-----------------------------|----------------------------------------------------------------------------------|
-| DADOS_TX            | FPGA → ESP32 (GPIO16, RX2)  | Quadro serial de 13 bytes, 115200 bps                                            |
+| DADOS_TX            | FPGA → ESP32 (GPIO14)       | Quadro serial de 13 bytes, 115200 bps                                            |
 | EVT_REQ / EVT_ACK   | FPGA → ESP32 / ESP32 → FPGA | O estado mudou; a ESP32 confirma com um pulso de 1 ms depois de um quadro válido |
 | ARM_REQ, DISARM_REQ | ESP32 → FPGA                | Pedido autorizado pela aplicação, segurado até a resposta                        |
 | CMD_ACK + CMD_RES   | FPGA → ESP32                | Pedido processado; 1 = aceito, 0 = recusado                                      |
-| HB                  | ESP32 → FPGA                | Heartbeat: o pino inverte a cada 500 ms                                          |
+| HB                  | ESP32 → FPGA (GPIO13)       | Heartbeat: o pino inverte a cada 500 ms                                          |
 | MODO_DEG            | FPGA → ESP32                | Em 1 enquanto houver zona degradada ou isolada                                   |
 | REINICIA_ESP        | FPGA → PC817 no EN da ESP32 | Reset externo quando o heartbeat para                                            |
 
