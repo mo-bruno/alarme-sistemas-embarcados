@@ -9,14 +9,16 @@
 #endif
 
 // ---- pinos (os mesmos do PROTOCOLO_ESP32.txt) --------------------------------
-#define PINO_DADOS_RX    16   // JC1  DADOS_TX do FPGA -> RX2 da ESP32
+// Todos do lado do EN da placa (de 30 ou de 38 pinos): na de 38, e o unico lado
+// com furo livre na protoboard. Por isso o RX e o GPIO14, e nao o 16 (RX2).
+#define PINO_DADOS_RX    14   // JC1  DADOS_TX do FPGA -> RX da Serial2
 #define PINO_EVT_REQ     34   // JC2  FPGA -> ESP32
 #define PINO_CMD_ACK     32   // JC3  FPGA -> ESP32
 #define PINO_CMD_RES     33   // JC4  FPGA -> ESP32
 #define PINO_EVT_ACK     25   // JC7  ESP32 -> FPGA
 #define PINO_ARM_REQ     26   // JC8  ESP32 -> FPGA
 #define PINO_DISARM_REQ  27   // JC9  ESP32 -> FPGA
-#define PINO_HB           4   // JC10 ESP32 -> FPGA (heartbeat)
+#define PINO_HB          13   // JC10 ESP32 -> FPGA (heartbeat)
 #define PINO_MODO_DEG    35   // JXADC1 FPGA -> ESP32
 #define PINO_LED          2   // LED da placa: aceso = MQTT conectado
 

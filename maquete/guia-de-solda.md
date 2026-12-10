@@ -260,7 +260,7 @@ No desenho: a ordem das cores e o plugue pronto, visto de cima.
 
 A protoboard junta tudo o que não é de 12 V. Por cima chegam os jumpers dos plugues das zonas, por baixo os fios de 25 cm dos plugues Pmod, e na ponta direita fica a ESP32. Nenhum fio de 12 V passa por ela.
 
-As trilhas de cima são o 5 V e o GND das zonas; as de baixo, o 3,3 V e o GND da Basys. Um fio liga as duas trilhas de GND na ponta esquerda. O 5 V vem do pino VIN da ESP32: sem ela no USB, os sensores das zonas 1 e 2 ficam sem alimentação.
+As trilhas de cima são o 5 V e o GND das zonas; as de baixo, o 3,3 V e o GND da Basys. Um fio liga as duas trilhas de GND na ponta esquerda. O 5 V vem do pino de 5 V da ESP32 (V5 na placa do grupo; VIN nas de 30 pinos): sem ela no USB, os sensores das zonas 1 e 2 ficam sem alimentação.
 
 Material: 8 resistores de 1 kΩ para as zonas, 9 de 1 kΩ para os sinais da ESP32, um PC817 e um resistor de 330 Ω para o reset.
 
@@ -268,15 +268,15 @@ Material: 8 resistores de 1 kΩ para as zonas, 9 de 1 kΩ para os sinais da ESP3
 
 2.  Montem as zonas 1 e 2 pela figura 6 (colunas 1 a 18) e as zonas 3 e 4 pela figura 7 (colunas 19 a 36).
 
-3.  Encaixem a ESP32 pela figura 8: USB para a direita, pinos nas fileiras b e i, das colunas 44 a 58. Sobra um furo livre por pino, na fileira a em cima e na j embaixo, rente à borda da placa; o terminal entra um pouco inclinado.
+3.  Encaixem a ESP32 pela figura 8: é a do grupo, de 38 pinos, com o USB-C para a direita e os pinos nas fileiras a e i, das colunas 43 a 61. Ela é larga e só deixa furo livre embaixo, na fileira j, rente à borda da placa. Por isso o firmware usa só pinos do lado do EN: o JC1 vai no G14 e o JC10 no G13, e nada é ligado no lado de cima.
 
-4.  Liguem o VIN (j58) na trilha de 5 V, com um fio por cima da placa, e o GND (j57) no GND de baixo. O 3V3 da ESP32 (a58) fica vazio: nunca na trilha de 3,3 V, que é da Basys.
+4.  Liguem o V5 (j61) na trilha de 5 V, com um fio por cima da placa, sem apertar o RST, e o GND (j56) no GND de baixo. Ficam vazios: o 3V3 (j43), que nunca vai na trilha de 3,3 V da Basys; o G12 (j55), que é pino de boot; e o SD2, o SD3 e o CMD (j58 a j60), que são da memória.
 
-5.  Soldem um resistor de 1 kΩ na ponta de cada um dos 9 sinais (os 8 do JC e o JXADC1): termorretrátil cobrindo a solda e o corpo do resistor, e a outra perna cortada com 7 mm. Essa perna é o pino, então estes fios não precisam do pino macho. Sete entram embaixo, de j47 a j53; o JC1 e o JC10 passam por cima da placa até a53 e a54. O GND do JC vai na trilha de GND de baixo.
+5.  Soldem um resistor de 1 kΩ na ponta de cada um dos 9 sinais (os 8 do JC e o JXADC1): termorretrátil cobrindo a solda e o corpo do resistor, e a outra perna cortada com 7 mm. Essa perna é o pino, então estes fios não precisam do pino macho. Todos entram embaixo: de j47 a j54 e em j57. O GND do JC vai na trilha de GND de baixo.
 
 6.  Encaixem o PC817 do reset nas colunas 39 e 40, atravessando o vão, com a bolinha (pino 1) em cima, à direita, no e40. O JXADC2 leva 330 Ω na ponta, do mesmo jeito, e entra no a40. Um jumper liga o a39 (pino 2) ao GND de cima, outro liga o j39 (pino 3) ao GND de baixo, e um terceiro liga o j40 (pino 4) ao j44, que é o EN da ESP32. É o mesmo circuito dos canais da placa de potência. Sem um PC817 sobrando, o JXADC2 fica solto: a ESP32 funciona igual e só perde o reset pela Basys.
 
-Teste, tudo desligado: o VIN não apita com o GND; o 3V3 da ESP32 não apita com a trilha de 3,3 V; o VIN apita até a trilha de 5 V na coluna 3; e cada sinal mede cerca de 1 kΩ do pino do plugue Pmod até o pino da ESP32.
+Teste, tudo desligado: o V5 não apita com o GND; o 3V3 da ESP32 não apita com a trilha de 3,3 V; o V5 apita até a trilha de 5 V na coluna 3; e cada sinal mede cerca de 1 kΩ do pino do plugue Pmod até o pino da ESP32.
 
 Nos desenhos: como a protoboard liga as coisas, as zonas 1 e 2, as zonas 3 e 4 e a ESP32.
 
@@ -286,7 +286,7 @@ Nos desenhos: como a protoboard liga as coisas, as zonas 1 e 2, as zonas 3 e 4 e
 
 ![Mapa furo a furo da protoboard para as zonas 3 e 4, colunas 19 a 36](figuras/fios/7_protoboard_JB.png)
 
-![ESP32 de 30 pinos nas colunas 44 a 58, com o USB para a direita: os sinais do JC e o JXADC1 com 1 kΩ na ponta, sete nos furos j47 a j53 e dois por cima da placa até a53 e a54; VIN na trilha de 5 V, GND no GND de baixo e o 3V3 vazio; e o PC817 do reset nas colunas 39 e 40, com o JXADC2 e 330 Ω no pino 1 e o pino 4 no EN](figuras/fios/8_protoboard_ESP32.png)
+![ESP32 de 38 pinos nas colunas 43 a 61, com o USB-C para a direita: os 9 sinais do JC e do JXADC1 com 1 kΩ na ponta, nos furos j47 a j54 e j57; V5 na trilha de 5 V por cima da placa, GND no GND de baixo; 3V3, G12, SD2, SD3 e CMD vazios; e o PC817 do reset nas colunas 39 e 40, com o JXADC2 e 330 Ω no pino 1 e o pino 4 no EN](figuras/fios/8_protoboard_ESP32.png)
 
 ## Caixas de passagem
 
@@ -405,7 +405,7 @@ Nenhuma peça encosta na Basys antes de passar pelo bip do multímetro. Na hora 
 | Placa de potência          | +12 V não apita com GND dos 12 V; colunas 1 a 7 não apitam com 10 a 16            | gatilho com 0 V parado e 11 a 12 V com 3,3 V na entrada do canal            |
 | MOSFET                     | VIN− com GND do gatilho decide se este leva fio                                   | a carga liga com 3,3 V na entrada do canal e desliga ao soltar              |
 | Plugues Pmod               | vizinhos não apitam; 3,3 V não apita com GND; cada fio apita até o seu pino       | encaixado pela bolinha, o alarme liga como antes                            |
-| Protoboard da ESP32        | VIN não apita com GND; 3V3 da ESP32 não apita com a trilha de 3,3 V; 1 kΩ por sinal | ESP32 no USB: a trilha de 5 V fica entre 4,5 e 5 V                          |
+| Protoboard da ESP32        | V5 não apita com GND; 3V3 da ESP32 não apita com a trilha de 3,3 V; 1 kΩ por sinal | ESP32 no USB: a trilha de 5 V fica entre 4,5 e 5 V                          |
 | Cabos das zonas            | cada fio apita de ponta a ponta; pinos vizinhos não apitam                        | —                                                                           |
 | Caixas, antes dos rabichos | pino 8 apita com 2 e 6; pinos 1 e 3 não apitam com GND; 4 e 5 não apitam com nada | —                                                                           |
 | Rabichos                   | cada fio apita até o seu pino; vizinhos não apitam                                | —                                                                           |

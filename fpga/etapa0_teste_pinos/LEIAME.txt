@@ -28,7 +28,7 @@ O QUE CADA LED MOSTRA
   LD12  EVT_ACK   (ESP32 GPIO25)
   LD13  ARM_REQ   (ESP32 GPIO26)
   LD14  DISARM_REQ(ESP32 GPIO27)
-  LD15  HB        (ESP32 GPIO4)
+  LD15  HB        (ESP32 GPIO13)
 
 O QUE CADA CHAVE LIGA
   SW0   sirene        SW1   estrobo       SW2   cerca        SW3   nevoa (LED)

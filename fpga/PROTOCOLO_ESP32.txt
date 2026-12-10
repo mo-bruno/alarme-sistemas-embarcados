@@ -7,14 +7,14 @@ Se a ESP32, a rede ou a nuvem cairem, o alarme local continua funcionando.
 
 FIOS (Pmod JC e JXADC da Basys 3)
   Sinal         Pino Basys   Sentido        ESP32
-  DADOS_TX      JC1  K17     FPGA -> ESP    GPIO16 (RX2)
+  DADOS_TX      JC1  K17     FPGA -> ESP    GPIO14 (RX da Serial2)
   EVT_REQ       JC2  M18     FPGA -> ESP    GPIO34
   CMD_ACK       JC3  N17     FPGA -> ESP    GPIO32
   CMD_RES       JC4  P18     FPGA -> ESP    GPIO33
   EVT_ACK       JC7  L17     ESP -> FPGA    GPIO25
   ARM_REQ       JC8  M19     ESP -> FPGA    GPIO26
   DISARM_REQ    JC9  P17     ESP -> FPGA    GPIO27
-  HB            JC10 R18     ESP -> FPGA    GPIO4
+  HB            JC10 R18     ESP -> FPGA    GPIO13
   MODO_DEG      JXADC1 J3    FPGA -> ESP    GPIO35
   REINICIA_ESP  JXADC2 L3    FPGA -> PC817  LED do optoacoplador (330 ohms em serie);
                                             o transistor do PC817 liga o EN da ESP32 ao GND
