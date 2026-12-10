@@ -94,7 +94,14 @@ No JC, olhando a placa de frente e contando a partir da ponta do 3,3 V:
 - Nao ligar o 3,3 V de uma placa na outra: cada uma tem a sua alimentacao.
 - O GND em comum e obrigatorio.
 - As duas placas trabalham em 3,3 V. Na bancada os fios podem ir direto; na
-  montagem final, um resistor de 1 k em serie em cada sinal.
+  montagem final, um resistor de 1 k em serie em cada sinal, soldado na ponta
+  do fio.
+- O lugar de cada fio na protoboard, furo a furo, esta na figura 8
+  (maquete/figuras/fios/8_protoboard_ESP32.png) e no guia de solda, secao
+  "Protoboard da central". Na placa de 30 pinos, RX2 e D4 ficam do lado
+  oposto aos outros sinais.
+- O VIN da ESP32 alimenta a trilha de 5 V das zonas 1 e 2: ela fica no USB
+  sempre que o alarme estiver ligado.
 - JXADC2 (REINICIA_ESP) so e ligado na montagem final, pelo PC817, no pino EN.
   Durante o desenvolvimento esse fio fica solto.
 - O GPIO17 fica livre.

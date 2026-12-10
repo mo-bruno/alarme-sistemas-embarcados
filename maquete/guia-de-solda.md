@@ -2,7 +2,7 @@
 
 ## Resumo
 
-Faltam cerca de 240 pontos de solda, em oito tipos de peça. Para uma pessoa são umas 7 horas; com dois ferros, perto de 4. Só os rabichos que passam pelo piso e as fitas de LED dependem da maquete impressa.
+Faltam cerca de 250 pontos de solda, em nove tipos de peça. Para uma pessoa são umas 7 horas; com dois ferros, perto de 4. Só os rabichos que passam pelo piso e as fitas de LED dependem da maquete impressa.
 
 | Peça                                          | Qtde.      | Pontos de solda | Quando                              | Seção              |
 |-----------------------------------------------|------------|-----------------|-------------------------------------|--------------------|
@@ -12,12 +12,13 @@ Faltam cerca de 240 pontos de solda, em oito tipos de peça. Para uma pessoa sã
 | Diodo da sirene, no borne                     | 1          | 0               | agora                               | MOSFET e 12 V      |
 | Plugues Pmod                                  | 4          | 80              | agora                               | Plugues Pmod       |
 | Plugue do cabo de cada zona                   | 4          | 32              | agora                               | Cabos das zonas    |
+| Resistor na ponta dos fios da ESP32           | 10         | 10              | agora                               | Protoboard         |
 | Caixas de passagem: placa, cabo e resistores  | 4          | 38              | agora                               | Caixas de passagem |
 | Rabichos, no lado do sensor                   | 7 sensores | 21              | depois de cada zona passar no teste | Rabichos           |
 | Rabichos, no lado da caixa                    | 4 zonas    | 25              | depois da impressão                 | Caixas de passagem |
 | Fitas de LED do estrobo e da cerca            | 2          | 24              | depois da impressão                 | Fitas de LED       |
 
-Não leva solda: a Basys, a ESP32, a protoboard da central, as pernas do FSR e o reed, que já vem com os dois fios.
+Não leva solda: a Basys, a ESP32, a própria protoboard, as pernas do FSR e o reed, que já vem com os dois fios.
 
 A ordem sugerida:
 
@@ -255,6 +256,38 @@ No desenho: a ordem das cores e o plugue pronto, visto de cima.
 
 ![Plugue de 8 pinos do cabo da zona na ordem T568B, do branco-laranja +5 V ao marrom presença, e o plugue pronto com termorretrátil em cada pino e cola quente até a capa](figuras/guia-de-solda/image11.png)
 
+## Protoboard da central
+
+A protoboard junta tudo o que não é de 12 V. Por cima chegam os jumpers dos plugues das zonas, por baixo os fios de 25 cm dos plugues Pmod, e na ponta direita fica a ESP32. Nenhum fio de 12 V passa por ela.
+
+As trilhas de cima são o 5 V e o GND das zonas; as de baixo, o 3,3 V e o GND da Basys. Um fio liga as duas trilhas de GND na ponta esquerda. O 5 V vem do pino VIN da ESP32: sem ela no USB, os sensores das zonas 1 e 2 ficam sem alimentação.
+
+Material: 8 resistores de 1 kΩ para as zonas, 9 de 1 kΩ para os sinais da ESP32, um PC817 e um resistor de 330 Ω para o reset.
+
+1.  Meçam cada trilha com o bip, de uma ponta à outra. Em algumas protoboards a trilha é cortada no meio; nesse caso, uma ponte de fio liga as duas metades.
+
+2.  Montem as zonas 1 e 2 pela figura 6 (colunas 1 a 18) e as zonas 3 e 4 pela figura 7 (colunas 19 a 36).
+
+3.  Encaixem a ESP32 pela figura 8: USB para a direita, pinos nas fileiras b e i, das colunas 44 a 58. Sobra um furo livre por pino, na fileira a em cima e na j embaixo, rente à borda da placa; o terminal entra um pouco inclinado.
+
+4.  Liguem o VIN (j58) na trilha de 5 V, com um fio por cima da placa, e o GND (j57) no GND de baixo. O 3V3 da ESP32 (a58) fica vazio: nunca na trilha de 3,3 V, que é da Basys.
+
+5.  Soldem um resistor de 1 kΩ na ponta de cada um dos 9 sinais (os 8 do JC e o JXADC1): termorretrátil cobrindo a solda e o corpo do resistor, e a outra perna cortada com 7 mm. Essa perna é o pino, então estes fios não precisam do pino macho. Sete entram embaixo, de j47 a j53; o JC1 e o JC10 passam por cima da placa até a53 e a54. O GND do JC vai na trilha de GND de baixo.
+
+6.  Encaixem o PC817 do reset nas colunas 39 e 40, atravessando o vão, com a bolinha (pino 1) em cima, à direita, no e40. O JXADC2 leva 330 Ω na ponta, do mesmo jeito, e entra no a40. Um jumper liga o a39 (pino 2) ao GND de cima, outro liga o j39 (pino 3) ao GND de baixo, e um terceiro liga o j40 (pino 4) ao j44, que é o EN da ESP32. É o mesmo circuito dos canais da placa de potência. Sem um PC817 sobrando, o JXADC2 fica solto: a ESP32 funciona igual e só perde o reset pela Basys.
+
+Teste, tudo desligado: o VIN não apita com o GND; o 3V3 da ESP32 não apita com a trilha de 3,3 V; o VIN apita até a trilha de 5 V na coluna 3; e cada sinal mede cerca de 1 kΩ do pino do plugue Pmod até o pino da ESP32.
+
+Nos desenhos: como a protoboard liga as coisas, as zonas 1 e 2, as zonas 3 e 4 e a ESP32.
+
+![Tirinhas internas da protoboard, o padrão de cada coluna de sinal e as quatro trilhas](figuras/fios/5_protoboard.png)
+
+![Mapa furo a furo da protoboard para as zonas 1 e 2, colunas 1 a 18](figuras/fios/6_protoboard_JA.png)
+
+![Mapa furo a furo da protoboard para as zonas 3 e 4, colunas 19 a 36](figuras/fios/7_protoboard_JB.png)
+
+![ESP32 de 30 pinos nas colunas 44 a 58, com o USB para a direita: os sinais do JC e o JXADC1 com 1 kΩ na ponta, sete nos furos j47 a j53 e dois por cima da placa até a53 e a54; VIN na trilha de 5 V, GND no GND de baixo e o 3V3 vazio; e o PC817 do reset nas colunas 39 e 40, com o JXADC2 e 330 Ω no pino 1 e o pino 4 no EN](figuras/fios/8_protoboard_ESP32.png)
+
 ## Caixas de passagem
 
 Cada caixa é um pedaço de placa ilhada de 13 × 8 furos, preso sob o piso do módulo, onde o cabo da zona encontra os rabichos dos dois sensores. Cada coluna ímpar leva um sinal; as pares ficam vazias, como margem contra ponte de solda.
@@ -365,13 +398,14 @@ No desenho: onde cortar, as pontes do estrobo e a ponta da cerca.
 
 ## Conferência final
 
-Nenhuma peça encosta na Basys antes de passar pelo bip do multímetro. Na hora de ligar tudo, a Basys vai primeiro, sozinha no USB, e a fonte de 12 V por último.
+Nenhuma peça encosta na Basys antes de passar pelo bip do multímetro. Na hora de ligar tudo, a Basys vai primeiro, sozinha no USB; depois a ESP32 no USB, que dá os 5 V das zonas 1 e 2; e a fonte de 12 V por último.
 
 | Peça                       | Com o bip, sem energia                                                            | Com energia                                                                 |
 |----------------------------|-----------------------------------------------------------------------------------|-----------------------------------------------------------------------------|
 | Placa de potência          | +12 V não apita com GND dos 12 V; colunas 1 a 7 não apitam com 10 a 16            | gatilho com 0 V parado e 11 a 12 V com 3,3 V na entrada do canal            |
 | MOSFET                     | VIN− com GND do gatilho decide se este leva fio                                   | a carga liga com 3,3 V na entrada do canal e desliga ao soltar              |
 | Plugues Pmod               | vizinhos não apitam; 3,3 V não apita com GND; cada fio apita até o seu pino       | encaixado pela bolinha, o alarme liga como antes                            |
+| Protoboard da ESP32        | VIN não apita com GND; 3V3 da ESP32 não apita com a trilha de 3,3 V; 1 kΩ por sinal | ESP32 no USB: a trilha de 5 V fica entre 4,5 e 5 V                          |
 | Cabos das zonas            | cada fio apita de ponta a ponta; pinos vizinhos não apitam                        | —                                                                           |
 | Caixas, antes dos rabichos | pino 8 apita com 2 e 6; pinos 1 e 3 não apitam com GND; 4 e 5 não apitam com nada | —                                                                           |
 | Rabichos                   | cada fio apita até o seu pino; vizinhos não apitam                                | —                                                                           |
