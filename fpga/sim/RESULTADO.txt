@@ -12,11 +12,11 @@ ok: filtro invertido: nivel alto = repouso
 ok: vibracao: 2 pulsos na janela nao valem
 ok: vibracao: pulsos espacados alem de 200 ms nao se somam
 ok: vibracao: 3 pulsos em 200 ms valem
-ok: vibracao: evidencia ainda guardada perto de 3 s
-ok: vibracao: evidencia some depois de 3 s
+ok: vibracao: evidencia ainda guardada perto de 11 s
+ok: vibracao: evidencia some depois de 11 s
 ok: som: um pulso para baixo vale
 ok: som: a sirene liga, mas o som que veio antes continua guardado
-ok: som: a evidencia guardada vence nos 3 s de sempre
+ok: som: a evidencia guardada vence nos 11 s de sempre
 ok: som: pulso novo ignorado com a sirene ligada
 ok: som: volta a valer sem a inibicao
 FIM: tb_sensores passou em todos os casos
@@ -184,16 +184,16 @@ ok: atraso zero, som e toque juntos: alarme NORMAL
 ok: toque: alarme e sirene na hora, ainda sem DEG
 ok: atraso zero, toque e depois som: degradado (o microfone nao ouve com a sirene)
 ok: atraso de 5 s, toque e depois som: alarme NORMAL
-ok: atraso de 5 s, som e depois toque: alarme NORMAL
+ok: som e toque 8 s depois: dentro do Tcorr de 10 s, alarme NORMAL
 ok: so o som: alarme, ainda dentro do Tcorr
 ok: so o som ate o Tcorr: degradado
 ok: so o toque ate o Tcorr: degradado
-ok: toque 2,5 s depois do som: fora do Tcorr, degradado
+ok: toque 10,5 s depois do som: fora do Tcorr, degradado
 ok: desarme: sirene desligada, DEG ainda guardado
 ok: som 0,1 s depois de a sirene parar: ignorado, e o BTNC reconhece o DEG
 ok: som 0,7 s depois: ja vale, e o arme e recusado com o sensor acusando
-ok: 3 s depois o som guardado vence e o arme e aceito
+ok: 11 s depois o som guardado vence e o arme e aceito
 ok: desarme: zona 4 de volta ao repouso
-ok: atraso de 3 s, toque e som 1,95 s depois, em 5 pontos do segundo: sempre NORMAL
+ok: atraso de 3 s, toque e som 1,95 s depois, em 3 pontos do segundo: sempre NORMAL
 ok: atraso de 2 s, a mesma manobra: a sirene chega antes do som, degradado
 FIM: tb_zona4 passou em todos os casos

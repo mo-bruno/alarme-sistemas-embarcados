@@ -22,8 +22,8 @@ end cond_z3;
 architecture Behavioral of cond_z3 is
 begin
 
--- Tcorr da zona 3, em ms (provisorio; tem de ser menor que os 3 s do bloco pulsos)
-tcorr <= std_logic_vector(to_unsigned(2000, 16));
+-- Tcorr da zona 3, em ms (tem de ser menor que os 11 s do bloco pulsos)
+tcorr <= std_logic_vector(to_unsigned(10000, 16));
 
 diag <= '1';
 

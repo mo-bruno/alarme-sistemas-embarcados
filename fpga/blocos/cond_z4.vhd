@@ -3,7 +3,7 @@
 -- e sensor de toque TTP223 (sensor B, em nivel).
 -- Com a sirene tocando o microfone e ignorado, senao a propria sirene
 -- dispararia a zona 4. O som que chegou ANTES da sirene continua guardado
--- (3 s, no bloco pulsos), para o toque poder confirmar dentro do Tcorr.
+-- (11 s, no bloco pulsos), para o toque poder confirmar dentro do Tcorr (10 s).
 -- Consequencia: com atraso zero a sirene comeca no primeiro sensor; se o
 -- primeiro for o toque, o som ja nao confirma e o alarme sai degradado.
 -- Depois que a sirene para, o microfone ainda fica meio segundo ignorado:
@@ -51,8 +51,8 @@ end process;
 
 surdo <= '1' when sirene = '1' or cauda > 0 else '0';
 
--- Tcorr da zona 4, em ms (provisorio; tem de ser menor que os 3 s do bloco pulsos)
-tcorr <= std_logic_vector(to_unsigned(2000, 16));
+-- Tcorr da zona 4, em ms (tem de ser menor que os 11 s do bloco pulsos)
+tcorr <= std_logic_vector(to_unsigned(10000, 16));
 
 diag <= '1';
 

@@ -82,7 +82,7 @@ Quando mudar um .vhd que esta no Block Design, o Vivado mostra a faixa
 tempo        Da um pulso a cada 1 ms (ms) e um a cada 1 s (um_seg). Todo bloco
              conta tempo por esses pulsos, no mesmo clk de 100 MHz.
 filtro       Limpa sinal de NIVEL: so muda depois de 20 ms estavel.
-pulsos       Limpa sensor de PULSO: conta pulsos em 200 ms e guarda 3 s.
+pulsos       Limpa sensor de PULSO: conta pulsos em 200 ms e guarda 11 s.
 chaves       Separa as 16 chaves: zonas, teste e atraso.
 botoes       Filtra os 5 botoes e gera um pulso por aperto.
 disparo      (aula) TRIG do ultrassom: 10 us a cada 0,1 s.
@@ -145,13 +145,13 @@ ESTROBO EM 30 HZ (mudado em 3/12, era 2,5 Hz). O estrobo conta ciclos de clk
 
 ZONA 4 E A SIRENE (corrigido em 3/12). Com a sirene tocando, e por mais 0,5 s
 depois que ela para, o microfone e ignorado: senao a sirene dispararia a zona 4.
-O som que chegou ANTES da sirene continua guardado pelos 3 s de sempre.
+O som que chegou ANTES da sirene continua guardado pelos 11 s de sempre.
   - Atraso zero: a sirene comeca no primeiro sensor. Som e depois toque (ou os
     dois juntos) = alarme normal. Toque e depois som = alarme degradado, porque
     o microfone ja nao ouve.
-  - Atraso de 3 s ou mais nas chaves (SW9 + SW10, por exemplo): a confirmacao
-    acontece antes da sirene, e vale qualquer ordem. Com 2 s nao basta: o atraso
-    conta nos pulsos de 1 s, entao "2 s" podem durar pouco mais de 1 s.
+  - Com atraso nas chaves, o toque e depois o som tambem confirma, desde que o
+    som chegue ANTES de a sirene ligar. O atraso conta nos pulsos de 1 s, entao
+    "3 s" nas chaves (SW9 + SW10) duram de 2 a 3 s.
 
 --------------------------------------------------------------------------------
 5. ANTES DE LIGAR OS SENSORES
@@ -198,7 +198,9 @@ Chegar com os DOIS bitstreams prontos: teste de pinos e alarme.
 7. ONDE MUDAR CADA COISA (PARA A ARGUICAO)
 --------------------------------------------------------------------------------
 Tcorr de uma zona          blocos/cond_zN.vhd, linha "tcorr <= ...(2000, 16)"
-                           (em ms; nas zonas 3 e 4 tem de ser menor que 3000).
+                           (em ms: 2000 na zona 1, 3000 na 2, 10000 na 3 e na 4;
+                           nas zonas 3 e 4 tem de ser menor que o guarda_ms do
+                           pulsos.vhd, que e 11000).
                            Na simulacao: constante TCORR do sim/tb_mef_zona.vhd.
 Limiar do ultrassom        blocos/cond_z2.vhd, "constant limiar" (5800 por cm).
                            Hoje 11600 = 2 cm (era 5 cm ate 3/12).
@@ -224,7 +226,7 @@ Velocidade da serial       blocos/quadro.vhd, "ciclos_bit" (100 MHz / bps).
 --------------------------------------------------------------------------------
 sim/RESULTADO.txt tem a saida de todos os testbenches. Cada "ok" e um caso
 conferido sozinho pelo testbench (assert).
-  tb_sensores     filtro e pulsos: repique, janela, 3 s, inibicao
+  tb_sensores     filtro e pulsos: repique, janela, 11 s, inibicao
   tb_mef_zona     a tabela do enunciado: so A, so B, A e B no prazo, juntos,
                   01 -> 00 -> 10 sem reiniciar, falha, isolamento, reconhecimento
   tb_teste_zona   confirmacao ANTES, NO LIMITE e DEPOIS do Tcorr

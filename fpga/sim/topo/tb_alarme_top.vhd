@@ -145,7 +145,9 @@ begin
     end loop;
     wait for 20 * MS;
     confere(led(2) = '1' and led(6) = '0', "tres batidas: alarme da zona 3, ainda sem DEG");
-    wait for 2100 * MS;
+    wait for 9700 * MS;
+    assert led(6) = '0' report "ERRO: zona 3 degradou antes do Tcorr de 10 s" severity failure;
+    wait for 400 * MS;
     confere(led(2) = '1' and led(6) = '1' and led(14) = '1', "zona 3 sem confirmacao ate o Tcorr: alarme degradado");
 
     -- o que a ESP32 esta recebendo. Nesta simulacao acelerada um quadro dura mais

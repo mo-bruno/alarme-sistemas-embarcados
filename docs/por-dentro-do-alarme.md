@@ -156,8 +156,8 @@ Cada zona tem o seu bloco cond_z, e os quatro fazem a mesma coisa: transformam o
 |------|-----------------|-----------------|----------------------------------------------------------------------------------------------------------------------------------------|-------|--------------------------------------------------------|
 | 1    | PIR             | barreira óptica | os dois passam pelo filtro                                                                                                             | 2 s   | jumper de presença aberto                              |
 | 2    | reed da porta   | ultrassom       | o reed passa pelo filtro; o ultrassom acusa com 3 leituras seguidas a mais de 2 cm da referência                                       | 3 s   | jumper aberto, ou 10 leituras idênticas seguidas (1 s) |
-| 3    | vibração SW-420 | força FSR       | a vibração passa pelo pulsos e precisa de 3 pulsos em 200 ms; a força passa pelo filtro e acusa quando o pino vai a 0                  | 2 s   | jumper aberto                                          |
-| 4    | som             | toque TTP223    | o som passa pelo pulsos: basta o pino descer a 0 uma vez, e os sons novos são ignorados com a sirene ligada; o toque passa pelo filtro | 2 s   | jumper aberto                                          |
+| 3    | vibração SW-420 | força FSR       | a vibração passa pelo pulsos e precisa de 3 pulsos em 200 ms; a força passa pelo filtro e acusa quando o pino vai a 0                  | 10 s  | jumper aberto                                          |
+| 4    | som             | toque TTP223    | o som passa pelo pulsos: basta o pino descer a 0 uma vez, e os sons novos são ignorados com a sirene ligada; o toque passa pelo filtro | 10 s  | jumper aberto                                          |
 
 O jumper de presença é um fio no conector de cada zona que liga um pino da Basys ao GND. Se o conector soltar, o pino deixa de ver o GND e a zona acusa falha.
 
@@ -165,9 +165,9 @@ Os dois ajudantes, que aparecem em todas as zonas:
 
 - **filtro** serve para sensor de nível, que fica em 1 enquanto acusa. A saída só muda depois de a entrada ficar 20 ms firme no novo valor. Isso tira o ruído do cabo e o repique, que é o contato do reed tremendo entre 0 e 1 quando a porta bate. O enunciado chama esse filtro de debounce.
 
-- **pulsos** serve para sensor que só dá pulsos curtos, como vibração e som. Ele conta os pulsos numa janela de 200 ms e, se chegar ao mínimo, põe a saída em 1 e segura por 3 s.
+- **pulsos** serve para sensor que só dá pulsos curtos, como vibração e som. Ele conta os pulsos numa janela de 200 ms e, se chegar ao mínimo, põe a saída em 1 e segura por 11 s.
 
-Os 3 s do pulsos existem por causa da regra da zona: para confirmar, A e B têm que estar em 1 ao mesmo tempo. Uma batida dura milissegundos; guardada por 3 s, ela ainda está lá quando o outro sensor acusa. Por isso o Tcorr dessas zonas tem que ser menor que 3 s.
+Os 11 s do pulsos existem por causa da regra da zona: para confirmar, A e B têm que estar em 1 ao mesmo tempo. Uma batida dura milissegundos; guardada por 11 s, ela ainda está lá quando o outro sensor acusa. Por isso o Tcorr dessas zonas (10 s) tem que ser menor que 11 s.
 
 Na zona 2, a referência do ultrassom é a primeira leitura depois de ligar, ou a do momento em que alguém aperta BTNL. Antes de ter essa referência a zona não fica pronta, e a central recusa o arme.
 
@@ -188,7 +188,7 @@ São 7 blocos da aula, 16 novos e o topo. Os da aula ficam na pasta aulas, os no
 | Demux             | aula, alterado | converte o dígito em segmentos; ganhou a letra U, o traço e o apagado                                                                   |
 | tempo             | novo           | dá um pulso a cada 1 ms e outro a cada 1 s; os outros blocos contam tempo por eles                                                      |
 | filtro            | novo           | limpa sinal de nível: a saída só muda depois de 20 ms firmes                                                                            |
-| pulsos            | novo           | limpa sinal de pulso: conta pulsos em 200 ms e, se forem suficientes, segura a saída em 1 por 3 s                                       |
+| pulsos            | novo           | limpa sinal de pulso: conta pulsos em 200 ms e, se forem suficientes, segura a saída em 1 por 11 s                                      |
 | chaves            | novo           | separa as 16 chaves em zonas ligadas, teste e atraso                                                                                    |
 | botoes            | novo           | filtra os 5 botões e transforma cada aperto em um pulso                                                                                 |
 | cond_z1 a cond_z4 | novos          | leem os sensores de uma zona e entregam A, B, F, diag e Tcorr                                                                           |
@@ -215,7 +215,7 @@ Na arguição o professor pede uma mudança na hora: um tempo, um limiar, o par 
 | a sensibilidade da vibração                                    | cond_z3.vhd linha 32                                                                   | minimo: quantos pulsos em 200 ms; hoje é "0011", que são 3                                                                                                 |
 | se um sensor acusa em 1 ou em 0, a polaridade                  | a linha do sensor no cond_z da zona                                                    | inverte: '1' se o sensor acusa em 0                                                                                                                        |
 | o tempo do filtro                                              | filtro.vhd linha 37                                                                    | o 19, que dá 20 ms                                                                                                                                         |
-| o tempo que um pulso fica guardado                             | pulsos.vhd linhas 60 e 67                                                              | o 3000, em ms; tem que continuar maior que o Tcorr                                                                                                         |
+| o tempo que um pulso fica guardado                             | pulsos.vhd linha 30, a constante guarda_ms                                             | o 11000, em ms; tem que continuar maior que o Tcorr                                                                                                         |
 | o tempo que o microfone fica ignorado depois que a sirene para | cond_z4.vhd linha 34                                                                   | eco_sirene, em ms; hoje é 500                                                                                                                              |
 | a frequência do estrobo                                        | atuadores.vhd linha 26                                                                 | meio_estrobo em ciclos de 10 ns = 50.000.000 ÷ frequência em Hz (hoje 1666667 = 30 Hz)                                                                     |
 | a largura do pulso da cerca                                    | atuadores.vhd linha 28                                                                 | largura_cerca, em ms                                                                                                                                       |
@@ -240,7 +240,7 @@ São as perguntas mais prováveis, cada uma com a resposta curta. Vale mais cons
 
 - **Por que dois sensores por zona?** Sozinho, um sensor dispara à toa de vez em quando, e isso é alarme falso. Dois sensores de tipos diferentes se confirmam: se os dois acusam dentro do Tcorr, o alarme é normal. Se só um acusa, o alarme sai do mesmo jeito, marcado como degradado.
 
-- **O que é o Tcorr?** É a janela que o segundo sensor tem para confirmar o primeiro. Hoje são 2 s nas zonas 1, 3 e 4 e 3 s na zona 2, valores provisórios a medir na bancada.
+- **O que é o Tcorr?** É a janela que o segundo sensor tem para confirmar o primeiro. Hoje são 2 s na zona 1, 3 s na zona 2 e 10 s nas zonas 3 e 4, ajustados na bancada em 10/12.
 
 - **O que quer dizer o DEG aceso?** Que a zona não está inteira: foi isolada pela chave, está com falha, ou teve um alarme em que o segundo sensor não confirmou no prazo.
 
@@ -248,11 +248,11 @@ São as perguntas mais prováveis, cada uma com a resposta curta. Vale mais cons
 
 - **Quando a central recusa o arme?** Com sensor acusando numa zona ligada, com uma zona ligada ainda sem diagnóstico, ou com todas as zonas isoladas.
 
-- **Por que a sirene não dispara a zona 4, que tem microfone?** O cond_z4 ignora o microfone enquanto a sirene está tocando, e por mais meio segundo depois que ela para. O som que chegou antes da sirene continua guardado pelos 3 s do pulsos. Por isso, com atraso zero, som e depois toque dá alarme normal, e toque e depois som dá degradado: a sirene já toca e o microfone não confirma.
+- **Por que a sirene não dispara a zona 4, que tem microfone?** O cond_z4 ignora o microfone enquanto a sirene está tocando, e por mais meio segundo depois que ela para. O som que chegou antes da sirene continua guardado pelos 11 s do pulsos. Por isso, com atraso zero, som e depois toque dá alarme normal, e toque e depois som dá degradado: a sirene já toca e o microfone não confirma.
 
 - **Para que servem os dois registradores na entrada do filtro?** O sensor muda a qualquer hora, sem combinar com o clock. Um registrador é uma memória de 1 bit que copia a entrada a cada batida. Dois em fila fazem o sinal entrar no passo do clock antes de a lógica usar; o nome disso é sincronizador. Depois, os 20 ms tiram o repique.
 
-- **Como uma batida de milissegundos confirma com outro sensor?** O pulsos segura a saída em 1 por 3 s, então ela ainda está em 1 quando o outro sensor acusa.
+- **Como uma batida de milissegundos confirma com outro sensor?** O pulsos segura a saída em 1 por 11 s, então ela ainda está em 1 quando o outro sensor acusa.
 
 - **Quem decide o alarme, o FPGA ou a ESP32?** O FPGA. A ESP32 só lê o estado e pede arme ou desarme, e a central pode recusar o arme. Sem Wi-Fi ou com a ESP32 travada, o alarme continua.
 
