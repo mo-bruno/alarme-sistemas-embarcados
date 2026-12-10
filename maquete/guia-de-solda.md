@@ -29,7 +29,9 @@ A ordem sugerida:
 
 ## Material e lista de corte
 
-Cortem e descasquem tudo antes de ligar o ferro: soldar fica sendo só soldar. Todo fio é condutor do cabo de rede, que é rígido e entra direto na protoboard.
+Cortem e descasquem tudo antes de ligar o ferro: soldar fica sendo só soldar. Todo fio é condutor do cabo de rede.
+
+Confiram o cabo antes de cortar. No cabo rígido, cada condutor é um fio só e entra direto na protoboard. No cabo flexível, cada condutor são vários fios finos: a ponta desfia, entra torta e o contato falha quando o fio mexe. Com cabo flexível, toda ponta que entra na protoboard (os 28 fios dos plugues Pmod) leva um pino macho soldado, com termorretrátil por cima; sem tempo para isso, torçam a ponta e estanhem com pouco estanho. São 28 pinos a mais, além das duas barras da tabela. Na solda e no borne de parafuso o cabo flexível serve igual: é só torcer a ponta antes.
 
 | Peça                             | Qtde.         | Para quê                                                                                          |
 |----------------------------------|---------------|---------------------------------------------------------------------------------------------------|
