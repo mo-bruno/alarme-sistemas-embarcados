@@ -2,7 +2,7 @@
 
 Do geral para o detalhe: onde fica cada peça e o caminho de um sinal, do sensor até a Basys.
 
-As figuras 6 e 7 são o mapa da protoboard proposto em 3/12. Ele ainda não está no [guia de solda](guia-de-solda.md).
+As figuras 5 a 8 são o mapa da protoboard. O passo a passo para montá-la está no [guia de solda](guia-de-solda.md), na seção Protoboard da central.
 
 ## 1. Mapa da maquete
 
@@ -31,3 +31,7 @@ As figuras 6 e 7 são o mapa da protoboard proposto em 3/12. Ele ainda não est�
 ## 7. Protoboard: zonas 3 e 4 (plugue JB)
 
 ![Mapa furo a furo da protoboard para as zonas 3 e 4](figuras/fios/7_protoboard_JB.png)
+
+## 8. Protoboard: a ESP32 (plugues JC e JXADC)
+
+![ESP32 de 30 pinos nas colunas 44 a 58, com os sinais do JC e do JXADC, o VIN na trilha de 5 V e o PC817 do reset](figuras/fios/8_protoboard_ESP32.png)

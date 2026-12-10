@@ -364,7 +364,7 @@ Confere: os quatro módulos ficam na mesma altura e nenhum balança.
 
 1.  Leve o plugue de cada cabo até a etiqueta da sua zona no painel: Z1 e Z2 embaixo, Z3 e Z4 em cima.
 
-2.  Ligue cada plugue à protoboard com oito jumpers macho-fêmea, a fêmea no plugue e o macho na protoboard. São 32 jumpers.
+2.  Ligue cada plugue à protoboard com oito jumpers macho-fêmea, a fêmea no plugue e o macho na protoboard. São 32 jumpers, nas colunas das figuras 6 e 7 do guia de solda (seção Protoboard da central).
 
 3.  Prenda os cabos com uma abraçadeira em cada par de furos do painel, logo abaixo dos plugues.
 
@@ -381,6 +381,8 @@ Antes de ligar:
 - [ ] Só a Basys ligada, com SW0 a SW3 para cima: LD4 a LD7 apagam.
 
 - [ ] Puxar o plugue de uma zona acende o LED de DEG dela.
+
+- [ ] ESP32 no USB: é ela que dá os 5 V dos sensores das zonas 1 e 2.
 
 - [ ] Por último, a fonte de 12 V na tomada.
 

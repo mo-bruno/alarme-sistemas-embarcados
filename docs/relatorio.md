@@ -323,7 +323,7 @@ A casa é impressa em PLA numa Creality K1C (mesa de 22 × 22 cm), em peças peq
 
 **Roteiro de desconexão (enunciado).** Desarmar, isolar a zona pela chave, retirar o plugue (ele leva junto a alimentação dos sensores da zona). Ao reconectar, o laço fecha, F volta a 0 e a zona volta a MONITORA; na zona 2, gravar de novo o d0 com BTNL antes de armar.
 
-**Estado.** A placa de potência foi soldada em 2/12; a impressão da casa sai no fim de semana de 5 e 6/12. O guia de solda conta cerca de 240 pontos (placa de potência, MOSFET, plugues Pmod, cabos, caixas de passagem, rabichos e fitas), e o manual de montagem tem 21 passos ilustrados; os dois vão para o repositório.
+**Estado.** A placa de potência foi soldada em 2/12; a impressão da casa sai no fim de semana de 5 e 6/12. O guia de solda conta cerca de 250 pontos (placa de potência, MOSFET, plugues Pmod, cabos, caixas de passagem, rabichos e fitas), e o manual de montagem tem 21 passos ilustrados; os dois vão para o repositório.
 
 ## Testes e resultados
 
