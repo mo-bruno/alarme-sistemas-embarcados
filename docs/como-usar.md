@@ -93,12 +93,12 @@ O roteiro é o mesmo da zona 1: subir a chave, armar, acionar um sensor, desarma
 | Zona | Chave | LED de alarme | LED DEG | Primeiro sensor                   | Segundo sensor                           | Prazo |
 |------|-------|---------------|---------|-----------------------------------|------------------------------------------|-------|
 | 2    | SW1   | LD1           | LD5     | reed: afastar o ímã               | ultrassom: pôr a mão entre ele e a caixa | 3 s   |
-| 3    | SW2   | LD2           | LD6     | vibração: batida firme na mesa    | força: apertar o FSR com força           | 2 s   |
-| 4    | SW3   | LD3           | LD7     | som: uma palma perto do microfone | toque: dedo no sensor                    | 2 s   |
+| 3    | SW2   | LD2           | LD6     | vibração: batida firme na mesa    | força: apertar o FSR com força           | 10 s  |
+| 4    | SW3   | LD3           | LD7     | som: uma palma perto do microfone | toque: dedo no sensor                    | 10 s  |
 
 - Zona 2: antes de armar, encostem o ímã no reed, deixem a caixa parada na frente do ultrassom e apertem o botão da esquerda (BTNL). Ele guarda a distância atual como normal; a mão na frente muda a leitura e conta como invasão.
 
-- Zonas 3 e 4: depois de uma batida ou de um barulho, esperem 3 segundos antes de armar ou de reconhecer. Na zona 4, façam o som primeiro e o toque depois: com o atraso em zero, o contrário dá degradado, porque a sirene já está tocando e o microfone é ignorado.
+- Zonas 3 e 4: depois de uma batida ou de um barulho, esperem 11 segundos antes de armar ou de reconhecer. Na zona 4, façam o som primeiro e o toque depois: com o atraso em zero, o contrário dá degradado, porque a sirene já está tocando e o microfone é ignorado.
 
 - Em todas: o segundo sensor tem de acusar enquanto o primeiro ainda está acusando, por exemplo com o ímã ainda afastado.
 
@@ -124,6 +124,6 @@ Se o túnel cair ou o endereço não abrir, ligue o túnel de novo e mande o end
 | Subi a chave e o LED DEG da zona não apagou        | falta o jumper de presença da zona; na zona 2, ultrassom sem leitura                                                                | conferir JA3, JA9, JB3 ou JB9 no GND; na zona 2, o número do display tem de ser diferente de 0                                |
 | O botão do meio não apagou o LED DEG               | ele só funciona desarmado e com os sensores quietos                                                                                 | botão de baixo, 3 s com tudo em repouso e botão do meio                                                                       |
 | Disparou sozinho logo depois de armar              | PIR vendo gente ou microfone pegando a conversa                                                                                     | cobrir o PIR; baixar a sensibilidade do som no trimpot                                                                        |
-| Na zona 4, o alarme sempre sai degradado           | o toque veio antes do som com o atraso em zero; ou o bitstream é anterior a 3/12, que apagava o som guardado quando a sirene ligava | som primeiro e toque em até 2 s, ou atraso de 3 s ou mais nas chaves (SW9 e SW10 para cima); gravar o bitstream novo          |
+| Na zona 4, o alarme sempre sai degradado           | o toque veio antes do som com o atraso em zero; ou o bitstream é anterior a 3/12, que apagava o som guardado quando a sirene ligava | som primeiro e toque em até 10 s, ou atraso nas chaves (SW9 e SW10 para cima dão 3 s) e o som antes de a sirene ligar; gravar o bitstream novo          |
 | Não dá para saber qual sensor está acusando        | o alarme não mostra sensor parado                                                                                                   | gravar o teste_pinos.bit e olhar os LEDs: cada sensor acende um                                                               |
 | O display acende todos os segmentos                | o que está gravado é o teste de pinos                                                                                               | gravar o alarme_top.bit                                                                                                       |

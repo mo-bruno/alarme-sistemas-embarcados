@@ -1,7 +1,7 @@
 -- tb_sensores.vhd
 -- Testa os dois blocos que limpam os sinais dos sensores:
 --   filtro : nivel (ignora repique; so aceita 20 ms estaveis)
---   pulsos : pulso (conta na janela de 200 ms e guarda a evidencia por 3 s)
+--   pulsos : pulso (conta na janela de 200 ms e guarda a evidencia por 11 s)
 -- Aqui 1 ms = 10 ciclos de clk.
 
 library IEEE;
@@ -98,15 +98,15 @@ begin
     batida(d_v, '1'); espera_ms(250);
     batida(d_v, '1'); espera_ms(250);
     confere(q_v = '0', "vibracao: pulsos espacados alem de 200 ms nao se somam");
-    -- tres pulsos em 200 ms valem, e a evidencia fica 3 s
+    -- tres pulsos em 200 ms valem, e a evidencia fica 11 s
     batida(d_v, '1'); espera_ms(20);
     batida(d_v, '1'); espera_ms(20);
     batida(d_v, '1'); espera_ms(5);
     confere(q_v = '1', "vibracao: 3 pulsos em 200 ms valem");
-    espera_ms(2900);
-    confere(q_v = '1', "vibracao: evidencia ainda guardada perto de 3 s");
+    espera_ms(10900);
+    confere(q_v = '1', "vibracao: evidencia ainda guardada perto de 11 s");
     espera_ms(200);
-    confere(q_v = '0', "vibracao: evidencia some depois de 3 s");
+    confere(q_v = '0', "vibracao: evidencia some depois de 11 s");
 
     -- som (pulso para baixo, minimo 1)
     batida(d_s, '0'); espera_ms(5);
@@ -114,8 +114,8 @@ begin
     inibe <= '1';
     espera_ms(3);
     confere(q_s = '1', "som: a sirene liga, mas o som que veio antes continua guardado");
-    espera_ms(3100);
-    confere(q_s = '0', "som: a evidencia guardada vence nos 3 s de sempre");
+    espera_ms(11100);
+    confere(q_s = '0', "som: a evidencia guardada vence nos 11 s de sempre");
     batida(d_s, '0'); espera_ms(5);
     confere(q_s = '0', "som: pulso novo ignorado com a sirene ligada");
     inibe <= '0';

@@ -20,6 +20,11 @@ constant SEM_ATRASO : std_logic_vector(15 downto 0) := "0000000000001000";   -- 
 constant ATRASO_5S  : std_logic_vector(15 downto 0) := "0000101000001000";   -- so a zona 4, atraso 5 s
 constant ATRASO_3S  : std_logic_vector(15 downto 0) := "0000011000001000";   -- so a zona 4, atraso 3 s
 constant ATRASO_2S  : std_logic_vector(15 downto 0) := "0000010000001000";   -- so a zona 4, atraso 2 s
+-- espera do de_novo, em ms: LONGA quando ha um som guardado ha pouco (ele dura 11 s);
+-- CURTA quando o som ja venceu ou nem houve. A simulacao inteira tem de caber em
+-- 200 ms: depois disso um bloco da aula estoura a faixa de um inteiro no simulador.
+constant LONGA : integer := 11300;
+constant CURTA : integer := 1000;
 
 signal clk : std_logic := '0';
 signal sw  : std_logic_vector(15 downto 0) := SEM_ATRASO;
@@ -71,11 +76,11 @@ process
     end procedure;
 
     -- solta os sensores, desarma, espera o som guardado vencer, reconhece o DEG e arma de novo
-    procedure de_novo(chaves : std_logic_vector(15 downto 0)) is
+    procedure de_novo(chaves : std_logic_vector(15 downto 0); espera : integer) is
     begin
         toque <= '0';
         aperta(btnD);
-        wait for 3300 * MS;
+        wait for espera * MS;
         aperta(btnC);
         sw <= chaves;
         wait for 30 * MS;
@@ -110,66 +115,68 @@ begin
     wait for 460 * MS;
     toque <= '1';
     wait for 40 * MS;
-    wait for 2500 * MS;
+    wait for 10200 * MS;                 -- passa do Tcorr de 10 s
     confere(led(3) = '1' and led(7) = '0', "atraso zero, som e depois toque: alarme NORMAL, sem DEG");
 
     -- 2. os dois "ao mesmo tempo": o som chega 20 ms antes do toque
-    de_novo(SEM_ATRASO);
+    de_novo(SEM_ATRASO, CURTA);
     barulho;
     wait for 20 * MS;
     toque <= '1';
-    wait for 2600 * MS;
+    wait for 10300 * MS;
     confere(led(3) = '1' and led(7) = '0', "atraso zero, som e toque juntos: alarme NORMAL");
 
     -- 3. toque primeiro com atraso zero: a sirene ja toca, o microfone e ignorado
-    de_novo(SEM_ATRASO);
+    de_novo(SEM_ATRASO, CURTA);
     toque <= '1';
     wait for 500 * MS;
     confere(led(3) = '1' and led(7) = '0' and sirene = '1', "toque: alarme e sirene na hora, ainda sem DEG");
     barulho;
-    wait for 2100 * MS;
+    wait for 9300 * MS;
+    assert led(7) = '0' report "ERRO: zona 4 degradou antes do Tcorr de 10 s" severity failure;
+    wait for 400 * MS;
     confere(led(3) = '1' and led(7) = '1', "atraso zero, toque e depois som: degradado (o microfone nao ouve com a sirene)");
 
     -- 4. a mesma ordem com atraso de 5 s: a sirene ainda nao toca, o som confirma
-    de_novo(ATRASO_5S);
+    de_novo(ATRASO_5S, CURTA);
     toque <= '1';
     wait for 500 * MS;
     barulho;
     wait for 2100 * MS;
     confere(led(3) = '1' and led(7) = '0' and led(9) = '1' and sirene = '0', "atraso de 5 s, toque e depois som: alarme NORMAL");
 
-    -- 5. som primeiro com atraso de 5 s
-    de_novo(ATRASO_5S);
+    -- 5. som primeiro e o toque so 8 s depois: ainda dentro do Tcorr de 10 s
+    de_novo(ATRASO_5S, LONGA);
     barulho;
-    wait for 500 * MS;
+    wait for 8000 * MS;
     toque <= '1';
-    wait for 2100 * MS;
-    confere(led(3) = '1' and led(7) = '0', "atraso de 5 s, som e depois toque: alarme NORMAL");
+    wait for 2600 * MS;
+    confere(led(3) = '1' and led(7) = '0', "som e toque 8 s depois: dentro do Tcorr de 10 s, alarme NORMAL");
 
-    -- 6 e 7. um sensor so: degradado depois do Tcorr (2 s)
-    de_novo(SEM_ATRASO);
+    -- 6 e 7. um sensor so: degradado depois do Tcorr (10 s)
+    de_novo(SEM_ATRASO, CURTA);
     barulho;
-    wait for 1900 * MS;
+    wait for 9900 * MS;
     confere(led(3) = '1' and led(7) = '0', "so o som: alarme, ainda dentro do Tcorr");
     wait for 300 * MS;
     confere(led(3) = '1' and led(7) = '1', "so o som ate o Tcorr: degradado");
-    de_novo(SEM_ATRASO);
+    de_novo(SEM_ATRASO, CURTA);
     toque <= '1';
-    wait for 2200 * MS;
+    wait for 10200 * MS;
     confere(led(3) = '1' and led(7) = '1', "so o toque ate o Tcorr: degradado");
 
-    -- 8. toque fora do prazo: o som guardado dura 3 s, mas o Tcorr e 2 s
-    de_novo(SEM_ATRASO);
+    -- 8. toque fora do prazo: o som guardado dura 11 s, mas o Tcorr e 10 s
+    de_novo(SEM_ATRASO, CURTA);
     barulho;
-    wait for 2500 * MS;
+    wait for 10500 * MS;
     toque <= '1';
     wait for 300 * MS;
-    confere(led(3) = '1' and led(7) = '1', "toque 2,5 s depois do som: fora do Tcorr, degradado");
+    confere(led(3) = '1' and led(7) = '1', "toque 10,5 s depois do som: fora do Tcorr, degradado");
 
     -- 9. a sirene acabou de parar: o som dela ainda na sala nao pode virar evidencia
-    de_novo(SEM_ATRASO);
+    de_novo(SEM_ATRASO, CURTA);
     toque <= '1';
-    wait for 2200 * MS;                  -- so o toque: degradado, com a sirene tocando
+    wait for 10200 * MS;                 -- so o toque: degradado, com a sirene tocando
     toque <= '0';
     aperta(btnD);                        -- o desarme acontece uns 20 ms depois do aperto
     confere(led(8) = '0' and sirene = '0' and led(7) = '1', "desarme: sirene desligada, DEG ainda guardado");
@@ -182,19 +189,19 @@ begin
     wait for 40 * MS;
     aperta(btnU);
     confere(led(8) = '0', "som 0,7 s depois: ja vale, e o arme e recusado com o sensor acusando");
-    wait for 3300 * MS;
+    wait for 11300 * MS;
     aperta(btnU);
-    confere(led(8) = '1' and led(3) = '0', "3 s depois o som guardado vence e o arme e aceito");
+    confere(led(8) = '1' and led(3) = '0', "11 s depois o som guardado vence e o arme e aceito");
     aperta(btnD);
     confere(led(3) = '0' and led(7) = '0' and led(8) = '0' and sirene = '0', "desarme: zona 4 de volta ao repouso");
 
-    -- 10. o menor atraso que serve para as duas ordens: 3 s. O atraso conta nos pulsos
-    -- de 1 s, entao "3 s" duram de 2 a 3 s, e o Tcorr e de 2 s. Em cinco pontos do
+    -- 10. toque primeiro: o som tem de chegar ANTES da sirene. O atraso conta nos
+    -- pulsos de 1 s, entao "3 s" nas chaves duram de 2 a 3 s. Em tres pontos do
     -- segundo (o ultimo logo antes de um pulso, que da o atraso mais curto) o som
     -- 1,95 s depois do toque ainda chega antes da sirene e confirma.
-    for k in 0 to 4 loop
-        de_novo(ATRASO_3S);
-        ate_faltar(840 - 200 * k);           -- faltam 840, 640, 440, 240 e 40 ms
+    for k in 0 to 2 loop
+        de_novo(ATRASO_3S, LONGA);
+        ate_faltar(840 - 400 * k);           -- faltam 840, 440 e 40 ms
         toque <= '1';
         wait for 1950 * MS;
         assert sirene = '0' report "ERRO: atraso de 3 s, a sirene ligou antes de 1,95 s" severity failure;
@@ -202,17 +209,17 @@ begin
         wait for 250 * MS;
         assert led(3) = '1' and led(7) = '0' report "ERRO: atraso de 3 s, toque e depois som: saiu degradado" severity failure;
     end loop;
-    confere(true, "atraso de 3 s, toque e som 1,95 s depois, em 5 pontos do segundo: sempre NORMAL");
+    confere(true, "atraso de 3 s, toque e som 1,95 s depois, em 3 pontos do segundo: sempre NORMAL");
 
     -- 11. contraprova: com 2 s nas chaves o atraso pode durar pouco mais de 1 s, a
     -- sirene chega antes do som e a mesma manobra sai degradada
-    de_novo(ATRASO_2S);
+    de_novo(ATRASO_2S, LONGA);
     ate_faltar(40);
     toque <= '1';
     wait for 1950 * MS;
     assert sirene = '1' report "ERRO: atraso de 2 s, a sirene devia estar ligada em 1,95 s" severity failure;
     barulho;
-    wait for 250 * MS;
+    wait for 8200 * MS;                  -- o DEG so aparece no fim do Tcorr de 10 s
     confere(led(3) = '1' and led(7) = '1', "atraso de 2 s, a mesma manobra: a sirene chega antes do som, degradado");
     toque <= '0';
     aperta(btnD);
